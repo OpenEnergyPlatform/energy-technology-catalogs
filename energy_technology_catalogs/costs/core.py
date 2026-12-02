@@ -601,6 +601,39 @@ class CostFunction:
         )
         return float(cost) if requested.ndim == 0 else np.asarray(cost, dtype=float)
 
+    def plot(self, **settings: Any) -> Any:
+        """Plot the cost over the size with plotly.
+
+        Needs the optional dependencies of the ``viz`` extra.
+
+        :param settings: Fields of ``costs.viz.CurveSettings`` (calculation)
+            and ``costs.viz.PlotSettings`` (appearance), e.g.
+            ``quantity="absolute"``, ``include_tax=True``, ``target_year=2030``.
+        :return: ``plotly.graph_objects.Figure``.
+        :raises ImportError: If plotly is not installed.
+        :raises TypeError: If a setting is unknown.
+        """
+        try:
+            from energy_technology_catalogs.costs.viz import (
+                CurveSettings,
+                PlotSettings,
+                plot_cost_functions,
+            )
+        except ImportError as error:
+            raise ImportError(
+                "Plotting needs plotly: pip install energy-technology-catalogs[viz]"
+            ) from error
+        curve_names = {field.name for field in dataclasses.fields(CurveSettings)}
+        plot_names = {field.name for field in dataclasses.fields(PlotSettings)}
+        unknown = set(settings) - curve_names - plot_names
+        if unknown:
+            raise TypeError(f"Unknown plot settings: {sorted(unknown)}.")
+        return plot_cost_functions(
+            [self],
+            CurveSettings(**{k: v for k, v in settings.items() if k in curve_names}),
+            PlotSettings(**{k: v for k, v in settings.items() if k in plot_names}),
+        )
+
     # ------------------------------------------------------------------
     # Dictionary conversion
     # ------------------------------------------------------------------
