@@ -39,3 +39,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "Statistisches Bundesamt (Destatis), 2025"
 SPDX-License-Identifier = "DL-DE-BY-2.0"
 SPDX-FileComment = "Erzeugerpreisindex gewerblicher Produkte (producer price index for industrial products), annual values 1949-2025. Source: Statistisches Bundesamt (Destatis), https://www.destatis.de, Data licence Germany - attribution - version 2.0"
+
+[[annotations]]
+path = "energy_technology_catalogs/data/kww_technikkatalog_waermeplanung_v1_1.csv"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Deutsche Energie-Agentur (dena) / Kompetenzzentrum Kommunale Wärmewende (KWW); Nutzungsrechteinhaber: BMWE"
+SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-FileComment = "Daten: KWW-Technikkatalog Wärmeplanung, Version 1.1 (08/2026), J. Bosse, A. Fahning, V. Fried, D. Jessen, K. Prewitz, R. Schmid, R. Schönnagel; Hrsg.: dena / KWW; Nutzungsrechteinhaber: BMWE; CC BY 4.0; Änderungen: Auszug der Zeilen, aus denen die Kostenfunktionen gebildet werden, Werte unverändert. Source: Open Energy Platform, table kww_technikkatalog_waermeplanung, https://openenergyplatform.org"
