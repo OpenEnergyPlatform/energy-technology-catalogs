@@ -29,6 +29,7 @@ dependencies = [
     "pandas>=2.0",
     "scipy>=1.10",
     "openpyxl>=3.1",
+    "requests>=2.28",
 ]
 
 [project.urls]

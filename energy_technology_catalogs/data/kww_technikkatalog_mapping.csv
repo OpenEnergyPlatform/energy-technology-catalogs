@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://github.com/OpenEnergyPlatform/energy-technology-catalogs>
+# SPDX-License-Identifier: MIT
+technologie;technology;technology_type;include;note
+Abfallkessel_zentral;Abfallkessel (zentral);WASTE_BOILER;False;single support point in the catalog, no size range
+AbsorptionsWP_zentral;AbsorptionsWP (zentral);HEAT_PUMP_ABSORPTION;True;
+BHKW_dezentral;BHKW (dezentral);CHP;True;
+BHKW_zentral;BHKW (zentral);CHP;True;
+BiomasseHeizkraftwerk_zentral;BiomasseHeizkraftwerk (zentral);BIOMASS_BOILER;True;
+BiomasseHeizwerk_zentral;BiomasseHeizwerk (zentral);BIOMASS_BOILER;True;
+Erdgaskessel_dezentral;Erdgaskessel (dezentral);GAS_BOILER;True;
+Erdgaskessel_zentral;Erdgaskessel (zentral);GAS_BOILER;True;
+ErdkollektorenWP_dezentral;ErdkollektorenWP (dezentral);HEAT_PUMP_1STAGE_GROUND_SOURCE;True;
+ErdsondenWP_dezentral;ErdsondenWP (dezentral);HEAT_PUMP_1STAGE_GROUND_SOURCE;True;
+FriWaStation;FriWaStation;DHW_SUBSTATION;True;
+GrundwasserWP_dezentral;GrundwasserWP (dezentral);HEAT_PUMP_1STAGE_WATER_SOURCE;True;
+HTWP55_125_zentral;HTWP55_125 (zentral);HEAT_PUMP_2STAGE_WASTE_HEAT_SOURCE;True;
+HTWP80_150_zentral;HTWP80_150 (zentral);HEAT_PUMP_2STAGE_WASTE_HEAT_SOURCE;True;
+Hackschnitzelkessel_dezentral;Hackschnitzelkessel (dezentral);BIOMASS_BOILER;True;
+Heizoelkessel_dezentral;Heizoelkessel (dezentral);OIL_BOILER;True;
+Heizoelkessel_zentral;Heizoelkessel (zentral);OIL_BOILER;True;
+HybridWP_dezentral;HybridWP (dezentral);HEAT_PUMP_1STAGE_GROUND_SOURCE;True;
+LWP7_70_zentral;LWP7_70 (zentral);HEAT_PUMP_2STAGE_AIR_SOURCE;True;
+LWP7_95_zentral;LWP7_95 (zentral);HEAT_PUMP_2STAGE_AIR_SOURCE;True;
+LuftWP_dezentral;LuftWP (dezentral);HEAT_PUMP_1STAGE_AIR_SOURCE;True;
+PTH_Elektrode_zentral;PTH_Elektrode (zentral);ELECTRIC_BOILER;True;support points, cost curve parameters under tbl_PTH_Elektrode_zentral
+PTH_Widerst_zentral;PTH_Widerst (zentral);ELECTRIC_BOILER;True;support points, cost curve parameters under tbl_PTH_Widerst_zentral
+Pelletkessel_dezentral;Pelletkessel (dezentral);BIOMASS_BOILER;True;
+Pufferspeicher;Pufferspeicher;TTES_SMALL;True;
+SWP_50_zentral;SWP_50 (zentral);HEAT_PUMP_1STAGE_WATER_SOURCE;True;
+SWP_85_zentral;SWP_85 (zentral);HEAT_PUMP_2STAGE_WATER_SOURCE;True;
+Saisonalspeicher_Behaelter;Saisonalspeicher_Behaelter;TTES;True;
+Saisonalspeicher_Erdbecken;Saisonalspeicher_Erdbecken;PTES;True;
+Solarthermie_CST_zentral;Solarthermie_Parabolrinne (zentral);SOLAR_THERMAL_EVACUATED_TUBE;True;no cost curve parameters in the catalog, fitted from the support points
+Solarthermie_Roehre_zentral;Solarthermie_Roehre (zentral);SOLAR_THERMAL_EVACUATED_TUBE;True;
+Solarthermie_flach_dezentral;Solarthermie_flach (dezentral);SOLAR_THERMAL_FLAT_PLATE;True;
+Solarthermie_flach_zentral;Solarthermie_flach (zentral);SOLAR_THERMAL_FLAT_PLATE;True;
+Solarthermie_roehre_dezentral;Solarthermie_roehre (dezentral);SOLAR_THERMAL_EVACUATED_TUBE;True;
+Stromdirektheizung_dezentral;Stromdirektheizung (dezentral);ELECTRIC_HEATER;True;
+Tiefengeothermie_ab2000_ORC_zentral;Tiefengeothermie_ab2000_ORC (zentral);GEOTHERMAL_WELL;True;
+Tiefengeothermie_ab400_direkt_zentral;Tiefengeothermie_ab400_direkt (zentral);GEOTHERMAL_WELL;True;
+Trinkwasserspeicher;Trinkwasserspeicher;TTES_DHW;True;
+Waermenetze_Hausstationen;Waermenetze_Hausstationen;HEATING_SUBSTATION;True;
+Wasserstoffkessel_dezentral;Wasserstoffkessel (dezentral);H2_BOILER;True;
+tbl_PTH_Elektrode_zentral;PTH_Elektrode (zentral);ELECTRIC_BOILER;True;cost curve parameters, support points under PTH_Elektrode_zentral
+tbl_PTH_Widerst_zentral;PTH_Widerst (zentral);ELECTRIC_BOILER;True;cost curve parameters, support points under PTH_Widerst_zentral

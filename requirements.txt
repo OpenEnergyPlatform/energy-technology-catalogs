@@ -16,6 +16,7 @@ pandas
 pre-commit
 pytest
 pytest-cov
+requests
 ruff
 scipy
 tox
