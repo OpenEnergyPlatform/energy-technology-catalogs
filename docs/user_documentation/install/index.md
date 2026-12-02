@@ -22,6 +22,10 @@ All listed packages will be installed in the conda environment.
 
 💻 `pip install -r requirements.txt` Install from file
 
+The plots and the explorer of the cost functions need plotly and Dash.
+They are optional dependencies of the package: <br>
+    💻 `pip install energy-technology-catalogs[viz]` Install the package with them
+
 ## PyProject
 
 This python package contains a `pyproject.toml` file that contains

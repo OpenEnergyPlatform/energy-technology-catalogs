@@ -52,6 +52,13 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.highlight:
       use_pygments: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+# writes the static cost function explorer and its workbook into the site
+hooks:
+- tools/mkdocs_hooks.py
 
 plugins:
 - mkdocstrings
@@ -99,6 +106,8 @@ nav:
     - Cost functions:
       - user_documentation/costs/index.md
       - Data sources: user_documentation/costs/data_sources.md
+      - Plots, explorer and Excel export: user_documentation/costs/explorer_and_export.md
+      - Examples: user_documentation/costs/examples.md
     - Functions:
       - user_documentation/functions/index.md
     - Tests:
