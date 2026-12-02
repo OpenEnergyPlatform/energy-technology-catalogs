@@ -194,6 +194,10 @@ The catalog data are licensed under
 > Auszug der Zeilen, aus denen die Kostenfunktionen gebildet werden, Werte
 > unverändert.
 
+The same text is available in code as
+`catalog_attribution("kww_technikkatalog")["attribution"]`; plots, the
+explorer and exported workbooks show it.
+
 The snapshot in the package is an extract of the table on the Open Energy
 Platform; the cost functions built from it are derived data (unit
 conversion of sizes, interpolation between support points, one fitted

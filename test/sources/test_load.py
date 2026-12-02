@@ -28,6 +28,7 @@ from energy_technology_catalogs.sources import (
     ConversionResult,
     KWWTechnikkatalogAdapter,
     OEPUnavailable,
+    catalog_attribution,
     load_cost_functions,
 )
 
@@ -50,6 +51,12 @@ class StubAdapter:
     name = "stub"
     table = "stub_table"
     snapshot_path = Path("stub.csv")
+    attribution = {
+        "title": "Stub catalog",
+        "license": "CC0-1.0",
+        "attribution": "Stub attribution",
+        "url": "https://example.org/stub",
+    }
 
     def __init__(self, functions=(), issues=()):
         self.result = ConversionResult(list(functions), list(issues))
@@ -167,6 +174,41 @@ def test_auto_falls_back_once(
     assert "snapshot" in warnings[0].getMessage()
 
 
+def test_issues_list_receives_the_conversion_issues(stub):
+    issue = ConversionIssue("T", "Parameter", "7", "synthetic warning", "warning")
+    stub([_function()], [issue])
+    collected: list[ConversionIssue] = []
+    registry = load_cost_functions(issues=collected)
+    assert collected == [issue]
+    assert len(registry) == 1
+
+
+def test_default_call_leaves_no_issues_argument_needed(stub):
+    stub([_function()], [])
+    assert len(load_cost_functions()) == 1
+
+
+def test_catalog_attribution_of_stub_is_a_copy(stub):
+    adapter = stub()
+    result = catalog_attribution()
+    assert result == adapter.attribution
+    result["title"] = "changed"
+    assert adapter.attribution["title"] == "Stub catalog"
+
+
+def test_catalog_attribution_keys_and_license():
+    result = catalog_attribution("kww_technikkatalog")
+    assert set(result) == {"title", "license", "attribution", "url"}
+    assert result["license"] == "CC-BY-4.0"
+    assert "CC BY 4.0" in result["attribution"]
+    assert result["url"].startswith("https://openenergyplatform.org/")
+
+
+def test_catalog_attribution_unknown_catalog_raises():
+    with pytest.raises(ValueError, match="unknown catalog"):
+        catalog_attribution("nope")
+
+
 def test_default_adapter_table():
     assert ADAPTERS["kww_technikkatalog"] is KWWTechnikkatalogAdapter
 
@@ -176,6 +218,7 @@ def test_public_names():
         assert getattr(sources, name) is not None, name
     assert {
         "load_cost_functions",
+        "catalog_attribution",
         "ADAPTERS",
         "ConversionError",
         "OEPClient",

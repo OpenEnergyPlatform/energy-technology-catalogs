@@ -61,11 +61,12 @@ def load_cost_functions(
     source: SourceMode = "auto",
     registry: CostFunctionRegistry | None = None,
     strict: bool = False,
+    issues: list[ConversionIssue] | None = None,
 ) -> CostFunctionRegistry:
     """Load the cost functions of a catalog.
 
     Every issue of the conversion is logged (error as ERROR, warning as
-    WARNING, info as DEBUG).
+    WARNING, info as DEBUG) and appended to ``issues`` if a list is given.
 
     :param catalog: Catalog name, a key of :data:`ADAPTERS`.
     :param source: ``"oep"`` (read the OEP), ``"snapshot"`` (read the
@@ -74,6 +75,8 @@ def load_cost_functions(
     :param registry: Registry the functions are added to; a new one if
         ``None``.
     :param strict: Raise instead of skipping technologies with error issues.
+    :param issues: List that receives the issues of the conversion, e.g. to
+        show them in a user interface.
     :return: The registry with the added functions.
     :raises ValueError: For an unknown catalog or source, or if a function
         key is already in ``registry``.
@@ -91,6 +94,8 @@ def load_cost_functions(
         )
     adapter = ADAPTERS[catalog]()
     result = adapter.to_cost_functions(adapter.fetch(source))
+    if issues is not None:
+        issues.extend(result.issues)
     for issue in result.issues:
         logger.log(_LOG_LEVELS[issue.severity], "%s: %s", catalog, _describe(issue))
     errors = result.errors()
@@ -104,8 +109,27 @@ def load_cost_functions(
     return target
 
 
+def catalog_attribution(catalog: str = "kww_technikkatalog") -> dict[str, str]:
+    """Title, license and attribution text of a catalog.
+
+    Show the attribution wherever catalog data or cost functions derived
+    from them are passed on (figures, exported files, reports).
+
+    :param catalog: Catalog name, a key of :data:`ADAPTERS`.
+    :return: ``title``, ``license`` (SPDX identifier), ``attribution`` (text
+        prescribed by the rights holder) and ``url`` of the catalog table.
+    :raises ValueError: For an unknown catalog.
+    """
+    if catalog not in ADAPTERS:
+        raise ValueError(
+            f"unknown catalog {catalog!r}; known catalogs: {', '.join(sorted(ADAPTERS))}"
+        )
+    return dict(ADAPTERS[catalog]().attribution)
+
+
 __all__ = [
     "ADAPTERS",
+    "catalog_attribution",
     "CatalogAdapter",
     "ConversionError",
     "ConversionIssue",

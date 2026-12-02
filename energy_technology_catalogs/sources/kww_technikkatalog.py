@@ -46,7 +46,7 @@ import dataclasses
 import logging
 import math
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, get_args
@@ -98,6 +98,22 @@ KWW_SOURCE = (
     "Version 1.1. Berlin."
 )
 """Source of the cost functions."""
+
+KWW_ATTRIBUTION: dict[str, str] = {
+    "title": "KWW-Technikkatalog Wärmeplanung, Version 1.1",
+    "license": "CC-BY-4.0",
+    "attribution": (
+        "Daten: KWW-Technikkatalog Wärmeplanung, Version 1.1 (08/2026), "
+        "J. Bosse, A. Fahning, V. Fried, D. Jessen, K. Prewitz, R. Schmid, "
+        "R. Schönnagel; Hrsg.: dena / KWW; Nutzungsrechteinhaber: BMWE; "
+        "CC BY 4.0; Änderungen: Auszug der Zeilen, aus denen die "
+        "Kostenfunktionen gebildet werden, Werte unverändert."
+    ),
+    "url": f"https://openenergyplatform.org/api/v0/tables/{KWW_TABLE}/",
+}
+"""Title, SPDX license identifier, attribution text and address of the
+catalog table; to be shown wherever the catalog data or cost functions
+derived from them are passed on."""
 
 KWW_PRICE_YEAR = 2026
 """Price base of all cost values of the catalog."""
@@ -809,6 +825,8 @@ class KWWTechnikkatalogAdapter:
     """Short name of the catalog."""
     table = KWW_TABLE
     """Name of the table on the OEP."""
+    attribution: Mapping[str, str] = KWW_ATTRIBUTION
+    """Title, license, attribution text and address of the catalog."""
 
     def __init__(
         self,

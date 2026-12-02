@@ -12,6 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol, TypeAlias
@@ -78,11 +79,15 @@ class CatalogAdapter(Protocol):
     :ivar name: Short name of the catalog, key of the loader's adapter table.
     :ivar table: Name of the table on the OEP.
     :ivar snapshot_path: Path of the snapshot file in the package.
+    :ivar attribution: ``title``, ``license`` (SPDX identifier),
+        ``attribution`` (text to show with the data) and ``url`` of the
+        catalog.
     """
 
     name: str
     table: str
     snapshot_path: Path
+    attribution: Mapping[str, str]
 
     def fetch(self, source: SourceMode = "auto") -> pd.DataFrame:
         """Read the raw rows of the catalog table.
