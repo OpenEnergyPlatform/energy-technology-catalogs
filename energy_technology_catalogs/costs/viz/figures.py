@@ -22,8 +22,13 @@ from typing import Any
 import numpy as np
 import plotly.graph_objects as go
 
-from energy_technology_catalogs.costs.core import CostFunction, CostFunctionKey
+from energy_technology_catalogs.costs.core import (
+    CostFunction,
+    CostFunctionKey,
+    currency_label,
+)
 from energy_technology_catalogs.costs.fitting import FitResult
+from energy_technology_catalogs.costs.inflation import PriceIndex
 from energy_technology_catalogs.costs.viz.colors import CATEGORICAL, assign_styles, rgba
 from energy_technology_catalogs.costs.viz.curves import (
     Curve,
@@ -33,9 +38,14 @@ from energy_technology_catalogs.costs.viz.curves import (
 
 
 FONT_FAMILY = (
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, '
-    "Arial, sans-serif"
+    'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", '
+    '"Liberation Sans", Arial, sans-serif'
 )
+"""System font stack of the Open Energy Platform style guide."""
+
+TEXT_COLOR = "#294456"
+"""Text colour of the Open Energy Platform style guide."""
+
 QUANTITIES = ("specific", "absolute", "fixed_om")
 _OUT_OF_RANGE_OPACITY = 0.4
 
@@ -80,6 +90,18 @@ class PlotSettings:
             )
 
 
+LEGEND_BELOW = {
+    "orientation": "h",
+    "yref": "container",
+    "yanchor": "bottom",
+    "y": 0,
+    "x": 0,
+    "xanchor": "left",
+}
+"""Legend at the lower edge of the figure; with a position relative to the
+plot area it would cover the axis title in a low figure."""
+
+
 def _legend_label(curve: Curve, fields: Sequence[str]) -> str:
     """Legend label of a curve from fields of its key."""
     return " | ".join(str(getattr(curve.key, field)) for field in fields)
@@ -108,18 +130,23 @@ def _common(values: Iterable[Any]) -> Any:
 def _axis_titles(curves: Sequence[Curve], quantity: str) -> tuple[str, str]:
     """Titles of the size and the cost axis with units and price basis."""
     unit = _common(curve.size_unit for curve in curves) or "size unit"
-    currency = _common(curve.function.currency for curve in curves) or "currency"
+    currency = currency_label(
+        _common(curve.function.currency for curve in curves) or "currency"
+    )
     year = _common(curve.price_year for curve in curves)
     prices = f"{year} prices" if year is not None else "price year of each function"
     if quantity == "fixed_om":
         return (
             f"Size in {unit}",
-            f"Fixed operation and maintenance cost in {currency}/({unit}·a), {prices}",
+            "Fixed operation and maintenance cost<br>"
+            f"in {currency}/({unit}·a) ({prices})",
         )
     tax = _common(curve.include_tax for curve in curves)
     installation = _common(curve.include_installation for curve in curves)
     notes = [
-        "incl. VAT" if tax else "net",
+        "incl. VAT where a rate is stored"
+        if tax is None
+        else ("incl. VAT" if tax else "net"),
         "with installation" if installation else "without installation",
         prices,
     ]
@@ -128,7 +155,7 @@ def _axis_titles(curves: Sequence[Curve], quantity: str) -> tuple[str, str]:
         if quantity == "specific"
         else ("Investment cost", currency)
     )
-    return f"Size in {unit}", f"{name} in {cost_unit} ({', '.join(notes)})"
+    return f"Size in {unit}", f"{name} in {cost_unit}<br>({', '.join(notes)})"
 
 
 def _add_curve(
@@ -252,9 +279,9 @@ def build_figure(
     figure.update_layout(
         template=plot.template,
         title=plot.title,
-        font={"family": FONT_FAMILY, "size": plot.font_size},
-        legend={"orientation": "h", "yanchor": "top", "y": -0.18, "x": 0},
-        margin={"l": 70, "r": 20, "t": 50 if plot.title else 20, "b": 60},
+        font={"family": FONT_FAMILY, "size": plot.font_size, "color": TEXT_COLOR},
+        legend=LEGEND_BELOW,
+        margin={"l": 80, "r": 20, "t": 50 if plot.title else 20, "b": 60},
         hovermode="closest",
         xaxis={"title": x_title, "type": "log" if plot.log_x else "linear"},
         yaxis={"title": y_title, "type": "log" if plot.log_y else "linear"},
@@ -357,9 +384,102 @@ def plot_fit(
     figure.update_layout(
         template="plotly_white",
         title=title or f"{result.form.kind}, R² = {result.r_squared:.4f}",
-        font={"family": FONT_FAMILY, "size": 13},
-        legend={"orientation": "h", "yanchor": "top", "y": -0.18, "x": 0},
+        font={"family": FONT_FAMILY, "size": 13, "color": TEXT_COLOR},
+        legend=LEGEND_BELOW,
         xaxis={"title": f"Size in {size_unit}" if size_unit else "Size"},
         yaxis={"title": f"Cost in {cost_unit}" if cost_unit else "Cost"},
+    )
+    return figure
+
+
+def price_index_levels(
+    index: PriceIndex, base_year: int, start_year: int, end_year: int
+) -> dict[int, float]:
+    """Price level of each year relative to a base year.
+
+    :param index: Price index.
+    :param base_year: Year with the level 100.
+    :param start_year: First year of the result.
+    :param end_year: Last year of the result.
+    :return: Level by year, 100 in ``base_year``; a year without a rate
+        keeps the level of the year before, as in ``PriceIndex.factor``.
+    """
+    first = min(start_year, base_year)
+    level = 1.0
+    levels = {first: level}
+    for year in range(first + 1, max(end_year, base_year) + 1):
+        level *= 1.0 + index.rates.get(year, 0.0)
+        levels[year] = level
+    base = levels[base_year]
+    return {
+        year: 100.0 * value / base
+        for year, value in levels.items()
+        if start_year <= year <= end_year
+    }
+
+
+def plot_price_index(
+    indices: Mapping[str, PriceIndex],
+    *,
+    base_year: int | None = None,
+    start_year: int | None = None,
+    end_year: int | None = None,
+    mark_years: Iterable[int] = (),
+    font_size: int = 12,
+) -> go.Figure:
+    """Plot one or several price indices as price levels over the years.
+
+    :param indices: Price index by display name; several are compared in
+        one figure.
+    :param base_year: Year with the level 100; None uses the first year
+        that every index covers.
+    :param start_year: First year shown; None uses the base year.
+    :param end_year: Last year shown; None uses the last year of any index.
+    :param mark_years: Years marked by vertical lines, e.g. the price years
+        of the selected functions and the target year.
+    :param font_size: Base font size in px.
+    :return: Plotly figure with one line per index.
+    """
+    figure = go.Figure()
+    covered = [index for index in indices.values() if index.rates]
+    if covered:
+        if base_year is None:
+            base_year = max(min(index.rates) for index in covered) - 1
+        start = base_year if start_year is None else start_year
+        end = (
+            max(max(index.rates) for index in covered) if end_year is None else end_year
+        )
+        for position, (name, index) in enumerate(indices.items()):
+            levels = price_index_levels(index, base_year, start, end)
+            figure.add_trace(
+                go.Scatter(
+                    x=list(levels),
+                    y=list(levels.values()),
+                    mode="lines",
+                    line={
+                        "color": CATEGORICAL[position % len(CATEGORICAL)],
+                        "width": 2,
+                    },
+                    name=name,
+                    hovertemplate=f"{name}<br>%{{x}}: %{{y:.1f}}<extra></extra>",
+                )
+            )
+        for year in sorted(set(mark_years)):
+            if start <= year <= end:
+                figure.add_vline(
+                    x=year, line={"color": "#4d748f", "dash": "dot", "width": 1}
+                )
+    figure.update_layout(
+        template="plotly_white",
+        font={"family": FONT_FAMILY, "size": font_size, "color": TEXT_COLOR},
+        showlegend=len(indices) > 1,
+        legend=LEGEND_BELOW,
+        margin={"l": 50, "r": 10, "t": 10, "b": 40},
+        xaxis={"title": "Year", "tickformat": "d"},
+        yaxis={
+            "title": f"Price level ({base_year} = 100)"
+            if base_year is not None
+            else "Price level"
+        },
     )
     return figure

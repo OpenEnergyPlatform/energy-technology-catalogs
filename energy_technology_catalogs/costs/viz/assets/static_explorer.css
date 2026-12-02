@@ -1,0 +1,394 @@
+/*
+SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://github.com/OpenEnergyPlatform/energy-technology-catalogs>
+SPDX-License-Identifier: MIT
+
+Stylesheet of the static cost function explorer.
+
+The design tokens and component classes are copied from the stylesheet of
+the Dash explorer (explorer/assets/style.css), so both pages look like one
+product; a test keeps the tokens equal. Layout: header, a control column on
+the left, the plot on the right and below it a bounded, internally
+scrolling table; the page fills the viewport and does not scroll.
+*/
+
+:root {
+  --etc-unit: 8px;
+  --etc-control-height: 32px;
+
+  /* Colours, font, radii and dense text size follow the design tokens of the
+     Open Energy Platform (https://openenergyplatform.org/styleguide/). */
+  --etc-radius: 4px;
+  --etc-radius-small: 2px;
+  --etc-canvas: #f6f9fb;
+  --etc-surface: #ffffff;
+  --etc-surface-subtle: #f6fbff;
+  --etc-surface-hover: #eaf3fa;
+  --etc-border: #e9f0f5;
+  --etc-border-strong: #d7e2ea;
+  --etc-text: #294456;
+  --etc-text-muted: #4d748f;
+  --etc-primary: #1f567d;
+  --etc-secondary: #4b6678;
+  --etc-on-primary: #ffffff;
+  --etc-on-primary-muted: #e7f1f9;
+  --etc-warning: #f0c808;
+  --etc-danger: #cd4759;
+
+  --etc-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --etc-text-small: 0.75rem;
+  --etc-text-base: 0.875rem;
+  --etc-text-title: 1.125rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--etc-canvas);
+  color: var(--etc-text);
+  font-family: var(--etc-font);
+  font-size: var(--etc-text-base);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ page grid */
+
+.etc-app {
+  display: grid;
+  grid-template-columns: 384px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) 200px auto;
+  grid-template-areas:
+    "header header"
+    "controls plot"
+    "controls details"
+    "footer footer";
+  gap: var(--etc-unit);
+  height: 100vh;
+  padding: 0 var(--etc-unit) var(--etc-unit);
+}
+
+.etc-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--etc-unit));
+  min-width: 0;
+  height: calc(var(--etc-control-height) + 2 * var(--etc-unit));
+  margin: 0 calc(-1 * var(--etc-unit));
+  padding: 0 calc(2 * var(--etc-unit));
+  background: var(--etc-primary);
+  color: var(--etc-on-primary);
+}
+
+.etc-title {
+  margin: 0;
+  font-size: var(--etc-text-title);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etc-subtitle {
+  padding-left: calc(2 * var(--etc-unit));
+  border-left: 1px solid var(--etc-on-primary-muted);
+  color: var(--etc-on-primary-muted);
+  white-space: nowrap;
+}
+
+.etc-status {
+  margin-left: auto;
+  color: var(--etc-on-primary-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etc-footer {
+  grid-area: footer;
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etc-footer a {
+  color: var(--etc-primary);
+}
+
+.etc-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--etc-surface);
+  border: 1px solid var(--etc-border);
+  border-radius: var(--etc-radius);
+}
+
+.etc-pane--controls {
+  grid-area: controls;
+}
+
+.etc-pane--plot {
+  grid-area: plot;
+}
+
+.etc-pane--details {
+  grid-area: details;
+  padding: calc(1.5 * var(--etc-unit));
+}
+
+/* Content of the control pane; scrolls only if the window is very low. */
+.etc-pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--etc-unit));
+  padding: calc(1.5 * var(--etc-unit));
+  overflow: auto;
+}
+
+/* A bounded area for long lists: the pane keeps its size, the list scrolls. */
+.etc-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--etc-border);
+  border-radius: var(--etc-radius);
+}
+
+/* ------------------------------------------------------- form and fields */
+
+.etc-form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--etc-unit);
+  align-items: end;
+}
+
+.etc-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.5 * var(--etc-unit));
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.etc-field--4 {
+  grid-column: span 4;
+}
+
+.etc-field--8 {
+  grid-column: span 8;
+}
+
+.etc-field--12 {
+  grid-column: span 12;
+}
+
+.etc-label {
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+}
+
+.etc-input,
+.etc-select,
+.etc-button {
+  width: 100%;
+  height: var(--etc-control-height);
+  padding: 0 var(--etc-unit);
+  background: var(--etc-surface);
+  border: 1px solid var(--etc-border-strong);
+  border-radius: var(--etc-radius);
+  color: var(--etc-text);
+  font: inherit;
+}
+
+.etc-button {
+  color: var(--etc-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.etc-button:hover:not(:disabled) {
+  background: var(--etc-surface-hover);
+}
+
+/* A link that looks like a button, e.g. the workbook download. */
+.etc-button--link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.etc-check {
+  display: flex;
+  align-items: center;
+  gap: var(--etc-unit);
+  height: var(--etc-control-height);
+  grid-column: span 6;
+}
+
+.etc-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--etc-primary);
+}
+
+:is(.etc-input, .etc-select, .etc-button, .etc-check input, .etc-footer a):focus-visible {
+  outline: 2px solid var(--etc-primary);
+  outline-offset: 1px;
+}
+
+/* Segmented choice: one of a few options, shown as joined text buttons. */
+.etc-segments {
+  display: flex;
+}
+
+.etc-segments .etc-button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.etc-segments .etc-button:first-child {
+  margin-left: 0;
+  border-radius: var(--etc-radius) 0 0 var(--etc-radius);
+}
+
+.etc-segments .etc-button:last-child {
+  border-radius: 0 var(--etc-radius) var(--etc-radius) 0;
+}
+
+.etc-segments .etc-button[aria-pressed="true"] {
+  position: relative;
+  background: var(--etc-surface-hover);
+  border-color: var(--etc-primary);
+  color: var(--etc-primary);
+  font-weight: 600;
+}
+
+.etc-note {
+  margin: 0;
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+}
+
+.etc-note:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- tables */
+
+.etc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.etc-table th,
+.etc-table td {
+  height: var(--etc-control-height);
+  padding: 0 var(--etc-unit);
+  border-bottom: 1px solid var(--etc-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.etc-table th {
+  position: sticky;
+  top: 0;
+  background: var(--etc-surface-subtle);
+  color: var(--etc-text);
+  font-size: var(--etc-text-small);
+  font-weight: 600;
+}
+
+.etc-table .etc-number {
+  text-align: right;
+}
+
+.etc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.etc-swatch {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+  margin-right: var(--etc-unit);
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ plot */
+
+.etc-plot-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--etc-unit);
+  padding: var(--etc-unit) calc(1.5 * var(--etc-unit));
+  border-bottom: 1px solid var(--etc-border);
+}
+
+.etc-plot-bar .etc-segments {
+  width: 360px;
+}
+
+.etc-plot {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ breakpoints */
+
+@media (max-width: 1100px) {
+  .etc-app {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .etc-plot-bar .etc-segments {
+    width: 280px;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: auto;
+  }
+
+  .etc-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 420px 240px auto;
+    grid-template-areas: "header" "controls" "plot" "details" "footer";
+    height: auto;
+  }
+
+  .etc-subtitle,
+  .etc-status {
+    display: none;
+  }
+
+  .etc-plot-bar .etc-segments {
+    width: 100%;
+  }
+
+  .etc-footer {
+    white-space: normal;
+  }
+}

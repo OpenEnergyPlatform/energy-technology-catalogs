@@ -41,7 +41,11 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.worksheet import Worksheet
 
-from energy_technology_catalogs.costs.core import CostBasis, CostFunction
+from energy_technology_catalogs.costs.core import (
+    CostBasis,
+    CostFunction,
+    currency_label,
+)
 from energy_technology_catalogs.costs.export.formulas import (
     FORM_FORMULAS,
     form_formula,
@@ -608,8 +612,12 @@ class _Builder:
         chart = ScatterChart()
         chart.title = "Specific investment cost"
         chart.style = 13
-        chart.x_axis.title = "Size (size unit of the function)"
-        chart.y_axis.title = "Specific cost (currency per size unit)"
+        units = {f.size_unit for f in self.functions}
+        currencies = {currency_label(f.currency) for f in self.functions}
+        unit = units.pop() if len(units) == 1 else "size unit"
+        currency = currencies.pop() if len(currencies) == 1 else "currency"
+        chart.x_axis.title = f"Size in {unit}"
+        chart.y_axis.title = f"Specific cost in {currency}/{unit}"
         chart.x_axis.scaling.logBase = 10
         chart.x_axis.delete = False
         chart.y_axis.delete = False
@@ -645,7 +653,7 @@ def _readme_lines(builder: _Builder) -> list[str]:
         for f, band in zip(builder.functions, builder.bands)
         if band is not None and not band.live
     ]
-    currencies = sorted({f.currency for f in builder.functions})
+    currencies = sorted({currency_label(f.currency) for f in builder.functions})
     lines = [
         "Investment cost of energy technologies: workbook with live formulas",
         "",

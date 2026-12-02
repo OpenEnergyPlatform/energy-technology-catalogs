@@ -29,6 +29,16 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "e2e: test that drives a browser")
 
 
+@pytest.fixture(scope="session")
+def browser():
+    """Chromium of Playwright, shared by the browser tests (skipped without it)."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as playwright:
+        chromium = playwright.chromium.launch()
+        yield chromium
+        chromium.close()
+
+
 def make_function(**overrides) -> CostFunction:
     """Synthetic cost function for 10 to 1000 kW; ``overrides`` replace fields."""
     fields: dict[str, Any] = dict(

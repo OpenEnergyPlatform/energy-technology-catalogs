@@ -28,6 +28,8 @@ from energy_technology_catalogs.costs.viz.curves import (
     size_grid,
 )
 
+from .conftest import make_function
+
 
 REL = 1e-9
 
@@ -234,3 +236,20 @@ def test_curves_to_frame_columns(power_fn, absolute_fn):
     assert frame["specific"].iloc[:first].to_list() == pytest.approx(curves[0].specific)
     assert frame["specific_low"].iloc[first:].isna().all()
     assert list(curves_to_frame([]).columns) == FRAME_COLUMNS
+
+
+def test_size_range_from_zero_is_plotted():
+    function = make_function(size_min=0.0, size_max=1000.0, uncertainty_lower=-0.1)
+    function = dataclasses.replace(function, uncertainty_upper=0.1)
+    curve = one_curve(function)
+    assert curve.sizes[0] == pytest.approx(1.0) and curve.sizes[-1] == 1000.0
+    assert curve.band_specific is not None
+    assert np.all(np.isfinite(curve.specific))
+
+
+def test_function_outside_a_size_limit_is_left_out_with_note(power_fn):
+    far = make_function(technology="test_large", size_min=2000.0, size_max=9000.0)
+    curves, notes = compute_curves([power_fn, far], CurveSettings(size_max=1500.0))
+    assert [curve.key for curve in curves] == [power_fn.key]
+    assert len(notes) == 1
+    assert "test_large" in notes[0] and "outside the chosen sizes" in notes[0]

@@ -144,6 +144,20 @@ def _technology_type_table() -> dict[str, dict[str, str]]:
         return {row["technology_type"]: dict(row) for row in rows}
 
 
+CURRENCY_SYMBOLS = {"EUR": "€", "USD": "$", "GBP": "£"}
+"""Symbols shown instead of currency codes in labels."""
+
+
+def currency_label(currency: str) -> str:
+    """Symbol of a currency code for axis titles, tables and exported files.
+
+    :param currency: Currency code as stored on a cost function, e.g. ``EUR``.
+    :return: The symbol (``€`` for ``EUR``), or the code itself if no symbol
+        is known.
+    """
+    return CURRENCY_SYMBOLS.get(currency, currency)
+
+
 class CostBasis(Enum):
     """What the form of a cost function returns."""
 

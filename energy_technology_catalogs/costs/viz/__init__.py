@@ -9,6 +9,7 @@ SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://gi
 SPDX-License-Identifier: MIT
 """
 
+from energy_technology_catalogs.costs.core import currency_label
 from energy_technology_catalogs.costs.viz.colors import assign_styles
 from energy_technology_catalogs.costs.viz.curves import (
     Curve,
@@ -23,6 +24,11 @@ from energy_technology_catalogs.costs.viz.figures import (
     plot_cost_functions,
     plot_fit,
     plot_fixed_om,
+    plot_price_index,
+)
+from energy_technology_catalogs.costs.viz.static import (
+    static_payload,
+    write_static_explorer,
 )
 
 
@@ -37,5 +43,9 @@ __all__ = [
     "plot_cost_functions",
     "plot_fixed_om",
     "plot_fit",
+    "plot_price_index",
+    "currency_label",
     "assign_styles",
+    "static_payload",
+    "write_static_explorer",
 ]

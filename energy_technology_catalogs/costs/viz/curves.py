@@ -119,7 +119,8 @@ class Curve:
         operation and maintenance form.
     :param price_year: Price year of the cost values.
     :param include_installation: Planning and installation are included.
-    :param include_tax: Value-added tax is included.
+    :param include_tax: Value-added tax is included; False also for a
+        function without a tax rate, whose cost stays net.
     """
 
     key: CostFunctionKey
@@ -205,7 +206,7 @@ def quantile_multipliers(
         or function.output_mode not in _RELATIVE_MODES
     ):
         return None
-    size = float(np.sqrt(function.size_min * function.size_max))
+    size = float(np.sqrt(_positive_low(function) * function.size_max))
     flags = {
         "include_installation": settings.include_installation,
         "include_tax": settings.include_tax,
@@ -264,10 +265,33 @@ def _support_sizes(form: CostForm | None, low: float, high: float) -> np.ndarray
     return points[(points >= low) & (points <= high)]
 
 
+LOW_SIZE_FRACTION = 1e-3
+"""Smallest plotted size as a fraction of ``size_max`` for a function whose
+size range starts at zero (a logarithmic grid needs a positive start)."""
+
+
+def _positive_low(function: CostFunction) -> float:
+    """Lower size limit of a function, replaced by a positive size if zero."""
+    if function.size_min > 0:
+        return float(function.size_min)
+    return float(function.size_max) * LOW_SIZE_FRACTION
+
+
+def _window(function: CostFunction, settings: CurveSettings) -> tuple[float, float]:
+    """Smallest and largest size of the curve of a function.
+
+    A limit of the settings replaces the limit of the function; the result
+    can be empty (``low > high``) if only one limit is set and the size
+    range of the function lies beyond it.
+    """
+    low = _positive_low(function) if settings.size_min is None else settings.size_min
+    high = function.size_max if settings.size_max is None else settings.size_max
+    return float(low), float(high)
+
+
 def _curve(function: CostFunction, settings: CurveSettings) -> Curve:
     """Calculate the curve of one function."""
-    low = function.size_min if settings.size_min is None else settings.size_min
-    high = function.size_max if settings.size_max is None else settings.size_max
+    low, high = _window(function, settings)
     form_support = _support_sizes(function.form, low, high)
     om_support = _support_sizes(function.fixed_om, low, high)
     limits = np.array([function.size_min, function.size_max])
@@ -325,7 +349,7 @@ def _curve(function: CostFunction, settings: CurveSettings) -> Curve:
         fixed_om_support_sizes=om_support if om_support.size else None,
         price_year=price_year,
         include_installation=settings.include_installation,
-        include_tax=settings.include_tax,
+        include_tax=settings.include_tax and bool(function.tax_rate),
     )
 
 
@@ -335,7 +359,10 @@ def compute_curves(
     """Calculate the curves of cost functions with one size unit.
 
     Functions with another size unit than the active one cannot share the
-    size axis; they are left out and named in the notes.
+    size axis; they are left out and named in the notes, as are functions
+    whose size range lies outside a size limit of the settings. A size range
+    that starts at zero is plotted from ``LOW_SIZE_FRACTION`` of its upper
+    limit.
 
     :param functions: Cost functions.
     :param settings: Settings; None uses the defaults.
@@ -352,6 +379,14 @@ def compute_curves(
             notes.append(
                 f"'{function.name}' is not shown: its size unit is "
                 f"{function.size_unit}, the plot uses {unit}."
+            )
+            continue
+        low, high = _window(function, settings)
+        if low > high:
+            notes.append(
+                f"'{function.name}' is not shown: its size range "
+                f"({function.size_min:g} to {function.size_max:g} {unit}) is "
+                "outside the chosen sizes."
             )
             continue
         curves.append(_curve(function, settings))

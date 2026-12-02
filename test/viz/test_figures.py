@@ -99,7 +99,7 @@ def test_quantity_switch(power_fn, absolute_fn, index):
     specific = build_figure(curves, PlotSettings(quantity="specific"))
     assert traces(specific, "curve")[0].y == pytest.approx(curves[0].specific)
     title = specific.layout.yaxis.title.text
-    assert "EUR/kW" in title and "2025 prices" in title and "net" in title
+    assert "€/kW" in title and "2025 prices" in title and "net" in title
     assert "with installation" in title
     assert specific.layout.xaxis.title.text == "Size in kW"
     assert specific.layout.xaxis.type == "log"
@@ -109,14 +109,14 @@ def test_quantity_switch(power_fn, absolute_fn, index):
     assert traces(absolute, "band_low")[0].y == pytest.approx(
         curves[0].band_specific[0] * curves[0].sizes
     )
-    assert "Investment cost in EUR (" in absolute.layout.yaxis.title.text
+    assert "Investment cost in €<br>(" in absolute.layout.yaxis.title.text
 
     fixed_om = build_figure(curves, PlotSettings(quantity="fixed_om"))
     lines = traces(fixed_om, "curve")
     assert len(lines) == 1  # absolute_fn has no fixed O&M cost
     assert lines[0].y == pytest.approx(curves[0].fixed_om_specific)
     assert traces(fixed_om, "band_low") == []
-    assert "EUR/(kW·a)" in fixed_om.layout.yaxis.title.text
+    assert "€/(kW·a)" in fixed_om.layout.yaxis.title.text
     assert len(traces(fixed_om, "support")[0].x) == 3
 
     with pytest.raises(ValueError):
@@ -128,6 +128,20 @@ def test_axis_title_names_tax_and_mixed_price_years(power_fn, absolute_fn):
     curves, _ = compute_curves([power_fn, other_year], CurveSettings(include_tax=True))
     title = build_figure(curves).layout.yaxis.title.text
     assert "incl. VAT" in title and "price year of each function" in title
+
+
+def test_axis_title_stays_net_without_a_tax_rate(power_fn):
+    no_rate = make_function(source="synthetic C", tax_rate=0.0)
+    with_tax = CurveSettings(include_tax=True)
+    curves, _ = compute_curves([no_rate], with_tax)
+    assert curves[0].include_tax is False
+    title = build_figure(curves).layout.yaxis.title.text
+    assert "(net," in title and "VAT" not in title
+
+    curves, _ = compute_curves([power_fn, no_rate], with_tax)
+    assert [curve.include_tax for curve in curves] == [True, False]
+    title = build_figure(curves).layout.yaxis.title.text
+    assert "incl. VAT where a rate is stored" in title
 
 
 def test_out_of_range_part_is_faded(power_fn):
@@ -228,3 +242,32 @@ def test_public_names():
         "assign_styles",
     }
     assert all(hasattr(viz, name) for name in viz.__all__)
+
+
+def test_currency_label():
+    assert viz.currency_label("EUR") == "€"
+    assert viz.currency_label("CHF") == "CHF"
+
+
+def test_plot_price_index_compares_levels(index):
+    from energy_technology_catalogs.costs import PriceIndex
+
+    flat = PriceIndex({year: 0.02 for year in range(2020, 2026)})
+    figure = viz.plot_price_index(
+        {"Synthetic": index, "2 % per year": flat},
+        base_year=2020,
+        mark_years=[2020, 2025, 2040],
+    )
+    first, second = figure.data
+    assert list(first.x) == list(range(2020, 2026))
+    assert first.y[0] == pytest.approx(100.0)
+    assert first.y[-1] == pytest.approx(100.0 * index.factor(2020, 2025))
+    assert second.y[-1] == pytest.approx(100.0 * 1.02**5)
+    assert len(figure.layout.shapes) == 2  # 2040 is outside the years shown
+    assert figure.layout.showlegend is True
+    assert "2020 = 100" in figure.layout.yaxis.title.text
+
+    single = viz.plot_price_index({"Synthetic": index})
+    assert single.layout.showlegend is False
+    assert single.data[0].x[0] == 2019 and single.data[0].y[0] == pytest.approx(100.0)
+    assert len(viz.plot_price_index({}).data) == 0

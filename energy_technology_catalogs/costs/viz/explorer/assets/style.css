@@ -1,0 +1,645 @@
+/*
+SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://github.com/OpenEnergyPlatform/energy-technology-catalogs>
+SPDX-License-Identifier: MIT
+
+Stylesheet of the cost function explorer.
+
+Structure: one page grid (header, control pane, plot pane, detail pane) that
+fills the viewport; panes never grow, long content scrolls inside a bounded
+area. All sizes derive from one spacing unit and one control height, so the
+edges of controls, sections and panes line up.
+*/
+
+:root {
+  --etc-unit: 8px;
+  --etc-control-height: 32px;
+
+  /* Colours, font, radii and dense text size follow the design tokens of the
+     Open Energy Platform (https://openenergyplatform.org/styleguide/). */
+  --etc-radius: 4px;
+  --etc-radius-small: 2px;
+  --etc-canvas: #f6f9fb;
+  --etc-surface: #ffffff;
+  --etc-surface-subtle: #f6fbff;
+  --etc-surface-hover: #eaf3fa;
+  --etc-border: #e9f0f5;
+  --etc-border-strong: #d7e2ea;
+  --etc-text: #294456;
+  --etc-text-muted: #4d748f;
+  --etc-primary: #1f567d;
+  --etc-secondary: #4b6678;
+  --etc-on-primary: #ffffff;
+  --etc-on-primary-muted: #e7f1f9;
+  --etc-warning: #f0c808;
+  --etc-danger: #cd4759;
+
+  --etc-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --etc-text-small: 0.75rem;
+  --etc-text-base: 0.875rem;
+  --etc-text-title: 1.125rem;
+
+  /* Dash 4 core components read their colours from these variables. */
+  --Dash-Fill-Interactive-Strong: var(--etc-primary);
+  --Dash-Stroke-Strong: var(--etc-border-strong);
+  --Dash-Text-Strong: var(--etc-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--etc-canvas);
+  color: var(--etc-text);
+  font-family: var(--etc-font);
+  font-size: var(--etc-text-base);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ page grid */
+
+.etc-app {
+  display: grid;
+  grid-template-columns: 384px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) 296px auto;
+  grid-template-areas:
+    "header header"
+    "controls plot"
+    "controls details"
+    "footer footer";
+  gap: var(--etc-unit);
+  height: 100vh;
+  padding: 0 var(--etc-unit) var(--etc-unit);
+}
+
+/* Header band in the primary colour, as the navigation bar of the platform;
+   it carries the title and the state of the data, no navigation. */
+.etc-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--etc-unit));
+  min-width: 0;
+  height: calc(var(--etc-control-height) + 2 * var(--etc-unit));
+  margin: 0 calc(-1 * var(--etc-unit));
+  padding: 0 calc(2 * var(--etc-unit));
+  background: var(--etc-primary);
+  color: var(--etc-on-primary);
+}
+
+.etc-title {
+  margin: 0;
+  font-size: var(--etc-text-title);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etc-subtitle {
+  padding-left: calc(2 * var(--etc-unit));
+  border-left: 1px solid var(--etc-on-primary-muted);
+  color: var(--etc-on-primary-muted);
+  white-space: nowrap;
+}
+
+.etc-status {
+  margin-left: auto;
+  color: var(--etc-on-primary-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etc-footer {
+  grid-area: footer;
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etc-footer a {
+  color: var(--etc-primary);
+}
+
+.etc-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--etc-surface);
+  border: 1px solid var(--etc-border);
+  border-radius: var(--etc-radius);
+}
+
+.etc-pane--controls {
+  grid-area: controls;
+}
+
+.etc-pane--plot {
+  grid-area: plot;
+}
+
+.etc-pane--details {
+  grid-area: details;
+}
+
+/* ----------------------------------------------------------------- tabs */
+
+.etc-tabs {
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid var(--etc-border);
+}
+
+.etc-tab {
+  flex: 1 1 0;
+  height: calc(var(--etc-control-height) + var(--etc-unit));
+  padding: 0 var(--etc-unit);
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--etc-border);
+  border-bottom: 2px solid transparent;
+  color: var(--etc-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.etc-tab:last-child {
+  border-right: 0;
+}
+
+.etc-tab[aria-selected="true"] {
+  border-bottom-color: var(--etc-primary);
+  color: var(--etc-primary);
+  font-weight: 600;
+}
+
+.etc-tab-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--etc-unit));
+  padding: calc(1.5 * var(--etc-unit));
+  overflow: hidden;
+}
+
+.etc-tab-panel[hidden] {
+  display: none;
+}
+
+/* A bounded area for long lists: the pane keeps its size, the list scrolls. */
+.etc-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--etc-border);
+  border-radius: var(--etc-radius);
+}
+
+/* ------------------------------------------------------- form and fields */
+
+.etc-form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--etc-unit);
+  align-items: end;
+}
+
+.etc-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.5 * var(--etc-unit));
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.etc-field--3 {
+  grid-column: span 3;
+}
+
+.etc-field--4 {
+  grid-column: span 4;
+}
+
+.etc-field--8 {
+  grid-column: span 8;
+}
+
+.etc-field--12 {
+  grid-column: span 12;
+}
+
+.etc-label {
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+}
+
+.etc-input,
+.etc-select,
+.etc-button {
+  width: 100%;
+  height: var(--etc-control-height);
+  padding: 0 var(--etc-unit);
+  background: var(--etc-surface);
+  border: 1px solid var(--etc-border-strong);
+  border-radius: var(--etc-radius);
+  color: var(--etc-text);
+  font: inherit;
+}
+
+.etc-textarea {
+  width: 100%;
+  min-height: calc(4 * var(--etc-control-height));
+  padding: var(--etc-unit);
+  border: 1px solid var(--etc-border-strong);
+  border-radius: var(--etc-radius);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  resize: none;
+}
+
+.etc-button {
+  color: var(--etc-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.etc-button:hover:not(:disabled) {
+  background: var(--etc-surface-hover);
+}
+
+.etc-button--primary,
+.etc-button--primary:hover:not(:disabled) {
+  background: var(--etc-primary);
+  border-color: var(--etc-primary);
+  color: var(--etc-on-primary);
+}
+
+.etc-button--plain {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--etc-primary);
+  text-decoration: underline;
+}
+
+.etc-button:disabled {
+  color: var(--etc-text-muted);
+  cursor: not-allowed;
+}
+
+.etc-check {
+  display: flex;
+  align-items: center;
+  gap: var(--etc-unit);
+  height: var(--etc-control-height);
+  grid-column: span 6;
+}
+
+.etc-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--etc-primary);
+}
+
+:is(.etc-input, .etc-select, .etc-button, .etc-tab, .etc-textarea, .etc-check input):focus-visible {
+  outline: 2px solid var(--etc-primary);
+  outline-offset: 1px;
+}
+
+/* Segmented choice: one of a few options, shown as joined text buttons. */
+.etc-segments {
+  display: flex;
+}
+
+.etc-segments .etc-button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.etc-segments .etc-button:first-child {
+  margin-left: 0;
+  border-radius: var(--etc-radius) 0 0 var(--etc-radius);
+}
+
+.etc-segments .etc-button:last-child {
+  border-radius: 0 var(--etc-radius) var(--etc-radius) 0;
+}
+
+.etc-segments .etc-button[aria-pressed="true"] {
+  position: relative;
+  background: var(--etc-surface-hover);
+  border-color: var(--etc-primary);
+  color: var(--etc-primary);
+  font-weight: 600;
+}
+
+/* Rarely used settings: closed by default, opens in place. */
+.etc-more {
+  border-top: 1px solid var(--etc-border);
+  padding-top: var(--etc-unit);
+}
+
+.etc-more > summary {
+  height: var(--etc-control-height);
+  line-height: var(--etc-control-height);
+  color: var(--etc-text-muted);
+  cursor: pointer;
+}
+
+.etc-note {
+  margin: 0;
+  color: var(--etc-text-muted);
+  font-size: var(--etc-text-small);
+}
+
+/* Status note: light band with a bar in the status colour; the text keeps
+   the text colour, so the message never rests on colour alone. */
+.etc-note--warning {
+  padding: calc(0.5 * var(--etc-unit)) var(--etc-unit);
+  background: var(--etc-surface-subtle);
+  border-left: 4px solid var(--etc-warning);
+  color: var(--etc-text);
+}
+
+.etc-note--error {
+  padding: calc(0.5 * var(--etc-unit)) var(--etc-unit);
+  background: var(--etc-surface-subtle);
+  border-left: 4px solid var(--etc-danger);
+  color: var(--etc-text);
+}
+
+/* ---------------------------------------------------------------- tables */
+
+.etc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.etc-table th,
+.etc-table td {
+  height: var(--etc-control-height);
+  padding: 0 var(--etc-unit);
+  border-bottom: 1px solid var(--etc-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.etc-table th {
+  position: sticky;
+  top: 0;
+  background: var(--etc-surface-subtle);
+  color: var(--etc-text);
+  font-size: var(--etc-text-small);
+  font-weight: 600;
+}
+
+.etc-table .etc-number {
+  text-align: right;
+}
+
+.etc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Selection rows: a table whose cells hold controls. */
+.etc-table--selection {
+  table-layout: fixed;
+}
+
+.etc-table--selection th:nth-child(1) {
+  width: 44%;
+}
+
+.etc-table--selection th:nth-child(3) {
+  width: 72px;
+}
+
+.etc-table--selection th:nth-child(4) {
+  width: 48px;
+}
+
+.etc-table--selection th:nth-child(5) {
+  width: 64px;
+}
+
+.etc-table--controls td {
+  padding: calc(0.5 * var(--etc-unit));
+  height: calc(var(--etc-control-height) + var(--etc-unit));
+}
+
+.etc-swatch {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+  margin-right: var(--etc-unit);
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ plot */
+
+.etc-plot-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--etc-unit);
+  padding: var(--etc-unit) calc(1.5 * var(--etc-unit));
+  border-bottom: 1px solid var(--etc-border);
+}
+
+.etc-plot-bar .etc-segments {
+  width: 360px;
+}
+
+.etc-plot {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--etc-unit);
+}
+
+.etc-plot > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Small figure inside a control tab, e.g. the price index preview. */
+.etc-preview {
+  flex: 1 1 auto;
+  min-height: 120px;
+  border: 1px solid var(--etc-border);
+  border-radius: var(--etc-radius);
+}
+
+.etc-preview > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------ breakpoints */
+
+@media (max-width: 1100px) {
+  .etc-app {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .etc-plot-bar .etc-segments {
+    width: 280px;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: auto;
+  }
+
+  .etc-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 360px 420px 296px auto;
+    grid-template-areas: "header" "controls" "plot" "details" "footer";
+    height: auto;
+  }
+}
+
+/* ------------------------------------------------- states set by the app */
+
+.etc-tab--active {
+  border-bottom-color: var(--etc-primary);
+  color: var(--etc-primary);
+  font-weight: 600;
+}
+
+.etc-segments .etc-button--pressed {
+  position: relative;
+  background: var(--etc-surface-hover);
+  border-color: var(--etc-primary);
+  color: var(--etc-primary);
+  font-weight: 600;
+}
+
+.etc-field--5 {
+  grid-column: span 5;
+}
+
+.etc-form--top {
+  align-items: start;
+}
+
+.etc-form--fill {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.etc-form--fill > .etc-field {
+  height: 100%;
+  min-height: 0;
+}
+
+.etc-note--pad {
+  padding: var(--etc-unit);
+}
+
+.etc-plot-messages {
+  margin: var(--etc-unit) calc(1.5 * var(--etc-unit)) 0;
+}
+
+.etc-plot-messages[hidden] {
+  display: none;
+}
+
+.etc-upload .etc-button {
+  width: 100%;
+}
+
+/* Dropdowns and inputs of the app: our own classes sit on the trigger
+   button and on the box around the input element. */
+.etc-dropdown {
+  width: 100%;
+  height: var(--etc-control-height);
+  min-height: var(--etc-control-height);
+  border-radius: var(--etc-radius);
+  font: inherit;
+}
+
+.etc-input > input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.etc-input:focus-within {
+  outline: 2px solid var(--etc-primary);
+  outline-offset: 1px;
+}
+
+/* Selection rows: technology on its own line, then source, year, count. */
+.etc-row {
+  padding: var(--etc-unit);
+  border-bottom: 1px solid var(--etc-border);
+}
+
+.etc-row:last-child {
+  border-bottom: 0;
+}
+
+.etc-row-end {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--etc-control-height);
+}
+
+/* The first column names the function; long names are cut, the full text
+   is in the title of the cell. */
+.etc-table td:first-child {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.etc-check.etc-field--12 {
+  grid-column: span 12;
+}
+
+.etc-check.etc-field--3 {
+  grid-column: span 3;
+}
+
+.etc-check label {
+  display: flex;
+  align-items: center;
+  gap: var(--etc-unit);
+}
+
+.etc-row-end .etc-note {
+  white-space: nowrap;
+}
+
+.etc-fit-result .etc-preview {
+  min-height: 0;
+}
+
+.etc-fit-result {
+  gap: var(--etc-unit);
+}
