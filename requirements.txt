@@ -5,6 +5,7 @@
 
 build
 bump-my-version
+dash
 mike
 mkdocs
 mkdocs-material
@@ -13,6 +14,7 @@ mkdocstrings-python-legacy
 numpy
 openpyxl
 pandas
+plotly
 pre-commit
 pytest
 pytest-cov

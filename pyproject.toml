@@ -32,6 +32,12 @@ dependencies = [
     "requests>=2.28",
 ]
 
+[project.optional-dependencies]
+viz = [
+    "plotly>=6",
+    "dash>=4",
+]
+
 [project.urls]
 Homepage = "https://github.com/OpenEnergyPlatform/energy-technology-catalogs"
 Source = "https://github.com/OpenEnergyPlatform/energy-technology-catalogs"
