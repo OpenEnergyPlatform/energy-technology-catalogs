@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Add cost function sub-package [(#7)](https://github.com/OpenEnergyPlatform/energy-technology-catalogs/pull/7)
+- Add data access for cost functions from the OEP [(#8)](https://github.com/OpenEnergyPlatform/energy-technology-catalogs/pull/8)
 
 ### Changed
 - Set up the repository from the super-repo template [(#3)](https://github.com/OpenEnergyPlatform/energy-technology-catalogs/pull/3)
