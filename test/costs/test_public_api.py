@@ -42,6 +42,10 @@ PUBLIC_NAMES = {
     "read_cost_functions",
     "write_cost_functions",
     "CostFunctionRegistry",
+    "FunctionRef",
+    "OriginInfo",
+    "OriginComparison",
+    "CostFunctionCollection",
 }
 
 

@@ -8,6 +8,7 @@ SPDX-License-Identifier: MIT
 """
 
 import logging
+import os
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -17,18 +18,21 @@ import energy_technology_catalogs.sources as sources
 from energy_technology_catalogs.costs import (
     CostBasis,
     CostFunction,
+    CostFunctionCollection,
     CostFunctionRegistry,
     PowerLaw,
     TechnologyType,
 )
 from energy_technology_catalogs.sources import (
     ADAPTERS,
+    CatalogSpec,
     ConversionError,
     ConversionIssue,
     ConversionResult,
     KWWTechnikkatalogAdapter,
     OEPUnavailable,
     catalog_attribution,
+    load_collection,
     load_cost_functions,
 )
 
@@ -213,10 +217,106 @@ def test_default_adapter_table():
     assert ADAPTERS["kww_technikkatalog"] is KWWTechnikkatalogAdapter
 
 
+@pytest.fixture
+def oep_down(monkeypatch, stub):
+    """Stub adapter with two functions; ``load_cost_functions`` fails for "oep"."""
+    adapter = stub([_function("T"), _function("U")])
+    real = sources.load_cost_functions
+
+    def load(catalog="kww_technikkatalog", source="auto", **kwargs):
+        if source == "oep":
+            raise OEPUnavailable("synthetic outage")
+        return real(catalog, source, **kwargs)
+
+    monkeypatch.setattr(sources, "load_cost_functions", load)
+    return adapter
+
+
+def test_load_collection_snapshot():
+    collection = load_collection([("kww_technikkatalog", "snapshot")])
+    assert isinstance(collection, CostFunctionCollection)
+    [info] = collection.origins()
+    assert info.name == "kww_technikkatalog:snapshot"
+    assert info.kind == "catalog"
+    assert info.failed is False
+    assert info.attribution and info.attribution["title"]
+    assert info.label.endswith("(snapshot)")
+    assert len(collection) > 0
+    assert len(collection.registry(info.name)) == len(collection)
+
+
+def test_load_collection_keeps_going_when_one_origin_fails(oep_down):
+    collection = load_collection(
+        [CatalogSpec("kww_technikkatalog", "oep"), ("kww_technikkatalog", "snapshot")]
+    )
+    first, second = collection.origins()
+    assert first.name == "kww_technikkatalog:oep"
+    assert first.failed is True
+    assert len(collection.registry(first.name)) == 0
+    assert "synthetic outage" in first.message
+    assert second.name == "kww_technikkatalog:snapshot"
+    assert second.failed is False
+    assert second.label == "Stub catalog (snapshot)"
+    assert len(collection.registry(second.name)) == 2
+    assert len(collection) == 2
+
+
+def test_load_collection_auto_names_the_reading_used(oep_down):
+    collection = load_collection([("kww_technikkatalog", "auto")])
+    [info] = collection.origins()
+    assert info.name == "kww_technikkatalog:snapshot"
+    assert info.failed is False
+    assert len(collection) == 2
+
+
+def test_load_collection_skips_an_origin_already_loaded(oep_down):
+    collection = load_collection([("kww_technikkatalog", "auto")])
+    again = load_collection(
+        [("kww_technikkatalog", "snapshot"), ("kww_technikkatalog", "auto")],
+        collection=collection,
+    )
+    assert again is collection
+    assert [info.name for info in collection.origins()] == [
+        "kww_technikkatalog:snapshot"
+    ]
+    assert len(collection) == 2
+
+
+def test_load_collection_unknown_catalog_raises():
+    with pytest.raises(ValueError, match="unknown catalog"):
+        load_collection([("no_such_catalog", "snapshot")])
+    with pytest.raises(ValueError, match="web"):
+        load_collection([("kww_technikkatalog", "web")])
+
+
+def test_catalog_spec_name():
+    assert CatalogSpec().name() == "kww_technikkatalog:auto"
+    assert CatalogSpec("kww_technikkatalog", "oep").name() == "kww_technikkatalog:oep"
+
+
+@pytest.mark.network
+@pytest.mark.skipif(
+    os.environ.get("ETC_NETWORK_TESTS") != "1",
+    reason="set ETC_NETWORK_TESTS=1 to read the Open Energy Platform",
+)
+def test_oep_and_snapshot_compare():
+    collection = load_collection(
+        [("kww_technikkatalog", "oep"), ("kww_technikkatalog", "snapshot")]
+    )
+    oep, snapshot = (info.name for info in collection.origins())
+    result = collection.compare(oep, snapshot)
+    parts = (result.equal, result.different, result.only_first, result.only_second)
+    assert all(isinstance(part, tuple) for part in parts)
+    keys = {ref.key for ref in collection.refs()}
+    assert sum(len(part) for part in parts) == len(keys)
+
+
 def test_public_names():
     for name in sources.__all__:
         assert getattr(sources, name) is not None, name
     assert {
+        "load_collection",
+        "CatalogSpec",
         "load_cost_functions",
         "catalog_attribution",
         "ADAPTERS",
@@ -228,3 +328,23 @@ def test_public_names():
         "ConversionResult",
         "CatalogAdapter",
     } <= set(sources.__all__)
+
+
+def test_load_collection_replaces_a_failed_origin(monkeypatch, stub):
+    stub([_function("T"), _function("U")])
+    real = sources.load_cost_functions
+    down = {"oep": True}
+
+    def load(catalog="kww_technikkatalog", source="auto", **kwargs):
+        if source == "oep" and down["oep"]:
+            raise OEPUnavailable("synthetic outage")
+        return real(catalog, "snapshot" if source == "oep" else source, **kwargs)
+
+    monkeypatch.setattr(sources, "load_cost_functions", load)
+    collection = load_collection([("kww_technikkatalog", "oep")])
+    assert collection.info("kww_technikkatalog:oep").failed is True
+    down["oep"] = False
+    load_collection([("kww_technikkatalog", "oep")], collection=collection)
+    info = collection.info("kww_technikkatalog:oep")
+    assert info.failed is False and len(collection) == 2
+    assert [o.name for o in collection.origins()] == ["kww_technikkatalog:oep"]

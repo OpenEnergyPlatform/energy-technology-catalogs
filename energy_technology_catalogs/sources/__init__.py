@@ -6,6 +6,9 @@ in the package and converts them into the data model of the package.
 catalog from :data:`ADAPTERS`, reads the rows, converts them into cost
 functions and adds them to a
 :class:`~energy_technology_catalogs.costs.CostFunctionRegistry`.
+:func:`load_collection` loads one or more catalog readings as origins of a
+:class:`~energy_technology_catalogs.costs.CostFunctionCollection`, e.g. the
+OEP table and the snapshot side by side.
 
 SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://github.com/OpenEnergyPlatform/energy-technology-catalogs>
 SPDX-License-Identifier: MIT
@@ -14,9 +17,14 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
-from typing import get_args
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from typing import cast, get_args
 
+from energy_technology_catalogs.costs.collection import (
+    CostFunctionCollection,
+    OriginInfo,
+)
 from energy_technology_catalogs.costs.registry import CostFunctionRegistry
 from energy_technology_catalogs.sources.base import (
     CatalogAdapter,
@@ -127,8 +135,174 @@ def catalog_attribution(catalog: str = "kww_technikkatalog") -> dict[str, str]:
     return dict(ADAPTERS[catalog]().attribution)
 
 
+_READING_LABELS: dict[str, str] = {"oep": "OEP", "snapshot": "snapshot"}
+"""Label suffix of an origin by the reading it was loaded from."""
+
+
+@dataclass(frozen=True)
+class CatalogSpec:
+    """Request to load a catalog as an origin of a collection.
+
+    :param catalog: Catalog name, a key of :data:`ADAPTERS`.
+    :param source: ``"oep"``, ``"snapshot"`` or ``"auto"`` (the OEP, the
+        snapshot if the OEP is unavailable).
+    """
+
+    catalog: str = "kww_technikkatalog"
+    source: SourceMode = "auto"
+
+    def name(self) -> str:
+        """Return ``"<catalog>:<source>"``; with ``"auto"`` not an origin name."""
+        return f"{self.catalog}:{self.source}"
+
+
+def _check_spec(spec: CatalogSpec | tuple[str, str]) -> CatalogSpec:
+    """Convert a spec and check catalog and source.
+
+    :raises ValueError: For an unknown catalog or source.
+    """
+    if not isinstance(spec, CatalogSpec):
+        catalog, source = spec
+        spec = CatalogSpec(catalog, cast(SourceMode, source))  # checked below
+    if spec.catalog not in ADAPTERS:
+        raise ValueError(
+            f"unknown catalog {spec.catalog!r}; "
+            f"known catalogs: {', '.join(sorted(ADAPTERS))}"
+        )
+    if spec.source not in get_args(SourceMode):
+        raise ValueError(
+            f"source must be one of {', '.join(get_args(SourceMode))}, "
+            f"got {spec.source!r}"
+        )
+    return spec
+
+
+def _read(catalog: str, reading: SourceMode) -> tuple[CostFunctionRegistry, int]:
+    """Load one reading of a catalog; return the functions and the issue count."""
+    issues: list[ConversionIssue] = []
+    # looked up at call time, so tests can replace the module attribute
+    registry = load_cost_functions(catalog, reading, issues=issues)
+    return registry, len(issues)
+
+
+def _load_origin(
+    catalog: str, readings: tuple[SourceMode, ...], collection: CostFunctionCollection
+) -> None:
+    """Add the first reading of ``readings`` that loads; a failed origin else.
+
+    A reading after the first is tried only if the one before raised
+    :class:`OEPUnavailable`. An origin whose name is already in
+    ``collection`` is not added again, unless it is a failed one: a reading
+    that loads now replaces it.
+    """
+    attribution = catalog_attribution(catalog)
+    title = attribution.get("title", catalog)
+    notes: list[str] = []
+    for i, reading in enumerate(readings):
+        name = f"{catalog}:{reading}"
+        label = f"{title} ({_READING_LABELS[reading]})"
+        try:
+            registry, n_issues = _read(catalog, reading)
+        except OEPUnavailable as error:
+            reason = f"OEP unavailable: {error}"
+            if i + 1 < len(readings):
+                logger.warning("%s: %s; reading the snapshot.", catalog, reason)
+                notes.append(f"{reason}; read the snapshot instead.")
+                continue
+        except Exception as error:  # a failing origin must not stop the others
+            reason = f"{type(error).__name__}: {error}"
+        else:
+            known = {info.name: info for info in collection.origins()}
+            if name in known:
+                if not known[name].failed:
+                    logger.info("Origin '%s' is already loaded; skipped.", name)
+                    return
+                # an earlier attempt failed: the reading replaces its entry
+                collection.remove_origin(name)
+            message = " ".join(
+                [
+                    f"Loaded {len(registry)} cost functions "
+                    f"(conversion notes: {n_issues}).",
+                    *notes,
+                ]
+            )
+            collection.add_origin(
+                OriginInfo(
+                    name=name,
+                    label=label,
+                    kind="catalog",
+                    attribution=attribution,
+                    n_issues=n_issues,
+                    message=message,
+                ),
+                registry,
+            )
+            return
+        logger.warning("Loading origin '%s' failed: %s", name, reason)
+        if name not in {info.name for info in collection.origins()}:
+            collection.add_origin(
+                OriginInfo(
+                    name=name,
+                    label=label,
+                    kind="catalog",
+                    attribution=attribution,
+                    message=" ".join([*notes, f"Loading failed: {reason}"]),
+                    failed=True,
+                )
+            )
+        return
+
+
+def load_collection(
+    specs: Iterable[CatalogSpec | tuple[str, str]] = (CatalogSpec(),),
+    collection: CostFunctionCollection | None = None,
+) -> CostFunctionCollection:
+    """Load catalogs as origins of a collection of cost functions.
+
+    Each spec becomes one origin named after the reading used,
+    ``"<catalog>:oep"`` or ``"<catalog>:snapshot"``, labelled
+    ``"<title> (OEP)"`` or ``"<title> (snapshot)"``. ``"auto"`` tries the OEP
+    and, if it is unavailable, the snapshot. An origin that fails to load is
+    added without functions, with ``failed=True`` and the reason in its
+    ``message``; it does not stop the other specs. An origin that is loaded
+    in the collection is skipped, and ``"auto"`` is skipped if a loaded
+    reading of the catalog is present; a failed origin is tried again and
+    replaced if the reading loads now.
+
+    :param specs: Catalogs to load, as :class:`CatalogSpec` or
+        ``(catalog, source)`` tuples.
+    :param collection: Collection the origins are added to; a new one if
+        None.
+    :return: The collection.
+    :raises ValueError: For an unknown catalog or source (checked for all
+        specs before anything is loaded).
+    """
+    checked = [_check_spec(spec) for spec in specs]
+    target = collection if collection is not None else CostFunctionCollection()
+    for spec in checked:
+        present = {info.name: info for info in target.origins()}
+        if spec.source == "auto":
+            readings: tuple[SourceMode, ...] = ("oep", "snapshot")
+            if any(
+                f"{spec.catalog}:{r}" in present
+                and not present[f"{spec.catalog}:{r}"].failed
+                for r in readings
+            ):
+                logger.info("Catalog '%s' is already loaded; skipped.", spec.catalog)
+                continue
+        else:
+            readings = (spec.source,)
+            if spec.name() in present and not present[spec.name()].failed:
+                logger.info("Origin '%s' is already loaded; skipped.", spec.name())
+                continue
+        _load_origin(spec.catalog, readings, target)
+    return target
+
+
 __all__ = [
     "ADAPTERS",
+    "CatalogSpec",
+    "load_collection",
     "catalog_attribution",
     "CatalogAdapter",
     "ConversionError",

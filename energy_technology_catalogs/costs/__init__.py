@@ -9,7 +9,8 @@ its size. The sub-package provides
 - uncertainty of parameters and of the cost,
 - splitting a total size into units,
 - fitting forms to data and calibrating existing functions,
-- reading and writing CSV, Excel and JSON files, and a registry.
+- reading and writing CSV, Excel and JSON files, a registry, and a
+  collection of functions from several origins.
 
 Ported from the Uni Kassel cost function module v3.0.0 and extended by
 further function forms.
@@ -18,6 +19,12 @@ SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://gi
 SPDX-License-Identifier: MIT
 """
 
+from energy_technology_catalogs.costs.collection import (
+    CostFunctionCollection,
+    FunctionRef,
+    OriginComparison,
+    OriginInfo,
+)
 from energy_technology_catalogs.costs.core import (
     CostBasis,
     CostFunction,
@@ -97,4 +104,8 @@ __all__ = [
     "read_cost_functions",
     "write_cost_functions",
     "CostFunctionRegistry",
+    "FunctionRef",
+    "OriginInfo",
+    "OriginComparison",
+    "CostFunctionCollection",
 ]
