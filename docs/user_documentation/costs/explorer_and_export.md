@@ -44,6 +44,14 @@ Runnable scripts for everything on this page are in [Examples](examples.md).
   axis: one unit is active, the other functions are listed in a note.
 - Colour stands for the technology type, the line pattern tells the
   functions of one type apart.
+- Every figure has a frame around the plot area. The cost axis title stands
+  above the plot area, with the quantity and its unit on the first line and
+  the notes (tax, installation, price year) below, so that it is readable in
+  a low figure too. A logarithmic axis labels 1, 2 and 5 of each decade.
+  Legend labels longer than 60 characters lose their middle (the full text
+  is in the hover label), and a long legend scrolls instead of covering the
+  plot.
+- `PlotSettings(minor_grid=True)` adds minor gridlines.
 
 ## Plot functions
 
@@ -78,6 +86,10 @@ figure.show()
 | `curves_to_frame(curves)` | Curves as a long table, e.g. for a CSV file |
 | `build_figure(curves, plot)` | Figure from curves that were computed before |
 
+`plot_cost_functions`, `plot_fixed_om`, `compute_curves` and `probe` take
+`origins=[...]` with one entry per function when the functions come from
+several data origins (see [Comparing data origins](#comparing-data-origins)).
+
 `CurveSettings` holds what is calculated (size range, installation, tax,
 extrapolation, target price year and price index, uncertainty), `PlotSettings`
 how it is drawn (quantity, axes, title, legend, curve styles). The figures are
@@ -91,9 +103,10 @@ python -m energy_technology_catalogs.costs.viz.explorer --source snapshot
 ```
 
 The command starts a local server and prints its address
-(`http://127.0.0.1:8050`). `--source` selects the catalog data: `auto` (the
-Open Energy Platform, the packaged snapshot if it cannot be reached), `oep`,
-`snapshot` or `none`; `--port` and `--host` change the address. The server
+(`http://127.0.0.1:8050`). `--source` selects the catalog data ticked at
+the start: `auto` (the Open Energy Platform, the packaged snapshot if it
+cannot be reached), `oep`, `snapshot` or `none`; `--port` and `--host`
+change the address. The server
 is meant for the own computer: it binds to `127.0.0.1` unless another host
 is given.
 
@@ -111,15 +124,15 @@ below the plot.
 
 | Tab | Content |
 |---|---|
-| Data | Catalog source; add functions from a CSV, XLSX or JSON file |
-| Selection | Rows of technology, source and year; all functions matching any row are plotted |
+| Data | Catalog data to load; add functions from a CSV, XLSX or JSON file; table of the loaded data origins |
+| Selection | Rows of technology, origin, source and year; all functions matching any row are plotted |
 | Cost | Installation, tax, extrapolation, size range, logarithmic axes |
 | Uncertainty | Bands, distribution, quantiles |
 | Prices | Target price year, price index, a second index for comparison, preview of the price levels |
 | Function details | Form, parameters, size range and the other data of the selected functions |
 | Probe | Cost of every selected function at one size |
 | Fit and calibrate | Fit a form to pasted data points; shift a selected function to a known point |
-| Plot settings | Label, colour, line pattern and width per curve; title and font |
+| Plot settings | Label, colour, line pattern and width per curve; minor gridlines; title and font |
 | Export | CSV of the curves, Excel workbook, static HTML page, session file |
 
 **Fit:** paste one size and one cost per line (separated by a semicolon, a
@@ -133,8 +146,60 @@ function is changed so that it passes through the first data point and is
 added with the source "calibrated (session)".
 
 Functions that are added, fitted or calibrated live in the browser session
-only. "Save session" writes them, the selection and all settings to a JSON
-file; "Load session" restores them.
+only. "Save session" writes them, the selection, the ticked catalog data and
+all settings to a JSON file; "Load session" restores them. Session files of
+the previous format (version 1) are still read.
+
+### Comparing data origins
+
+An **origin** is where cost functions were loaded from: one reading of a
+catalog (the Open Energy Platform or the packaged snapshot), an uploaded
+file, or the functions fitted and calibrated in the session. The **source**
+of a function remains the publication it names. The same function
+(technology, source, investment year) can therefore be loaded from several
+origins at once.
+
+- On the "Data" tab, tick the catalog data to load. Each uploaded file
+  becomes an origin of its own. The table below lists every origin with its
+  number of functions and conversion notes; file and session origins can be
+  removed there. An origin that could not be loaded is listed with the
+  reason, the others stay usable.
+- A selection row without an origin ("All origins") selects the matching
+  functions of every origin: the curves of one function from two origins
+  are drawn in the same colour with different line patterns, and the legend
+  names the origin. Choose an origin in the row to see one of them.
+- With two catalog origins loaded, a note on the "Data" tab counts the
+  functions that are equal, different, or held by one origin only.
+- The tables, the CSV file, the workbook and the static page carry the
+  origin.
+
+In Python the same is done with `CostFunctionCollection`:
+
+```python
+from energy_technology_catalogs.sources import load_collection
+
+collection = load_collection(
+    [("kww_technikkatalog", "oep"), ("kww_technikkatalog", "snapshot")]
+)
+comparison = collection.compare(
+    "kww_technikkatalog:oep", "kww_technikkatalog:snapshot"
+)
+print(comparison.summary())
+```
+
+A further catalog becomes available here as soon as the package has an
+adapter for it.
+
+### Resizing the panes
+
+The border between the settings and the plot and the border between the plot
+and the tables can be moved: drag the border, or focus it with the Tab key
+and use the arrow keys (Home and End jump to the limits). A double click or
+Escape restores the default. The settings pane is 280 to 560 px wide (at
+most 45 % of the window), the table pane 160 to 520 px high (at most 60 %
+of the window). The sizes are not stored: reloading the page restores the
+defaults. Below a window width of 720 px the panes are stacked and cannot
+be resized.
 
 ## Static explorer page
 
@@ -142,8 +207,9 @@ A static explorer of the catalog functions is part of this documentation:
 <a href="../../../explorer/index.html">open the static explorer</a>.
 It is one HTML file
 without a server. It offers the selection, the three quantities,
-installation, tax, target price year, bands, logarithmic axes and the cost at
-one size. It cannot extrapolate, fit or calibrate, and the cost at a size is
+installation, tax, target price year, bands, logarithmic axes, minor
+gridlines and the cost at one size; with functions from several data origins
+(`origins=[...]`) it also offers a choice of the origin. It cannot extrapolate, fit or calibrate, and the cost at a size is
 interpolated between the calculated points of a curve (labelled
 "interpolated" on the page).
 

@@ -86,3 +86,9 @@ optional dependencies: `pip install energy-technology-catalogs[viz]`.
 ```python
 --8<-- "examples/11_run_explorer.py"
 ```
+
+## Comparing data origins
+
+```python
+--8<-- "examples/12_compare_origins.py"
+```
