@@ -1,0 +1,1375 @@
+﻿id;uid;technologie;dimensionierung;dimensionierungseinheit;parameter;jahr;wert;einheit;unsicherheit;quellen;anmerkungen
+133;pelletkessel_dezentral_10_kwth_thermische_leistung_kwth;Pelletkessel_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;
+134;pelletkessel_dezentral_20_kwth_thermische_leistung_kwth;Pelletkessel_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;
+135;pelletkessel_dezentral_30_kwth_thermische_leistung_kwth;Pelletkessel_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;
+136;pelletkessel_dezentral_60_kwth_thermische_leistung_kwth;Pelletkessel_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+137;pelletkessel_dezentral_100_kwth_thermische_leistung_kwth;Pelletkessel_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+143;pelletkessel_dezentral_10_kwth_lebensdauer_a;Pelletkessel_dezentral;10;kWth;Lebensdauer;2026;25;a;0,2;[9];
+144;pelletkessel_dezentral_20_kwth_lebensdauer_a;Pelletkessel_dezentral;20;kWth;Lebensdauer;2026;25;a;0,2;[9];
+145;pelletkessel_dezentral_30_kwth_lebensdauer_a;Pelletkessel_dezentral;30;kWth;Lebensdauer;2026;25;a;0,2;[9];
+146;pelletkessel_dezentral_60_kwth_lebensdauer_a;Pelletkessel_dezentral;60;kWth;Lebensdauer;2026;25;a;0,2;[9];
+147;pelletkessel_dezentral_100_kwth_lebensdauer_a;Pelletkessel_dezentral;100;kWth;Lebensdauer;2026;25;a;0,2;[9];
+158;pelletkessel_dezentral_10_kwth_davon_installationskosten_prozent;Pelletkessel_dezentral;10;kWth;davon Installationskosten;2026;40;%;0,2;[8];J
+159;pelletkessel_dezentral_20_kwth_davon_installationskosten_prozent;Pelletkessel_dezentral;20;kWth;davon Installationskosten;2026;40;%;0,2;[8];J
+160;pelletkessel_dezentral_30_kwth_davon_installationskosten_prozent;Pelletkessel_dezentral;30;kWth;davon Installationskosten;2026;40;%;0,2;[8];J
+161;pelletkessel_dezentral_60_kwth_davon_installationskosten_prozent;Pelletkessel_dezentral;60;kWth;davon Installationskosten;2026;40;%;0,2;[8];J
+162;pelletkessel_dezentral_100_kwth_davon_installationskosten_prozent;Pelletkessel_dezentral;100;kWth;davon Installationskosten;2026;40;%;0,2;[8];J
+168;pelletkessel_dezentral_10_kwth_investitionskosten_gesamt_euro;Pelletkessel_dezentral;10;kWth;Investitionskosten gesamt;2026;34500;€;0,2;;
+169;pelletkessel_dezentral_20_kwth_investitionskosten_gesamt_euro;Pelletkessel_dezentral;20;kWth;Investitionskosten gesamt;2026;45800;€;0,2;;
+170;pelletkessel_dezentral_30_kwth_investitionskosten_gesamt_euro;Pelletkessel_dezentral;30;kWth;Investitionskosten gesamt;2026;54300;€;0,2;;
+171;pelletkessel_dezentral_60_kwth_investitionskosten_gesamt_euro;Pelletkessel_dezentral;60;kWth;Investitionskosten gesamt;2026;75600;€;0,2;;
+172;pelletkessel_dezentral_100_kwth_investitionskosten_gesamt_euro;Pelletkessel_dezentral;100;kWth;Investitionskosten gesamt;2026;97000;€;0,2;;
+173;pelletkessel_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;Pelletkessel_dezentral;10;kWth;Jährliche Fixkosten O&;2026;1300;€/a;;[9];M
+174;pelletkessel_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Pelletkessel_dezentral;20;kWth;Jährliche Fixkosten O&;2026;1600;€/a;;[9];M
+175;pelletkessel_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;Pelletkessel_dezentral;30;kWth;Jährliche Fixkosten O&;2026;1800;€/a;;[9];M
+176;pelletkessel_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;Pelletkessel_dezentral;60;kWth;Jährliche Fixkosten O&;2026;2300;€/a;;[9];M
+177;pelletkessel_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;Pelletkessel_dezentral;100;kWth;Jährliche Fixkosten O&;2026;2800;€/a;;[9];M
+188;pelletkessel_dezentral_kostenkurve_parameter_a_2026;Pelletkessel_dezentral;;;Parameter a;2026;12002,0010672242;;;;
+189;pelletkessel_dezentral_kostenkurve_parameter_a_2030;Pelletkessel_dezentral;;;Parameter a;2030;12002,0010672242;;;;
+190;pelletkessel_dezentral_kostenkurve_parameter_a_2035;Pelletkessel_dezentral;;;Parameter a;2035;12002,0010672242;;;;
+191;pelletkessel_dezentral_kostenkurve_parameter_a_2040;Pelletkessel_dezentral;;;Parameter a;2040;12002,0010672242;;;;
+192;pelletkessel_dezentral_kostenkurve_parameter_a_2045;Pelletkessel_dezentral;;;Parameter a;2045;12002,0010672242;;;;
+193;pelletkessel_dezentral_kostenkurve_parameter_b_2026;Pelletkessel_dezentral;;;Parameter b;2026;0,45028764092611195;;;;
+194;pelletkessel_dezentral_kostenkurve_parameter_b_2030;Pelletkessel_dezentral;;;Parameter b;2030;0,45028764092611195;;;;
+195;pelletkessel_dezentral_kostenkurve_parameter_b_2035;Pelletkessel_dezentral;;;Parameter b;2035;0,45028764092611195;;;;
+196;pelletkessel_dezentral_kostenkurve_parameter_b_2040;Pelletkessel_dezentral;;;Parameter b;2040;0,45028764092611195;;;;
+197;pelletkessel_dezentral_kostenkurve_parameter_b_2045;Pelletkessel_dezentral;;;Parameter b;2045;0,45028764092611195;;;;
+198;hackschnitzelkessel_dezentral_20_kwth_thermische_leistung_kwth;Hackschnitzelkessel_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;
+199;hackschnitzelkessel_dezentral_30_kwth_thermische_leistung_kwth;Hackschnitzelkessel_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;
+200;hackschnitzelkessel_dezentral_40_kwth_thermische_leistung_kwth;Hackschnitzelkessel_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;
+201;hackschnitzelkessel_dezentral_60_kwth_thermische_leistung_kwth;Hackschnitzelkessel_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+202;hackschnitzelkessel_dezentral_100_kwth_thermische_leistung_kwth;Hackschnitzelkessel_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+208;hackschnitzelkessel_dezentral_20_kwth_lebensdauer_a;Hackschnitzelkessel_dezentral;20;kWth;Lebensdauer;2026;25;a;;[9];
+209;hackschnitzelkessel_dezentral_30_kwth_lebensdauer_a;Hackschnitzelkessel_dezentral;30;kWth;Lebensdauer;2026;25;a;;[9];
+210;hackschnitzelkessel_dezentral_40_kwth_lebensdauer_a;Hackschnitzelkessel_dezentral;40;kWth;Lebensdauer;2026;25;a;;[9];
+211;hackschnitzelkessel_dezentral_60_kwth_lebensdauer_a;Hackschnitzelkessel_dezentral;60;kWth;Lebensdauer;2026;25;a;;[9];
+212;hackschnitzelkessel_dezentral_100_kwth_lebensdauer_a;Hackschnitzelkessel_dezentral;100;kWth;Lebensdauer;2026;25;a;;[9];
+223;hackschnitzelkessel_dezentral_20_kwth_davon_installationskosten_prozent;Hackschnitzelkessel_dezentral;20;kWth;davon Installationskosten;2026;40;%;;[8];
+224;hackschnitzelkessel_dezentral_30_kwth_davon_installationskosten_prozent;Hackschnitzelkessel_dezentral;30;kWth;davon Installationskosten;2026;40;%;;[8];
+225;hackschnitzelkessel_dezentral_40_kwth_davon_installationskosten_prozent;Hackschnitzelkessel_dezentral;40;kWth;davon Installationskosten;2026;40;%;;[8];
+226;hackschnitzelkessel_dezentral_60_kwth_davon_installationskosten_prozent;Hackschnitzelkessel_dezentral;60;kWth;davon Installationskosten;2026;40;%;;[8];
+227;hackschnitzelkessel_dezentral_100_kwth_davon_installationskosten_prozent;Hackschnitzelkessel_dezentral;100;kWth;davon Installationskosten;2026;40;%;;[8];
+233;hackschnitzelkessel_dezentral_20_kwth_investitionskosten_gesamt_euro;Hackschnitzelkessel_dezentral;20;kWth;Investitionskosten gesamt;2026;51800;€;0,1;;
+234;hackschnitzelkessel_dezentral_30_kwth_investitionskosten_gesamt_euro;Hackschnitzelkessel_dezentral;30;kWth;Investitionskosten gesamt;2026;60900;€;0,1;;
+235;hackschnitzelkessel_dezentral_40_kwth_investitionskosten_gesamt_euro;Hackschnitzelkessel_dezentral;40;kWth;Investitionskosten gesamt;2026;69600;€;0,1;;
+236;hackschnitzelkessel_dezentral_60_kwth_investitionskosten_gesamt_euro;Hackschnitzelkessel_dezentral;60;kWth;Investitionskosten gesamt;2026;82800;€;0,1;;
+237;hackschnitzelkessel_dezentral_100_kwth_investitionskosten_gesamt_euro;Hackschnitzelkessel_dezentral;100;kWth;Investitionskosten gesamt;2026;105000;€;0,1;;
+238;hackschnitzelkessel_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Hackschnitzelkessel_dezentral;20;kWth;Jährliche Fixkosten O&;2026;1900;€/a;;[9];P
+239;hackschnitzelkessel_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;Hackschnitzelkessel_dezentral;30;kWth;Jährliche Fixkosten O&;2026;2200;€/a;;[9];P
+240;hackschnitzelkessel_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;Hackschnitzelkessel_dezentral;40;kWth;Jährliche Fixkosten O&;2026;2400;€/a;;[9];P
+241;hackschnitzelkessel_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;Hackschnitzelkessel_dezentral;60;kWth;Jährliche Fixkosten O&;2026;2800;€/a;;[9];P
+242;hackschnitzelkessel_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;Hackschnitzelkessel_dezentral;100;kWth;Jährliche Fixkosten O&;2026;3300;€/a;;[9];P
+253;hackschnitzelkessel_dezentral_kostenkurve_parameter_a_2026;Hackschnitzelkessel_dezentral;;;Parameter a;2026;13735,1062141083;;;;
+254;hackschnitzelkessel_dezentral_kostenkurve_parameter_a_2030;Hackschnitzelkessel_dezentral;;;Parameter a;2030;13735,1062141083;;;;
+255;hackschnitzelkessel_dezentral_kostenkurve_parameter_a_2035;Hackschnitzelkessel_dezentral;;;Parameter a;2035;13735,1062141083;;;;
+256;hackschnitzelkessel_dezentral_kostenkurve_parameter_a_2040;Hackschnitzelkessel_dezentral;;;Parameter a;2040;13735,1062141083;;;;
+257;hackschnitzelkessel_dezentral_kostenkurve_parameter_a_2045;Hackschnitzelkessel_dezentral;;;Parameter a;2045;13735,1062141083;;;;
+258;hackschnitzelkessel_dezentral_kostenkurve_parameter_b_2026;Hackschnitzelkessel_dezentral;;;Parameter b;2026;0,44023734179443119;;;;
+259;hackschnitzelkessel_dezentral_kostenkurve_parameter_b_2030;Hackschnitzelkessel_dezentral;;;Parameter b;2030;0,44023734179443119;;;;
+260;hackschnitzelkessel_dezentral_kostenkurve_parameter_b_2035;Hackschnitzelkessel_dezentral;;;Parameter b;2035;0,44023734179443119;;;;
+261;hackschnitzelkessel_dezentral_kostenkurve_parameter_b_2040;Hackschnitzelkessel_dezentral;;;Parameter b;2040;0,44023734179443119;;;;
+262;hackschnitzelkessel_dezentral_kostenkurve_parameter_b_2045;Hackschnitzelkessel_dezentral;;;Parameter b;2045;0,44023734179443119;;;;
+263;heizoelkessel_dezentral_20_kwth_thermische_leistung_kwth;Heizoelkessel_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;
+264;heizoelkessel_dezentral_30_kwth_thermische_leistung_kwth;Heizoelkessel_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;
+265;heizoelkessel_dezentral_60_kwth_thermische_leistung_kwth;Heizoelkessel_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+266;heizoelkessel_dezentral_100_kwth_thermische_leistung_kwth;Heizoelkessel_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+271;heizoelkessel_dezentral_20_kwth_lebensdauer_a;Heizoelkessel_dezentral;20;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+272;heizoelkessel_dezentral_30_kwth_lebensdauer_a;Heizoelkessel_dezentral;30;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+273;heizoelkessel_dezentral_60_kwth_lebensdauer_a;Heizoelkessel_dezentral;60;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+274;heizoelkessel_dezentral_100_kwth_lebensdauer_a;Heizoelkessel_dezentral;100;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+283;heizoelkessel_dezentral_20_kwth_davon_installationskosten_prozent;Heizoelkessel_dezentral;20;kWth;davon Installationskosten;2026;20;%;0,2;;
+284;heizoelkessel_dezentral_30_kwth_davon_installationskosten_prozent;Heizoelkessel_dezentral;30;kWth;davon Installationskosten;2026;20;%;0,2;;
+285;heizoelkessel_dezentral_60_kwth_davon_installationskosten_prozent;Heizoelkessel_dezentral;60;kWth;davon Installationskosten;2026;20;%;0,2;;
+286;heizoelkessel_dezentral_100_kwth_davon_installationskosten_prozent;Heizoelkessel_dezentral;100;kWth;davon Installationskosten;2026;20;%;0,2;;
+291;heizoelkessel_dezentral_20_kwth_investitionskosten_gesamt_euro;Heizoelkessel_dezentral;20;kWth;Investitionskosten gesamt;2026;21600;€;0,2;;W
+292;heizoelkessel_dezentral_30_kwth_investitionskosten_gesamt_euro;Heizoelkessel_dezentral;30;kWth;Investitionskosten gesamt;2026;26400;€;0,2;;W
+293;heizoelkessel_dezentral_60_kwth_investitionskosten_gesamt_euro;Heizoelkessel_dezentral;60;kWth;Investitionskosten gesamt;2026;36600;€;0,2;;W
+294;heizoelkessel_dezentral_100_kwth_investitionskosten_gesamt_euro;Heizoelkessel_dezentral;100;kWth;Investitionskosten gesamt;2026;47000;€;0,2;;W
+295;heizoelkessel_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_dezentral;20;kWth;Jährliche Fixkosten O&;2026;400;€/a;;[9];U
+296;heizoelkessel_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_dezentral;30;kWth;Jährliche Fixkosten O&;2026;400;€/a;;[9];U
+297;heizoelkessel_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_dezentral;60;kWth;Jährliche Fixkosten O&;2026;600;€/a;;[9];U
+298;heizoelkessel_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_dezentral;100;kWth;Jährliche Fixkosten O&;2026;700;€/a;;[9];U
+308;heizoelkessel_dezentral_kostenkurve_parameter_a_2026;Heizoelkessel_dezentral;;;Parameter a;2026;5119,03506813863;;;;
+309;heizoelkessel_dezentral_kostenkurve_parameter_a_2030;Heizoelkessel_dezentral;;;Parameter a;2030;5630,93857495249;;;;
+310;heizoelkessel_dezentral_kostenkurve_parameter_a_2035;Heizoelkessel_dezentral;;;Parameter a;2035;5886,89032835943;;;;
+311;heizoelkessel_dezentral_kostenkurve_parameter_a_2040;Heizoelkessel_dezentral;;;Parameter a;2040;6142,84208176636;;;;
+312;heizoelkessel_dezentral_kostenkurve_parameter_a_2045;Heizoelkessel_dezentral;;;Parameter a;2045;6398,79383517329;;;;
+313;heizoelkessel_dezentral_kostenkurve_parameter_b_2026;Heizoelkessel_dezentral;;;Parameter b;2026;0,48119869425464012;;;;
+314;heizoelkessel_dezentral_kostenkurve_parameter_b_2030;Heizoelkessel_dezentral;;;Parameter b;2030;0,48119869425464012;;;;
+315;heizoelkessel_dezentral_kostenkurve_parameter_b_2035;Heizoelkessel_dezentral;;;Parameter b;2035;0,48119869425464012;;;;
+316;heizoelkessel_dezentral_kostenkurve_parameter_b_2040;Heizoelkessel_dezentral;;;Parameter b;2040;0,48119869425464012;;;;
+317;heizoelkessel_dezentral_kostenkurve_parameter_b_2045;Heizoelkessel_dezentral;;;Parameter b;2045;0,48119869425464012;;;;
+318;erdgaskessel_dezentral_20_kwth_thermische_leistung_kwth;Erdgaskessel_dezentral;20;kWth;Thermische Leistung;2026;10;kWth;;;
+319;erdgaskessel_dezentral_30_kwth_thermische_leistung_kwth;Erdgaskessel_dezentral;30;kWth;Thermische Leistung;2026;20;kWth;;;
+320;erdgaskessel_dezentral_40_kwth_thermische_leistung_kwth;Erdgaskessel_dezentral;40;kWth;Thermische Leistung;2026;30;kWth;;;
+321;erdgaskessel_dezentral_60_kwth_thermische_leistung_kwth;Erdgaskessel_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+322;erdgaskessel_dezentral_100_kwth_thermische_leistung_kwth;Erdgaskessel_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+328;erdgaskessel_dezentral_20_kwth_lebensdauer_a;Erdgaskessel_dezentral;20;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+329;erdgaskessel_dezentral_30_kwth_lebensdauer_a;Erdgaskessel_dezentral;30;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+330;erdgaskessel_dezentral_40_kwth_lebensdauer_a;Erdgaskessel_dezentral;40;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+331;erdgaskessel_dezentral_60_kwth_lebensdauer_a;Erdgaskessel_dezentral;60;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+332;erdgaskessel_dezentral_100_kwth_lebensdauer_a;Erdgaskessel_dezentral;100;kWth;Lebensdauer;2026;20;a;0,05;[9];V
+343;erdgaskessel_dezentral_20_kwth_davon_installationskosten_prozent;Erdgaskessel_dezentral;20;kWth;davon Installationskosten;2026;20;%;0,2;;
+344;erdgaskessel_dezentral_30_kwth_davon_installationskosten_prozent;Erdgaskessel_dezentral;30;kWth;davon Installationskosten;2026;20;%;0,2;;
+345;erdgaskessel_dezentral_40_kwth_davon_installationskosten_prozent;Erdgaskessel_dezentral;40;kWth;davon Installationskosten;2026;20;%;0,2;;
+346;erdgaskessel_dezentral_60_kwth_davon_installationskosten_prozent;Erdgaskessel_dezentral;60;kWth;davon Installationskosten;2026;20;%;0,2;;
+347;erdgaskessel_dezentral_100_kwth_davon_installationskosten_prozent;Erdgaskessel_dezentral;100;kWth;davon Installationskosten;2026;20;%;0,2;;
+353;erdgaskessel_dezentral_20_kwth_investitionskosten_gesamt_euro;Erdgaskessel_dezentral;20;kWth;Investitionskosten gesamt;2026;11800;€;0,2;[9];
+354;erdgaskessel_dezentral_30_kwth_investitionskosten_gesamt_euro;Erdgaskessel_dezentral;30;kWth;Investitionskosten gesamt;2026;16600;€;0,2;[9];
+355;erdgaskessel_dezentral_40_kwth_investitionskosten_gesamt_euro;Erdgaskessel_dezentral;40;kWth;Investitionskosten gesamt;2026;20400;€;0,2;[9];
+356;erdgaskessel_dezentral_60_kwth_investitionskosten_gesamt_euro;Erdgaskessel_dezentral;60;kWth;Investitionskosten gesamt;2026;29400;€;0,2;[9];
+357;erdgaskessel_dezentral_100_kwth_investitionskosten_gesamt_euro;Erdgaskessel_dezentral;100;kWth;Investitionskosten gesamt;2026;39000;€;0,2;[9];
+358;erdgaskessel_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_dezentral;20;kWth;Jährliche Fixkosten O&;2026;200;€/a;;;Z
+359;erdgaskessel_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_dezentral;30;kWth;Jährliche Fixkosten O&;2026;300;€/a;;;Z
+360;erdgaskessel_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_dezentral;40;kWth;Jährliche Fixkosten O&;2026;300;€/a;;;Z
+361;erdgaskessel_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_dezentral;60;kWth;Jährliche Fixkosten O&;2026;400;€/a;;;Z
+362;erdgaskessel_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_dezentral;100;kWth;Jährliche Fixkosten O&;2026;500;€/a;;;Z
+373;erdgaskessel_dezentral_kostenkurve_parameter_a_2026;Erdgaskessel_dezentral;;;Parameter a;2026;3527,99608005683;;;;
+374;erdgaskessel_dezentral_kostenkurve_parameter_a_2030;Erdgaskessel_dezentral;;;Parameter a;2030;3527,99608005683;;;;
+375;erdgaskessel_dezentral_kostenkurve_parameter_a_2035;Erdgaskessel_dezentral;;;Parameter a;2035;3704,39588405967;;;;
+376;erdgaskessel_dezentral_kostenkurve_parameter_a_2040;Erdgaskessel_dezentral;;;Parameter a;2040;3880,79568806252;;;;
+377;erdgaskessel_dezentral_kostenkurve_parameter_a_2045;Erdgaskessel_dezentral;;;Parameter a;2045;4057,19549206536;;;;
+378;erdgaskessel_dezentral_kostenkurve_parameter_b_2026;Erdgaskessel_dezentral;;;Parameter b;2026;0,51922110453186765;;;;
+379;erdgaskessel_dezentral_kostenkurve_parameter_b_2030;Erdgaskessel_dezentral;;;Parameter b;2030;0,51922110453186765;;;;
+380;erdgaskessel_dezentral_kostenkurve_parameter_b_2035;Erdgaskessel_dezentral;;;Parameter b;2035;0,51922110453186765;;;;
+381;erdgaskessel_dezentral_kostenkurve_parameter_b_2040;Erdgaskessel_dezentral;;;Parameter b;2040;0,51922110453186765;;;;
+382;erdgaskessel_dezentral_kostenkurve_parameter_b_2045;Erdgaskessel_dezentral;;;Parameter b;2045;0,51922110453186765;;;;
+383;wasserstoffkessel_dezentral_10_kwth_thermische_leistung_kwth;Wasserstoffkessel_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;
+384;wasserstoffkessel_dezentral_20_kwth_thermische_leistung_kwth;Wasserstoffkessel_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;
+385;wasserstoffkessel_dezentral_30_kwth_thermische_leistung_kwth;Wasserstoffkessel_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;
+386;wasserstoffkessel_dezentral_60_kwth_thermische_leistung_kwth;Wasserstoffkessel_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+387;wasserstoffkessel_dezentral_100_kwth_thermische_leistung_kwth;Wasserstoffkessel_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+393;wasserstoffkessel_dezentral_10_kwth_lebensdauer_a;Wasserstoffkessel_dezentral;10;kWth;Lebensdauer;2026;15;a;0,2;[9];AA
+394;wasserstoffkessel_dezentral_20_kwth_lebensdauer_a;Wasserstoffkessel_dezentral;20;kWth;Lebensdauer;2026;15;a;0,2;[9];AA
+395;wasserstoffkessel_dezentral_30_kwth_lebensdauer_a;Wasserstoffkessel_dezentral;30;kWth;Lebensdauer;2026;15;a;0,2;[9];AA
+396;wasserstoffkessel_dezentral_60_kwth_lebensdauer_a;Wasserstoffkessel_dezentral;60;kWth;Lebensdauer;2026;15;a;0,2;[9];AA
+397;wasserstoffkessel_dezentral_100_kwth_lebensdauer_a;Wasserstoffkessel_dezentral;100;kWth;Lebensdauer;2026;15;a;0,2;[9];AA
+408;wasserstoffkessel_dezentral_10_kwth_davon_installationskosten_prozent;Wasserstoffkessel_dezentral;10;kWth;davon Installationskosten;2026;20;%;0,2;;
+409;wasserstoffkessel_dezentral_20_kwth_davon_installationskosten_prozent;Wasserstoffkessel_dezentral;20;kWth;davon Installationskosten;2026;20;%;0,2;;
+410;wasserstoffkessel_dezentral_30_kwth_davon_installationskosten_prozent;Wasserstoffkessel_dezentral;30;kWth;davon Installationskosten;2026;20;%;0,2;;
+411;wasserstoffkessel_dezentral_60_kwth_davon_installationskosten_prozent;Wasserstoffkessel_dezentral;60;kWth;davon Installationskosten;2026;20;%;0,2;;
+412;wasserstoffkessel_dezentral_100_kwth_davon_installationskosten_prozent;Wasserstoffkessel_dezentral;100;kWth;davon Installationskosten;2026;20;%;0,2;;
+418;wasserstoffkessel_dezentral_10_kwth_investitionskosten_gesamt_euro;Wasserstoffkessel_dezentral;10;kWth;Investitionskosten gesamt;2026;12700;€;0,5;;
+419;wasserstoffkessel_dezentral_20_kwth_investitionskosten_gesamt_euro;Wasserstoffkessel_dezentral;20;kWth;Investitionskosten gesamt;2026;17600;€;0,5;;
+420;wasserstoffkessel_dezentral_30_kwth_investitionskosten_gesamt_euro;Wasserstoffkessel_dezentral;30;kWth;Investitionskosten gesamt;2026;21600;€;0,5;;
+421;wasserstoffkessel_dezentral_60_kwth_investitionskosten_gesamt_euro;Wasserstoffkessel_dezentral;60;kWth;Investitionskosten gesamt;2026;30600;€;0,5;;
+422;wasserstoffkessel_dezentral_100_kwth_investitionskosten_gesamt_euro;Wasserstoffkessel_dezentral;100;kWth;Investitionskosten gesamt;2026;40000;€;0,5;;
+423;wasserstoffkessel_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;Wasserstoffkessel_dezentral;10;kWth;Jährliche Fixkosten O&;2026;200;€/a;;[9];Z
+424;wasserstoffkessel_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Wasserstoffkessel_dezentral;20;kWth;Jährliche Fixkosten O&;2026;300;€/a;;[9];Z
+425;wasserstoffkessel_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;Wasserstoffkessel_dezentral;30;kWth;Jährliche Fixkosten O&;2026;300;€/a;;[9];Z
+426;wasserstoffkessel_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;Wasserstoffkessel_dezentral;60;kWth;Jährliche Fixkosten O&;2026;500;€/a;;[9];Z
+427;wasserstoffkessel_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;Wasserstoffkessel_dezentral;100;kWth;Jährliche Fixkosten O&;2026;500;€/a;;[9];Z
+438;wasserstoffkessel_dezentral_kostenkurve_parameter_a_2026;Wasserstoffkessel_dezentral;;;Parameter a;2026;3983,37422670393;;;;
+439;wasserstoffkessel_dezentral_kostenkurve_parameter_a_2030;Wasserstoffkessel_dezentral;;;Parameter a;2030;3983,37422670393;;;;
+440;wasserstoffkessel_dezentral_kostenkurve_parameter_a_2035;Wasserstoffkessel_dezentral;;;Parameter a;2035;4182,54293803913;;;;
+441;wasserstoffkessel_dezentral_kostenkurve_parameter_a_2040;Wasserstoffkessel_dezentral;;;Parameter a;2040;4381,71164937432;;;;
+442;wasserstoffkessel_dezentral_kostenkurve_parameter_a_2045;Wasserstoffkessel_dezentral;;;Parameter a;2045;4580,88036070952;;;;
+443;wasserstoffkessel_dezentral_kostenkurve_parameter_b_2026;Wasserstoffkessel_dezentral;;;Parameter b;2026;0,49896043892464537;;;;
+444;wasserstoffkessel_dezentral_kostenkurve_parameter_b_2030;Wasserstoffkessel_dezentral;;;Parameter b;2030;0,49896043892464537;;;;
+445;wasserstoffkessel_dezentral_kostenkurve_parameter_b_2035;Wasserstoffkessel_dezentral;;;Parameter b;2035;0,49896043892464537;;;;
+446;wasserstoffkessel_dezentral_kostenkurve_parameter_b_2040;Wasserstoffkessel_dezentral;;;Parameter b;2040;0,49896043892464537;;;;
+447;wasserstoffkessel_dezentral_kostenkurve_parameter_b_2045;Wasserstoffkessel_dezentral;;;Parameter b;2045;0,49896043892464537;;;;
+448;solarthermie_flach_dezentral_5_kwth_anlagen_nennleistung_kwth;Solarthermie_flach_dezentral;5;kWth;Anlagen-Nennleistung;2026;5;kWth;0,2;[14];AH
+449;solarthermie_flach_dezentral_10_kwth_anlagen_nennleistung_kwth;Solarthermie_flach_dezentral;10;kWth;Anlagen-Nennleistung;2026;10;kWth;0,2;[14];AH
+450;solarthermie_flach_dezentral_20_kwth_anlagen_nennleistung_kwth;Solarthermie_flach_dezentral;20;kWth;Anlagen-Nennleistung;2026;20;kWth;0,2;[14];AH
+451;solarthermie_flach_dezentral_5_kwth_kollektoraperturflaeche_m2;Solarthermie_flach_dezentral;5;kWth;Kollektoraperturfläch;2026;8,9;m²;;;
+452;solarthermie_flach_dezentral_10_kwth_kollektoraperturflaeche_m2;Solarthermie_flach_dezentral;10;kWth;Kollektoraperturfläch;2026;17,9;m²;;;
+453;solarthermie_flach_dezentral_20_kwth_kollektoraperturflaeche_m2;Solarthermie_flach_dezentral;20;kWth;Kollektoraperturfläch;2026;35,7;m²;;;
+457;solarthermie_flach_dezentral_5_kwth_lebensdauer_a;Solarthermie_flach_dezentral;5;kWth;Lebensdauer;2026;20;a;0,2;[9];AF
+458;solarthermie_flach_dezentral_10_kwth_lebensdauer_a;Solarthermie_flach_dezentral;10;kWth;Lebensdauer;2026;20;a;0,2;[9];AF
+459;solarthermie_flach_dezentral_20_kwth_lebensdauer_a;Solarthermie_flach_dezentral;20;kWth;Lebensdauer;2026;20;a;0,2;[9];AF
+466;solarthermie_flach_dezentral_5_kwth_davon_installationskosten_prozent;Solarthermie_flach_dezentral;5;kWth;davon Installationskosten;2026;30;%;0,2;;
+467;solarthermie_flach_dezentral_10_kwth_davon_installationskosten_prozent;Solarthermie_flach_dezentral;10;kWth;davon Installationskosten;2026;25;%;0,2;;
+468;solarthermie_flach_dezentral_20_kwth_davon_installationskosten_prozent;Solarthermie_flach_dezentral;20;kWth;davon Installationskosten;2026;20;%;0,2;;
+472;solarthermie_flach_dezentral_5_kwth_investitionskosten_gesamt_euro;Solarthermie_flach_dezentral;5;kWth;Investitionskosten gesamt;2026;13500;€;0,2;;
+473;solarthermie_flach_dezentral_10_kwth_investitionskosten_gesamt_euro;Solarthermie_flach_dezentral;10;kWth;Investitionskosten gesamt;2026;22200;€;0,2;;
+474;solarthermie_flach_dezentral_20_kwth_investitionskosten_gesamt_euro;Solarthermie_flach_dezentral;20;kWth;Investitionskosten gesamt;2026;36600;€;0,2;;
+475;solarthermie_flach_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_dezentral;5;kWth;Jährliche Fixkosten O&;2026;200;€/a;0,2;[9];AD, AG
+476;solarthermie_flach_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_dezentral;10;kWth;Jährliche Fixkosten O&;2026;300;€/a;0,2;[9];AD, AG
+477;solarthermie_flach_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_dezentral;20;kWth;Jährliche Fixkosten O&;2026;400;€/a;0,2;[9];AD, AG
+486;solarthermie_flach_dezentral_kostenkurve_parameter_a_2026;Solarthermie_flach_dezentral;;;Parameter a;2026;4239,16663978816;;;;
+487;solarthermie_flach_dezentral_kostenkurve_parameter_a_2030;Solarthermie_flach_dezentral;;;Parameter a;2030;4239,16663978816;;;;
+488;solarthermie_flach_dezentral_kostenkurve_parameter_a_2035;Solarthermie_flach_dezentral;;;Parameter a;2035;4239,16663978816;;;;
+489;solarthermie_flach_dezentral_kostenkurve_parameter_a_2040;Solarthermie_flach_dezentral;;;Parameter a;2040;4239,16663978816;;;;
+490;solarthermie_flach_dezentral_kostenkurve_parameter_a_2045;Solarthermie_flach_dezentral;;;Parameter a;2045;4239,16663978816;;;;
+491;solarthermie_flach_dezentral_kostenkurve_parameter_b_2026;Solarthermie_flach_dezentral;;;Parameter b;2026;0,7194421206166054;;;;
+492;solarthermie_flach_dezentral_kostenkurve_parameter_b_2030;Solarthermie_flach_dezentral;;;Parameter b;2030;0,7194421206166054;;;;
+493;solarthermie_flach_dezentral_kostenkurve_parameter_b_2035;Solarthermie_flach_dezentral;;;Parameter b;2035;0,7194421206166054;;;;
+494;solarthermie_flach_dezentral_kostenkurve_parameter_b_2040;Solarthermie_flach_dezentral;;;Parameter b;2040;0,7194421206166054;;;;
+495;solarthermie_flach_dezentral_kostenkurve_parameter_b_2045;Solarthermie_flach_dezentral;;;Parameter b;2045;0,7194421206166054;;;;
+496;solarthermie_roehre_dezentral_5_kwth_thermische_leistung_kwth;Solarthermie_roehre_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;0,2;[14];AL
+497;solarthermie_roehre_dezentral_10_kwth_thermische_leistung_kwth;Solarthermie_roehre_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;0,2;[14];AL
+498;solarthermie_roehre_dezentral_20_kwth_thermische_leistung_kwth;Solarthermie_roehre_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;0,2;[14];AL
+505;solarthermie_roehre_dezentral_5_kwth_lebensdauer_a;Solarthermie_roehre_dezentral;5;kWth;Lebensdauer;2026;18;a;0,2;[9];AF
+506;solarthermie_roehre_dezentral_10_kwth_lebensdauer_a;Solarthermie_roehre_dezentral;10;kWth;Lebensdauer;2026;18;a;0,2;[9];AF
+507;solarthermie_roehre_dezentral_20_kwth_lebensdauer_a;Solarthermie_roehre_dezentral;20;kWth;Lebensdauer;2026;18;a;0,2;[9];AF
+514;solarthermie_roehre_dezentral_5_kwth_davon_installationskosten_prozent;Solarthermie_roehre_dezentral;5;kWth;davon Installationskosten;2026;25;%;0,2;;
+515;solarthermie_roehre_dezentral_10_kwth_davon_installationskosten_prozent;Solarthermie_roehre_dezentral;10;kWth;davon Installationskosten;2026;20;%;0,2;;
+516;solarthermie_roehre_dezentral_20_kwth_davon_installationskosten_prozent;Solarthermie_roehre_dezentral;20;kWth;davon Installationskosten;2026;15;%;0,2;;
+520;solarthermie_roehre_dezentral_5_kwth_investitionskosten_gesamt_euro;Solarthermie_roehre_dezentral;5;kWth;Investitionskosten gesamt;2026;20500;€;0,2;;
+521;solarthermie_roehre_dezentral_10_kwth_investitionskosten_gesamt_euro;Solarthermie_roehre_dezentral;10;kWth;Investitionskosten gesamt;2026;34500;€;0,2;;
+522;solarthermie_roehre_dezentral_20_kwth_investitionskosten_gesamt_euro;Solarthermie_roehre_dezentral;20;kWth;Investitionskosten gesamt;2026;58200;€;0,2;;
+523;solarthermie_roehre_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_roehre_dezentral;5;kWth;Jährliche Fixkosten O&;2026;300;€/a;0,2;[9];AD, AG
+524;solarthermie_roehre_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_roehre_dezentral;10;kWth;Jährliche Fixkosten O&;2026;400;€/a;0,2;[9];AD, AG
+525;solarthermie_roehre_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_roehre_dezentral;20;kWth;Jährliche Fixkosten O&;2026;800;€/a;0,2;[9];AD, AG
+534;solarthermie_roehre_dezentral_kostenkurve_parameter_a_2026;Solarthermie_roehre_dezentral;;;Parameter a;2026;6101,93661326247;;;;
+535;solarthermie_roehre_dezentral_kostenkurve_parameter_a_2030;Solarthermie_roehre_dezentral;;;Parameter a;2030;6101,93661326247;;;;
+536;solarthermie_roehre_dezentral_kostenkurve_parameter_a_2035;Solarthermie_roehre_dezentral;;;Parameter a;2035;6101,93661326247;;;;
+537;solarthermie_roehre_dezentral_kostenkurve_parameter_a_2040;Solarthermie_roehre_dezentral;;;Parameter a;2040;6101,93661326247;;;;
+538;solarthermie_roehre_dezentral_kostenkurve_parameter_a_2045;Solarthermie_roehre_dezentral;;;Parameter a;2045;6101,93661326247;;;;
+539;solarthermie_roehre_dezentral_kostenkurve_parameter_b_2026;Solarthermie_roehre_dezentral;;;Parameter b;2026;0,75269762170141841;;;;
+540;solarthermie_roehre_dezentral_kostenkurve_parameter_b_2030;Solarthermie_roehre_dezentral;;;Parameter b;2030;0,75269762170141841;;;;
+541;solarthermie_roehre_dezentral_kostenkurve_parameter_b_2035;Solarthermie_roehre_dezentral;;;Parameter b;2035;0,75269762170141841;;;;
+542;solarthermie_roehre_dezentral_kostenkurve_parameter_b_2040;Solarthermie_roehre_dezentral;;;Parameter b;2040;0,75269762170141841;;;;
+543;solarthermie_roehre_dezentral_kostenkurve_parameter_b_2045;Solarthermie_roehre_dezentral;;;Parameter b;2045;0,75269762170141841;;;;
+544;stromdirektheizung_dezentral_2_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;2;kWth;Thermische Leistung;2026;2;kWth;;;AM, AN
+545;stromdirektheizung_dezentral_3_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;3;kWth;Thermische Leistung;2026;3;kWth;;;AM, AN
+546;stromdirektheizung_dezentral_4_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;4;kWth;Thermische Leistung;2026;4;kWth;;;AM, AN
+547;stromdirektheizung_dezentral_5_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;;;AM, AN
+548;stromdirektheizung_dezentral_6_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;6;kWth;Thermische Leistung;2026;6;kWth;;;AM, AN
+549;stromdirektheizung_dezentral_7_kwth_thermische_leistung_kwth;Stromdirektheizung_dezentral;7;kWth;Thermische Leistung;2026;7;kWth;;;AM, AN
+556;stromdirektheizung_dezentral_2_kwth_lebensdauer_a;Stromdirektheizung_dezentral;2;kWth;Lebensdauer;2026;20;a;;;AO
+557;stromdirektheizung_dezentral_3_kwth_lebensdauer_a;Stromdirektheizung_dezentral;3;kWth;Lebensdauer;2026;20;a;;;AO
+558;stromdirektheizung_dezentral_4_kwth_lebensdauer_a;Stromdirektheizung_dezentral;4;kWth;Lebensdauer;2026;20;a;;;AO
+559;stromdirektheizung_dezentral_5_kwth_lebensdauer_a;Stromdirektheizung_dezentral;5;kWth;Lebensdauer;2026;20;a;;;AO
+560;stromdirektheizung_dezentral_6_kwth_lebensdauer_a;Stromdirektheizung_dezentral;6;kWth;Lebensdauer;2026;20;a;;;AO
+561;stromdirektheizung_dezentral_7_kwth_lebensdauer_a;Stromdirektheizung_dezentral;7;kWth;Lebensdauer;2026;20;a;;;AO
+574;stromdirektheizung_dezentral_2_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;2;kWth;davon Installationskosten;2026;30;%;;;
+575;stromdirektheizung_dezentral_3_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;3;kWth;davon Installationskosten;2026;30;%;;;
+576;stromdirektheizung_dezentral_4_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;4;kWth;davon Installationskosten;2026;30;%;;;
+577;stromdirektheizung_dezentral_5_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;5;kWth;davon Installationskosten;2026;30;%;;;
+578;stromdirektheizung_dezentral_6_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;6;kWth;davon Installationskosten;2026;30;%;;;
+579;stromdirektheizung_dezentral_7_kwth_davon_installationskosten_prozent;Stromdirektheizung_dezentral;7;kWth;davon Installationskosten;2026;30;%;;;
+586;stromdirektheizung_dezentral_2_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;2;kWth;Investitionskosten gesamt;2026;2800;€;0,15;[20];
+587;stromdirektheizung_dezentral_3_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;3;kWth;Investitionskosten gesamt;2026;3200;€;0,15;[20];
+588;stromdirektheizung_dezentral_4_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;4;kWth;Investitionskosten gesamt;2026;3600;€;0,15;[20];
+589;stromdirektheizung_dezentral_5_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;5;kWth;Investitionskosten gesamt;2026;3900;€;0,15;[20];
+590;stromdirektheizung_dezentral_6_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;6;kWth;Investitionskosten gesamt;2026;4100;€;0,15;[20];
+591;stromdirektheizung_dezentral_7_kwth_investitionskosten_gesamt_euro;Stromdirektheizung_dezentral;7;kWth;Investitionskosten gesamt;2026;4300;€;0,15;[20];
+592;stromdirektheizung_dezentral_2_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;2;kWth;Jährliche Fixkosten O&;2026;20;€/a;;;AQ
+593;stromdirektheizung_dezentral_3_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;3;kWth;Jährliche Fixkosten O&;2026;20;€/a;;;AQ
+594;stromdirektheizung_dezentral_4_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;4;kWth;Jährliche Fixkosten O&;2026;30;€/a;;;AQ
+595;stromdirektheizung_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;5;kWth;Jährliche Fixkosten O&;2026;30;€/a;;;AQ
+596;stromdirektheizung_dezentral_6_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;6;kWth;Jährliche Fixkosten O&;2026;30;€/a;;;AQ
+597;stromdirektheizung_dezentral_7_kwth_jaehrliche_fixkosten_o_m_euro_a;Stromdirektheizung_dezentral;7;kWth;Jährliche Fixkosten O&;2026;30;€/a;;;AQ
+609;stromdirektheizung_dezentral_kostenkurve_parameter_a_2026;Stromdirektheizung_dezentral;;;Parameter a;2026;2201,22979157983;;;;
+610;stromdirektheizung_dezentral_kostenkurve_parameter_a_2030;Stromdirektheizung_dezentral;;;Parameter a;2030;2201,22979157983;;;;
+611;stromdirektheizung_dezentral_kostenkurve_parameter_a_2035;Stromdirektheizung_dezentral;;;Parameter a;2035;2201,22979157983;;;;
+612;stromdirektheizung_dezentral_kostenkurve_parameter_a_2040;Stromdirektheizung_dezentral;;;Parameter a;2040;2201,22979157983;;;;
+613;stromdirektheizung_dezentral_kostenkurve_parameter_a_2045;Stromdirektheizung_dezentral;;;Parameter a;2045;2201,22979157983;;;;
+614;stromdirektheizung_dezentral_kostenkurve_parameter_b_2026;Stromdirektheizung_dezentral;;;Parameter b;2026;0,34840225235133027;;;;
+615;stromdirektheizung_dezentral_kostenkurve_parameter_b_2030;Stromdirektheizung_dezentral;;;Parameter b;2030;0,34840225235133027;;;;
+616;stromdirektheizung_dezentral_kostenkurve_parameter_b_2035;Stromdirektheizung_dezentral;;;Parameter b;2035;0,34840225235133027;;;;
+617;stromdirektheizung_dezentral_kostenkurve_parameter_b_2040;Stromdirektheizung_dezentral;;;Parameter b;2040;0,34840225235133027;;;;
+618;stromdirektheizung_dezentral_kostenkurve_parameter_b_2045;Stromdirektheizung_dezentral;;;Parameter b;2045;0,34840225235133027;;;;
+619;luftwp_dezentral_5_kwth_thermische_leistung_kwth;LuftWP_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;;;AX
+620;luftwp_dezentral_10_kwth_thermische_leistung_kwth;LuftWP_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;AX
+621;luftwp_dezentral_20_kwth_thermische_leistung_kwth;LuftWP_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;AX
+622;luftwp_dezentral_30_kwth_thermische_leistung_kwth;LuftWP_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;AX
+623;luftwp_dezentral_40_kwth_thermische_leistung_kwth;LuftWP_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;AX
+624;luftwp_dezentral_50_kwth_thermische_leistung_kwth;LuftWP_dezentral;50;kWth;Thermische Leistung;2026;50;kWth;;;AX
+625;luftwp_dezentral_60_kwth_thermische_leistung_kwth;LuftWP_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;AX
+626;luftwp_dezentral_80_kwth_thermische_leistung_kwth;LuftWP_dezentral;80;kWth;Thermische Leistung;2026;80;kWth;;;AX
+627;luftwp_dezentral_100_kwth_thermische_leistung_kwth;LuftWP_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;AX
+637;luftwp_dezentral_5_kwth_lebensdauer_a;LuftWP_dezentral;5;kWth;Lebensdauer;2026;20;a;;[9];AT
+638;luftwp_dezentral_10_kwth_lebensdauer_a;LuftWP_dezentral;10;kWth;Lebensdauer;2026;20;a;;[9];AT
+639;luftwp_dezentral_20_kwth_lebensdauer_a;LuftWP_dezentral;20;kWth;Lebensdauer;2026;20;a;;[9];AT
+640;luftwp_dezentral_30_kwth_lebensdauer_a;LuftWP_dezentral;30;kWth;Lebensdauer;2026;20;a;;[9];AT
+641;luftwp_dezentral_40_kwth_lebensdauer_a;LuftWP_dezentral;40;kWth;Lebensdauer;2026;20;a;;[9];AT
+642;luftwp_dezentral_50_kwth_lebensdauer_a;LuftWP_dezentral;50;kWth;Lebensdauer;2026;20;a;;[9];AT
+643;luftwp_dezentral_60_kwth_lebensdauer_a;LuftWP_dezentral;60;kWth;Lebensdauer;2026;20;a;;[9];AT
+644;luftwp_dezentral_80_kwth_lebensdauer_a;LuftWP_dezentral;80;kWth;Lebensdauer;2026;20;a;;[9];AT
+645;luftwp_dezentral_100_kwth_lebensdauer_a;LuftWP_dezentral;100;kWth;Lebensdauer;2026;20;a;;[9];AT
+664;luftwp_dezentral_5_kwth_davon_installationskosten_prozent;LuftWP_dezentral;5;kWth;davon Installationskosten;2026;29;%;;[14];
+665;luftwp_dezentral_10_kwth_davon_installationskosten_prozent;LuftWP_dezentral;10;kWth;davon Installationskosten;2026;21;%;;[14];
+666;luftwp_dezentral_20_kwth_davon_installationskosten_prozent;LuftWP_dezentral;20;kWth;davon Installationskosten;2026;15;%;;[14];
+667;luftwp_dezentral_30_kwth_davon_installationskosten_prozent;LuftWP_dezentral;30;kWth;davon Installationskosten;2026;12;%;;[14];
+668;luftwp_dezentral_40_kwth_davon_installationskosten_prozent;LuftWP_dezentral;40;kWth;davon Installationskosten;2026;10;%;;[14];
+669;luftwp_dezentral_50_kwth_davon_installationskosten_prozent;LuftWP_dezentral;50;kWth;davon Installationskosten;2026;10;%;;[14];
+670;luftwp_dezentral_60_kwth_davon_installationskosten_prozent;LuftWP_dezentral;60;kWth;davon Installationskosten;2026;10;%;;[14];
+671;luftwp_dezentral_80_kwth_davon_installationskosten_prozent;LuftWP_dezentral;80;kWth;davon Installationskosten;2026;10;%;;[14];
+672;luftwp_dezentral_100_kwth_davon_installationskosten_prozent;LuftWP_dezentral;100;kWth;davon Installationskosten;2026;10;%;;[14];
+682;luftwp_dezentral_5_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;5;kWth;Investitionskosten gesamt;2026;15300;€;0,2;[21];AX
+683;luftwp_dezentral_10_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;10;kWth;Investitionskosten gesamt;2026;25100;€;0,2;[21];AX
+684;luftwp_dezentral_20_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;20;kWth;Investitionskosten gesamt;2026;41200;€;0,2;[21];AX
+685;luftwp_dezentral_30_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;30;kWth;Investitionskosten gesamt;2026;55500;€;0,2;[21];AX
+686;luftwp_dezentral_40_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;40;kWth;Investitionskosten gesamt;2026;68400;€;0,2;[21];AX
+687;luftwp_dezentral_50_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;50;kWth;Investitionskosten gesamt;2026;80500;€;0,2;[21];AX
+688;luftwp_dezentral_60_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;60;kWth;Investitionskosten gesamt;2026;92400;€;0,2;[21];AX
+689;luftwp_dezentral_80_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;80;kWth;Investitionskosten gesamt;2026;114400;€;0,2;[21];AX
+690;luftwp_dezentral_100_kwth_investitionskosten_gesamt_euro;LuftWP_dezentral;100;kWth;Investitionskosten gesamt;2026;135000;€;0,2;[21];AX
+691;luftwp_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;5;kWth;Jährliche Fixkosten O&;2026;200;€/a;;[9];AW
+692;luftwp_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;10;kWth;Jährliche Fixkosten O&;2026;400;€/a;;[9];AW
+693;luftwp_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;20;kWth;Jährliche Fixkosten O&;2026;600;€/a;;[9];AW
+694;luftwp_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;30;kWth;Jährliche Fixkosten O&;2026;800;€/a;;[9];AW
+695;luftwp_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;40;kWth;Jährliche Fixkosten O&;2026;1000;€/a;;[9];AW
+696;luftwp_dezentral_50_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;50;kWth;Jährliche Fixkosten O&;2026;1200;€/a;;[9];AW
+697;luftwp_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;60;kWth;Jährliche Fixkosten O&;2026;1300;€/a;;[9];AW
+698;luftwp_dezentral_80_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;80;kWth;Jährliche Fixkosten O&;2026;1600;€/a;;[9];AW
+699;luftwp_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;LuftWP_dezentral;100;kWth;Jährliche Fixkosten O&;2026;1900;€/a;;[9];AW
+714;luftwp_dezentral_kostenkurve_parameter_a_2026;LuftWP_dezentral;;;Parameter a;2026;4707,83882925562;;;;
+715;luftwp_dezentral_kostenkurve_parameter_a_2030;LuftWP_dezentral;;;Parameter a;2030;4613,68205267051;;;;
+716;luftwp_dezentral_kostenkurve_parameter_a_2035;LuftWP_dezentral;;;Parameter a;2035;4472,44688779284;;;;
+717;luftwp_dezentral_kostenkurve_parameter_a_2040;LuftWP_dezentral;;;Parameter a;2040;4378,29011120772;;;;
+718;luftwp_dezentral_kostenkurve_parameter_a_2045;LuftWP_dezentral;;;Parameter a;2045;4237,05494633005;;;;
+719;luftwp_dezentral_kostenkurve_parameter_b_2026;LuftWP_dezentral;;;Parameter b;2026;0,72688606322054139;;;;
+720;luftwp_dezentral_kostenkurve_parameter_b_2030;LuftWP_dezentral;;;Parameter b;2030;0,72688606322054139;;;;
+721;luftwp_dezentral_kostenkurve_parameter_b_2035;LuftWP_dezentral;;;Parameter b;2035;0,72688606322054139;;;;
+722;luftwp_dezentral_kostenkurve_parameter_b_2040;LuftWP_dezentral;;;Parameter b;2040;0,72688606322054139;;;;
+723;luftwp_dezentral_kostenkurve_parameter_b_2045;LuftWP_dezentral;;;Parameter b;2045;0,72688606322054139;;;;
+724;grundwasserwp_dezentral_10_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;BC
+725;grundwasserwp_dezentral_20_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;BC
+726;grundwasserwp_dezentral_30_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;BC
+727;grundwasserwp_dezentral_40_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;BC
+728;grundwasserwp_dezentral_50_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;50;kWth;Thermische Leistung;2026;50;kWth;;;BC
+729;grundwasserwp_dezentral_60_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;BC
+730;grundwasserwp_dezentral_80_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;80;kWth;Thermische Leistung;2026;80;kWth;;;BC
+731;grundwasserwp_dezentral_100_kwth_thermische_leistung_kwth;GrundwasserWP_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;BC
+740;grundwasserwp_dezentral_10_kwth_lebensdauer_a;GrundwasserWP_dezentral;10;kWth;Lebensdauer;2026;20;a;;[9];
+741;grundwasserwp_dezentral_20_kwth_lebensdauer_a;GrundwasserWP_dezentral;20;kWth;Lebensdauer;2026;20;a;;[9];
+742;grundwasserwp_dezentral_30_kwth_lebensdauer_a;GrundwasserWP_dezentral;30;kWth;Lebensdauer;2026;20;a;;[9];
+743;grundwasserwp_dezentral_40_kwth_lebensdauer_a;GrundwasserWP_dezentral;40;kWth;Lebensdauer;2026;20;a;;[9];
+744;grundwasserwp_dezentral_50_kwth_lebensdauer_a;GrundwasserWP_dezentral;50;kWth;Lebensdauer;2026;20;a;;[9];
+745;grundwasserwp_dezentral_60_kwth_lebensdauer_a;GrundwasserWP_dezentral;60;kWth;Lebensdauer;2026;20;a;;[9];
+746;grundwasserwp_dezentral_80_kwth_lebensdauer_a;GrundwasserWP_dezentral;80;kWth;Lebensdauer;2026;20;a;;[9];
+747;grundwasserwp_dezentral_100_kwth_lebensdauer_a;GrundwasserWP_dezentral;100;kWth;Lebensdauer;2026;20;a;;[9];
+764;grundwasserwp_dezentral_10_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;10;kWth;davon Installationskosten;2026;21;%;;[14];AZ
+765;grundwasserwp_dezentral_20_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;20;kWth;davon Installationskosten;2026;15;%;;[14];AZ
+766;grundwasserwp_dezentral_30_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;30;kWth;davon Installationskosten;2026;12;%;;[14];AZ
+767;grundwasserwp_dezentral_40_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;40;kWth;davon Installationskosten;2026;10;%;;[14];AZ
+768;grundwasserwp_dezentral_50_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;50;kWth;davon Installationskosten;2026;10;%;;[14];AZ
+769;grundwasserwp_dezentral_60_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;60;kWth;davon Installationskosten;2026;10;%;;[14];AZ
+770;grundwasserwp_dezentral_80_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;80;kWth;davon Installationskosten;2026;10;%;;[14];AZ
+771;grundwasserwp_dezentral_100_kwth_davon_installationskosten_prozent;GrundwasserWP_dezentral;100;kWth;davon Installationskosten;2026;10;%;;[14];AZ
+780;grundwasserwp_dezentral_10_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;10;kWth;Investitionskosten gesamt;2026;28500;€;0,2;[22];BC
+781;grundwasserwp_dezentral_20_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;20;kWth;Investitionskosten gesamt;2026;42800;€;0,2;[22];BC
+782;grundwasserwp_dezentral_30_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;30;kWth;Investitionskosten gesamt;2026;54900;€;0,2;[22];BC
+783;grundwasserwp_dezentral_40_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;40;kWth;Investitionskosten gesamt;2026;66000;€;0,2;[22];BC
+784;grundwasserwp_dezentral_50_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;50;kWth;Investitionskosten gesamt;2026;76500;€;0,2;[22];BC
+785;grundwasserwp_dezentral_60_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;60;kWth;Investitionskosten gesamt;2026;86400;€;0,2;[22];BC
+786;grundwasserwp_dezentral_80_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;80;kWth;Investitionskosten gesamt;2026;104800;€;0,2;[22];BC
+787;grundwasserwp_dezentral_100_kwth_investitionskosten_gesamt_euro;GrundwasserWP_dezentral;100;kWth;Investitionskosten gesamt;2026;123000;€;0,2;[22];BC
+788;grundwasserwp_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;10;kWth;Jährliche Fixkosten O&;2026;300;€/a;;[9];AW
+789;grundwasserwp_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;20;kWth;Jährliche Fixkosten O&;2026;500;€/a;;[9];AW
+790;grundwasserwp_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;30;kWth;Jährliche Fixkosten O&;2026;600;€/a;;[9];AW
+791;grundwasserwp_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;40;kWth;Jährliche Fixkosten O&;2026;800;€/a;;[9];AW
+792;grundwasserwp_dezentral_50_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;50;kWth;Jährliche Fixkosten O&;2026;900;€/a;;[9];AW
+793;grundwasserwp_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;60;kWth;Jährliche Fixkosten O&;2026;1000;€/a;;[9];AW
+794;grundwasserwp_dezentral_80_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;80;kWth;Jährliche Fixkosten O&;2026;1200;€/a;;[9];AW
+795;grundwasserwp_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;GrundwasserWP_dezentral;100;kWth;Jährliche Fixkosten O&;2026;1400;€/a;;[9];AW
+809;grundwasserwp_dezentral_kostenkurve_parameter_a_2026;GrundwasserWP_dezentral;;;Parameter a;2026;6442,19860106269;;;;
+810;grundwasserwp_dezentral_kostenkurve_parameter_a_2030;GrundwasserWP_dezentral;;;Parameter a;2030;6313,35462904143;;;;
+811;grundwasserwp_dezentral_kostenkurve_parameter_a_2035;GrundwasserWP_dezentral;;;Parameter a;2035;6120,08867100955;;;;
+812;grundwasserwp_dezentral_kostenkurve_parameter_a_2040;GrundwasserWP_dezentral;;;Parameter a;2040;5991,2446989883;;;;
+813;grundwasserwp_dezentral_kostenkurve_parameter_a_2045;GrundwasserWP_dezentral;;;Parameter a;2045;5797,97874095642;;;;
+814;grundwasserwp_dezentral_kostenkurve_parameter_b_2026;GrundwasserWP_dezentral;;;Parameter b;2026;0,63505527483731317;;;;
+815;grundwasserwp_dezentral_kostenkurve_parameter_b_2030;GrundwasserWP_dezentral;;;Parameter b;2030;0,63505527483731317;;;;
+816;grundwasserwp_dezentral_kostenkurve_parameter_b_2035;GrundwasserWP_dezentral;;;Parameter b;2035;0,63505527483731317;;;;
+817;grundwasserwp_dezentral_kostenkurve_parameter_b_2040;GrundwasserWP_dezentral;;;Parameter b;2040;0,63505527483731317;;;;
+818;grundwasserwp_dezentral_kostenkurve_parameter_b_2045;GrundwasserWP_dezentral;;;Parameter b;2045;0,63505527483731317;;;;
+819;erdsondenwp_dezentral_5_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;;;BC
+820;erdsondenwp_dezentral_10_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;BC
+821;erdsondenwp_dezentral_20_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;BC
+822;erdsondenwp_dezentral_30_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;BC
+823;erdsondenwp_dezentral_40_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;BC
+824;erdsondenwp_dezentral_50_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;50;kWth;Thermische Leistung;2026;50;kWth;;;BC
+825;erdsondenwp_dezentral_60_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;BC
+826;erdsondenwp_dezentral_80_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;80;kWth;Thermische Leistung;2026;80;kWth;;;BC
+827;erdsondenwp_dezentral_100_kwth_thermische_leistung_kwth;ErdsondenWP_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;BC
+837;erdsondenwp_dezentral_5_kwth_lebensdauer_a;ErdsondenWP_dezentral;5;kWth;Lebensdauer;2026;20;a;;[9];BE
+838;erdsondenwp_dezentral_10_kwth_lebensdauer_a;ErdsondenWP_dezentral;10;kWth;Lebensdauer;2026;20;a;;[9];BE
+839;erdsondenwp_dezentral_20_kwth_lebensdauer_a;ErdsondenWP_dezentral;20;kWth;Lebensdauer;2026;20;a;;[9];BE
+840;erdsondenwp_dezentral_30_kwth_lebensdauer_a;ErdsondenWP_dezentral;30;kWth;Lebensdauer;2026;20;a;;[9];BE
+841;erdsondenwp_dezentral_40_kwth_lebensdauer_a;ErdsondenWP_dezentral;40;kWth;Lebensdauer;2026;20;a;;[9];BE
+842;erdsondenwp_dezentral_50_kwth_lebensdauer_a;ErdsondenWP_dezentral;50;kWth;Lebensdauer;2026;20;a;;[9];BE
+843;erdsondenwp_dezentral_60_kwth_lebensdauer_a;ErdsondenWP_dezentral;60;kWth;Lebensdauer;2026;20;a;;[9];BE
+844;erdsondenwp_dezentral_80_kwth_lebensdauer_a;ErdsondenWP_dezentral;80;kWth;Lebensdauer;2026;20;a;;[9];BE
+845;erdsondenwp_dezentral_100_kwth_lebensdauer_a;ErdsondenWP_dezentral;100;kWth;Lebensdauer;2026;20;a;;[9];BE
+864;erdsondenwp_dezentral_5_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;5;kWth;davon Installationskosten;2026;29;%;;[14];AW, AZ
+865;erdsondenwp_dezentral_10_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;10;kWth;davon Installationskosten;2026;21;%;;[14];AW, AZ
+866;erdsondenwp_dezentral_20_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;20;kWth;davon Installationskosten;2026;15;%;;[14];AW, AZ
+867;erdsondenwp_dezentral_30_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;30;kWth;davon Installationskosten;2026;12;%;;[14];AW, AZ
+868;erdsondenwp_dezentral_40_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;40;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+869;erdsondenwp_dezentral_50_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;50;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+870;erdsondenwp_dezentral_60_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;60;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+871;erdsondenwp_dezentral_80_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;80;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+872;erdsondenwp_dezentral_100_kwth_davon_installationskosten_prozent;ErdsondenWP_dezentral;100;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+882;erdsondenwp_dezentral_5_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;5;kWth;Investitionskosten gesamt;2026;27600;€;0,5;[23];BC
+883;erdsondenwp_dezentral_10_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;10;kWth;Investitionskosten gesamt;2026;45900;€;0,5;[23];BC
+884;erdsondenwp_dezentral_20_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;20;kWth;Investitionskosten gesamt;2026;77600;€;0,5;[23];BC
+885;erdsondenwp_dezentral_30_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;30;kWth;Investitionskosten gesamt;2026;105900;€;0,5;[23];BC
+886;erdsondenwp_dezentral_40_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;40;kWth;Investitionskosten gesamt;2026;132800;€;0,5;[23];BC
+887;erdsondenwp_dezentral_50_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;50;kWth;Investitionskosten gesamt;2026;158500;€;0,5;[23];BC
+888;erdsondenwp_dezentral_60_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;60;kWth;Investitionskosten gesamt;2026;183600;€;0,5;[23];BC
+889;erdsondenwp_dezentral_80_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;80;kWth;Investitionskosten gesamt;2026;231200;€;0,5;[23];BC
+890;erdsondenwp_dezentral_100_kwth_investitionskosten_gesamt_euro;ErdsondenWP_dezentral;100;kWth;Investitionskosten gesamt;2026;278000;€;0,5;[23];BC
+891;erdsondenwp_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;5;kWth;Jährliche Fixkosten O&;2026;300;€/a;;[9];AW
+892;erdsondenwp_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;10;kWth;Jährliche Fixkosten O&;2026;400;€/a;;[9];AW
+893;erdsondenwp_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;20;kWth;Jährliche Fixkosten O&;2026;600;€/a;;[9];AW
+894;erdsondenwp_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;30;kWth;Jährliche Fixkosten O&;2026;700;€/a;;[9];AW
+895;erdsondenwp_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;40;kWth;Jährliche Fixkosten O&;2026;800;€/a;;[9];AW
+896;erdsondenwp_dezentral_50_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;50;kWth;Jährliche Fixkosten O&;2026;900;€/a;;[9];AW
+897;erdsondenwp_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;60;kWth;Jährliche Fixkosten O&;2026;1000;€/a;;[9];AW
+898;erdsondenwp_dezentral_80_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;80;kWth;Jährliche Fixkosten O&;2026;1100;€/a;;[9];AW
+899;erdsondenwp_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdsondenWP_dezentral;100;kWth;Jährliche Fixkosten O&;2026;1300;€/a;;[9];AW
+914;erdsondenwp_dezentral_kostenkurve_parameter_a_2026;ErdsondenWP_dezentral;;;Parameter a;2026;7809,72588208956;;;;
+915;erdsondenwp_dezentral_kostenkurve_parameter_a_2030;ErdsondenWP_dezentral;;;Parameter a;2030;7653,53136444777;;;;
+916;erdsondenwp_dezentral_kostenkurve_parameter_a_2035;ErdsondenWP_dezentral;;;Parameter a;2035;7419,23958798508;;;;
+917;erdsondenwp_dezentral_kostenkurve_parameter_a_2040;ErdsondenWP_dezentral;;;Parameter a;2040;7263,04507034329;;;;
+918;erdsondenwp_dezentral_kostenkurve_parameter_a_2045;ErdsondenWP_dezentral;;;Parameter a;2045;7028,7532938806;;;;
+919;erdsondenwp_dezentral_kostenkurve_parameter_b_2026;ErdsondenWP_dezentral;;;Parameter b;2026;0,77112618471544636;;;;
+920;erdsondenwp_dezentral_kostenkurve_parameter_b_2030;ErdsondenWP_dezentral;;;Parameter b;2030;0,77112618471544636;;;;
+921;erdsondenwp_dezentral_kostenkurve_parameter_b_2035;ErdsondenWP_dezentral;;;Parameter b;2035;0,77112618471544636;;;;
+922;erdsondenwp_dezentral_kostenkurve_parameter_b_2040;ErdsondenWP_dezentral;;;Parameter b;2040;0,77112618471544636;;;;
+923;erdsondenwp_dezentral_kostenkurve_parameter_b_2045;ErdsondenWP_dezentral;;;Parameter b;2045;0,77112618471544636;;;;
+924;erdkollektorenwp_dezentral_5_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;;;BI
+925;erdkollektorenwp_dezentral_10_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;BI
+926;erdkollektorenwp_dezentral_20_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;BI
+927;erdkollektorenwp_dezentral_30_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;BI
+928;erdkollektorenwp_dezentral_40_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;BI
+929;erdkollektorenwp_dezentral_50_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;50;kWth;Thermische Leistung;2026;50;kWth;;;BI
+930;erdkollektorenwp_dezentral_60_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;BI
+931;erdkollektorenwp_dezentral_80_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;80;kWth;Thermische Leistung;2026;80;kWth;;;BI
+932;erdkollektorenwp_dezentral_100_kwth_thermische_leistung_kwth;ErdkollektorenWP_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;BI
+942;erdkollektorenwp_dezentral_5_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;5;kWth;Lebensdauer;2026;20;a;;[9];BE
+943;erdkollektorenwp_dezentral_10_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;10;kWth;Lebensdauer;2026;20;a;;[9];BE
+944;erdkollektorenwp_dezentral_20_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;20;kWth;Lebensdauer;2026;20;a;;[9];BE
+945;erdkollektorenwp_dezentral_30_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;30;kWth;Lebensdauer;2026;20;a;;[9];BE
+946;erdkollektorenwp_dezentral_40_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;40;kWth;Lebensdauer;2026;20;a;;[9];BE
+947;erdkollektorenwp_dezentral_50_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;50;kWth;Lebensdauer;2026;20;a;;[9];BE
+948;erdkollektorenwp_dezentral_60_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;60;kWth;Lebensdauer;2026;20;a;;[9];BE
+949;erdkollektorenwp_dezentral_80_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;80;kWth;Lebensdauer;2026;20;a;;[9];BE
+950;erdkollektorenwp_dezentral_100_kwth_lebensdauer_a;ErdkollektorenWP_dezentral;100;kWth;Lebensdauer;2026;20;a;;[9];BE
+969;erdkollektorenwp_dezentral_5_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;5;kWth;davon Installationskosten;2026;29;%;;[14];AW, AZ
+970;erdkollektorenwp_dezentral_10_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;10;kWth;davon Installationskosten;2026;21;%;;[14];AW, AZ
+971;erdkollektorenwp_dezentral_20_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;20;kWth;davon Installationskosten;2026;15;%;;[14];AW, AZ
+972;erdkollektorenwp_dezentral_30_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;30;kWth;davon Installationskosten;2026;12;%;;[14];AW, AZ
+973;erdkollektorenwp_dezentral_40_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;40;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+974;erdkollektorenwp_dezentral_50_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;50;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+975;erdkollektorenwp_dezentral_60_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;60;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+976;erdkollektorenwp_dezentral_80_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;80;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+977;erdkollektorenwp_dezentral_100_kwth_davon_installationskosten_prozent;ErdkollektorenWP_dezentral;100;kWth;davon Installationskosten;2026;10;%;;[14];AW, AZ
+987;erdkollektorenwp_dezentral_5_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;5;kWth;Investitionskosten gesamt;2026;23900;€;0,5;[23];BI
+988;erdkollektorenwp_dezentral_10_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;10;kWth;Investitionskosten gesamt;2026;39200;€;0,5;[23];BI
+989;erdkollektorenwp_dezentral_20_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;20;kWth;Investitionskosten gesamt;2026;65400;€;0,5;[23];BI
+990;erdkollektorenwp_dezentral_30_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;30;kWth;Investitionskosten gesamt;2026;88800;€;0,5;[23];BI
+991;erdkollektorenwp_dezentral_40_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;40;kWth;Investitionskosten gesamt;2026;110800;€;0,5;[23];BI
+992;erdkollektorenwp_dezentral_50_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;50;kWth;Investitionskosten gesamt;2026;132000;€;0,5;[23];BI
+993;erdkollektorenwp_dezentral_60_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;60;kWth;Investitionskosten gesamt;2026;152400;€;0,5;[23];BI
+994;erdkollektorenwp_dezentral_80_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;80;kWth;Investitionskosten gesamt;2026;191200;€;0,5;[23];BI
+995;erdkollektorenwp_dezentral_100_kwth_investitionskosten_gesamt_euro;ErdkollektorenWP_dezentral;100;kWth;Investitionskosten gesamt;2026;229000;€;0,5;[23];BI
+996;erdkollektorenwp_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;5;kWth;Jährliche Fixkosten O&;2026;300;€/a;;[9];AT
+997;erdkollektorenwp_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;10;kWth;Jährliche Fixkosten O&;2026;400;€/a;;[9];AT
+998;erdkollektorenwp_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;20;kWth;Jährliche Fixkosten O&;2026;600;€/a;;[9];AT
+999;erdkollektorenwp_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;30;kWth;Jährliche Fixkosten O&;2026;700;€/a;;[9];AT
+1000;erdkollektorenwp_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;40;kWth;Jährliche Fixkosten O&;2026;800;€/a;;[9];AT
+1001;erdkollektorenwp_dezentral_50_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;50;kWth;Jährliche Fixkosten O&;2026;900;€/a;;[9];AT
+1002;erdkollektorenwp_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;60;kWth;Jährliche Fixkosten O&;2026;1000;€/a;;[9];AT
+1003;erdkollektorenwp_dezentral_80_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;80;kWth;Jährliche Fixkosten O&;2026;1100;€/a;;[9];AT
+1004;erdkollektorenwp_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;ErdkollektorenWP_dezentral;100;kWth;Jährliche Fixkosten O&;2026;1300;€/a;;[9];AT
+1019;erdkollektorenwp_dezentral_kostenkurve_parameter_a_2026;ErdkollektorenWP_dezentral;;;Parameter a;2026;6927,353602621;;;;
+1020;erdkollektorenwp_dezentral_kostenkurve_parameter_a_2030;ErdkollektorenWP_dezentral;;;Parameter a;2030;6788,80653056859;;;;
+1021;erdkollektorenwp_dezentral_kostenkurve_parameter_a_2035;ErdkollektorenWP_dezentral;;;Parameter a;2035;6580,98592248995;;;;
+1022;erdkollektorenwp_dezentral_kostenkurve_parameter_a_2040;ErdkollektorenWP_dezentral;;;Parameter a;2040;6442,43885043753;;;;
+1023;erdkollektorenwp_dezentral_kostenkurve_parameter_a_2045;ErdkollektorenWP_dezentral;;;Parameter a;2045;6234,6182423589;;;;
+1024;erdkollektorenwp_dezentral_kostenkurve_parameter_b_2026;ErdkollektorenWP_dezentral;;;Parameter b;2026;0,7548624881584447;;;;
+1025;erdkollektorenwp_dezentral_kostenkurve_parameter_b_2030;ErdkollektorenWP_dezentral;;;Parameter b;2030;0,7548624881584447;;;;
+1026;erdkollektorenwp_dezentral_kostenkurve_parameter_b_2035;ErdkollektorenWP_dezentral;;;Parameter b;2035;0,7548624881584447;;;;
+1027;erdkollektorenwp_dezentral_kostenkurve_parameter_b_2040;ErdkollektorenWP_dezentral;;;Parameter b;2040;0,7548624881584447;;;;
+1028;erdkollektorenwp_dezentral_kostenkurve_parameter_b_2045;ErdkollektorenWP_dezentral;;;Parameter b;2045;0,7548624881584447;;;;
+1029;hybridwp_dezentral_10_kwth_thermische_leistung_kwth;HybridWP_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;AX
+1030;hybridwp_dezentral_20_kwth_thermische_leistung_kwth;HybridWP_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;AX
+1031;hybridwp_dezentral_30_kwth_thermische_leistung_kwth;HybridWP_dezentral;30;kWth;Thermische Leistung;2026;30;kWth;;;AX
+1032;hybridwp_dezentral_40_kwth_thermische_leistung_kwth;HybridWP_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;AX
+1033;hybridwp_dezentral_50_kwth_thermische_leistung_kwth;HybridWP_dezentral;50;kWth;Thermische Leistung;2026;50;kWth;;;AX
+1034;hybridwp_dezentral_60_kwth_thermische_leistung_kwth;HybridWP_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;AX
+1035;hybridwp_dezentral_80_kwth_thermische_leistung_kwth;HybridWP_dezentral;80;kWth;Thermische Leistung;2026;80;kWth;;;AX
+1036;hybridwp_dezentral_100_kwth_thermische_leistung_kwth;HybridWP_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;AX
+1045;hybridwp_dezentral_10_kwth_lebensdauer_a;HybridWP_dezentral;10;kWth;Lebensdauer;2026;20;a;;[9];AT
+1046;hybridwp_dezentral_20_kwth_lebensdauer_a;HybridWP_dezentral;20;kWth;Lebensdauer;2026;20;a;;[9];AT
+1047;hybridwp_dezentral_30_kwth_lebensdauer_a;HybridWP_dezentral;30;kWth;Lebensdauer;2026;20;a;;[9];AT
+1048;hybridwp_dezentral_40_kwth_lebensdauer_a;HybridWP_dezentral;40;kWth;Lebensdauer;2026;20;a;;[9];AT
+1049;hybridwp_dezentral_50_kwth_lebensdauer_a;HybridWP_dezentral;50;kWth;Lebensdauer;2026;20;a;;[9];AT
+1050;hybridwp_dezentral_60_kwth_lebensdauer_a;HybridWP_dezentral;60;kWth;Lebensdauer;2026;20;a;;[9];AT
+1051;hybridwp_dezentral_80_kwth_lebensdauer_a;HybridWP_dezentral;80;kWth;Lebensdauer;2026;20;a;;[9];AT
+1052;hybridwp_dezentral_100_kwth_lebensdauer_a;HybridWP_dezentral;100;kWth;Lebensdauer;2026;20;a;;[9];AT
+1069;hybridwp_dezentral_10_kwth_davon_installationskosten_prozent;HybridWP_dezentral;10;kWth;davon Installationskosten;2026;38;%;;[14];
+1070;hybridwp_dezentral_20_kwth_davon_installationskosten_prozent;HybridWP_dezentral;20;kWth;davon Installationskosten;2026;38;%;;[14];
+1071;hybridwp_dezentral_30_kwth_davon_installationskosten_prozent;HybridWP_dezentral;30;kWth;davon Installationskosten;2026;36;%;;[14];
+1072;hybridwp_dezentral_40_kwth_davon_installationskosten_prozent;HybridWP_dezentral;40;kWth;davon Installationskosten;2026;35;%;;[14];
+1073;hybridwp_dezentral_50_kwth_davon_installationskosten_prozent;HybridWP_dezentral;50;kWth;davon Installationskosten;2026;34;%;;[14];
+1074;hybridwp_dezentral_60_kwth_davon_installationskosten_prozent;HybridWP_dezentral;60;kWth;davon Installationskosten;2026;32;%;;[14];
+1075;hybridwp_dezentral_80_kwth_davon_installationskosten_prozent;HybridWP_dezentral;80;kWth;davon Installationskosten;2026;29;%;;[14];
+1076;hybridwp_dezentral_100_kwth_davon_installationskosten_prozent;HybridWP_dezentral;100;kWth;davon Installationskosten;2026;25;%;;[14];
+1085;hybridwp_dezentral_10_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;10;kWth;Investitionskosten gesamt;2026;39800;€;0,2;[24];AX
+1086;hybridwp_dezentral_20_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;20;kWth;Investitionskosten gesamt;2026;59000;€;0,2;[24];AX
+1087;hybridwp_dezentral_30_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;30;kWth;Investitionskosten gesamt;2026;74400;€;0,2;[24];AX
+1088;hybridwp_dezentral_40_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;40;kWth;Investitionskosten gesamt;2026;88400;€;0,2;[24];AX
+1089;hybridwp_dezentral_50_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;50;kWth;Investitionskosten gesamt;2026;101000;€;0,2;[24];AX
+1090;hybridwp_dezentral_60_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;60;kWth;Investitionskosten gesamt;2026;112800;€;0,2;[24];AX
+1091;hybridwp_dezentral_80_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;80;kWth;Investitionskosten gesamt;2026;135200;€;0,2;[24];AX
+1092;hybridwp_dezentral_100_kwth_investitionskosten_gesamt_euro;HybridWP_dezentral;100;kWth;Investitionskosten gesamt;2026;155000;€;0,2;[24];AX
+1093;hybridwp_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;10;kWth;Jährliche Fixkosten O&;2026;700;€/a;;[9];AW
+1094;hybridwp_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;20;kWth;Jährliche Fixkosten O&;2026;1000;€/a;;[9];AW
+1095;hybridwp_dezentral_30_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;30;kWth;Jährliche Fixkosten O&;2026;1200;€/a;;[9];AW
+1096;hybridwp_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;40;kWth;Jährliche Fixkosten O&;2026;1400;€/a;;[9];AW
+1097;hybridwp_dezentral_50_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;50;kWth;Jährliche Fixkosten O&;2026;1600;€/a;;[9];AW
+1098;hybridwp_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;60;kWth;Jährliche Fixkosten O&;2026;1800;€/a;;[9];AW
+1099;hybridwp_dezentral_80_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;80;kWth;Jährliche Fixkosten O&;2026;2000;€/a;;[9];AW
+1100;hybridwp_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;HybridWP_dezentral;100;kWth;Jährliche Fixkosten O&;2026;2300;€/a;;[9];AW
+1114;hybridwp_dezentral_kostenkurve_parameter_a_2026;HybridWP_dezentral;;;Parameter a;2026;10078,4530307289;;;;
+1115;hybridwp_dezentral_kostenkurve_parameter_a_2030;HybridWP_dezentral;;;Parameter a;2030;9876,88397011441;;;;
+1116;hybridwp_dezentral_kostenkurve_parameter_a_2035;HybridWP_dezentral;;;Parameter a;2035;9574,53037919254;;;;
+1117;hybridwp_dezentral_kostenkurve_parameter_a_2040;HybridWP_dezentral;;;Parameter a;2040;9372,96131857796;;;;
+1118;hybridwp_dezentral_kostenkurve_parameter_a_2045;HybridWP_dezentral;;;Parameter a;2045;9070,60772765609;;;;
+1119;hybridwp_dezentral_kostenkurve_parameter_b_2026;HybridWP_dezentral;;;Parameter b;2026;0,59085411535871324;;;;
+1120;hybridwp_dezentral_kostenkurve_parameter_b_2030;HybridWP_dezentral;;;Parameter b;2030;0,59085411535871324;;;;
+1121;hybridwp_dezentral_kostenkurve_parameter_b_2035;HybridWP_dezentral;;;Parameter b;2035;0,59085411535871324;;;;
+1122;hybridwp_dezentral_kostenkurve_parameter_b_2040;HybridWP_dezentral;;;Parameter b;2040;0,59085411535871324;;;;
+1123;hybridwp_dezentral_kostenkurve_parameter_b_2045;HybridWP_dezentral;;;Parameter b;2045;0,59085411535871324;;;;
+1124;bhkw_dezentral_5_kwth_thermische_leistung_kwth;BHKW_dezentral;5;kWth;Thermische Leistung;2026;5;kWth;;;
+1125;bhkw_dezentral_10_kwth_thermische_leistung_kwth;BHKW_dezentral;10;kWth;Thermische Leistung;2026;10;kWth;;;
+1126;bhkw_dezentral_20_kwth_thermische_leistung_kwth;BHKW_dezentral;20;kWth;Thermische Leistung;2026;20;kWth;;;
+1127;bhkw_dezentral_40_kwth_thermische_leistung_kwth;BHKW_dezentral;40;kWth;Thermische Leistung;2026;40;kWth;;;
+1128;bhkw_dezentral_60_kwth_thermische_leistung_kwth;BHKW_dezentral;60;kWth;Thermische Leistung;2026;60;kWth;;;
+1129;bhkw_dezentral_100_kwth_thermische_leistung_kwth;BHKW_dezentral;100;kWth;Thermische Leistung;2026;100;kWth;;;
+1148;bhkw_dezentral_5_kwth_lebensdauer_a;BHKW_dezentral;5;kWth;Lebensdauer;2026;15;a;;[14];
+1149;bhkw_dezentral_10_kwth_lebensdauer_a;BHKW_dezentral;10;kWth;Lebensdauer;2026;15;a;;[14];
+1150;bhkw_dezentral_20_kwth_lebensdauer_a;BHKW_dezentral;20;kWth;Lebensdauer;2026;15;a;;[14];
+1151;bhkw_dezentral_40_kwth_lebensdauer_a;BHKW_dezentral;40;kWth;Lebensdauer;2026;15;a;;[14];
+1152;bhkw_dezentral_60_kwth_lebensdauer_a;BHKW_dezentral;60;kWth;Lebensdauer;2026;15;a;;[14];
+1153;bhkw_dezentral_100_kwth_lebensdauer_a;BHKW_dezentral;100;kWth;Lebensdauer;2026;15;a;;[14];
+1166;bhkw_dezentral_5_kwth_davon_installationskosten_prozent;BHKW_dezentral;5;kWth;davon Installationskosten;2026;16;%;;[25];
+1167;bhkw_dezentral_10_kwth_davon_installationskosten_prozent;BHKW_dezentral;10;kWth;davon Installationskosten;2026;14;%;;[25];
+1168;bhkw_dezentral_20_kwth_davon_installationskosten_prozent;BHKW_dezentral;20;kWth;davon Installationskosten;2026;12;%;;[25];
+1169;bhkw_dezentral_40_kwth_davon_installationskosten_prozent;BHKW_dezentral;40;kWth;davon Installationskosten;2026;11;%;;[25];
+1170;bhkw_dezentral_60_kwth_davon_installationskosten_prozent;BHKW_dezentral;60;kWth;davon Installationskosten;2026;11;%;;[25];
+1171;bhkw_dezentral_100_kwth_davon_installationskosten_prozent;BHKW_dezentral;100;kWth;davon Installationskosten;2026;11;%;;[25];
+1178;bhkw_dezentral_5_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;5;kWth;Investitionskosten gesamt;2026;26700;€;0,5;[25];BO, BP
+1179;bhkw_dezentral_10_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;10;kWth;Investitionskosten gesamt;2026;39400;€;0,5;[25];BO, BP
+1180;bhkw_dezentral_20_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;20;kWth;Investitionskosten gesamt;2026;58800;€;0,5;[25];BO, BP
+1181;bhkw_dezentral_40_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;40;kWth;Investitionskosten gesamt;2026;89200;€;0,5;[25];BO, BP
+1182;bhkw_dezentral_60_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;60;kWth;Investitionskosten gesamt;2026;114000;€;0,5;[25];BO, BP
+1183;bhkw_dezentral_100_kwth_investitionskosten_gesamt_euro;BHKW_dezentral;100;kWth;Investitionskosten gesamt;2026;157000;€;0,5;[25];BO, BP
+1184;bhkw_dezentral_5_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;5;kWth;Jährliche Fixkosten O&;2026;1800;€/a;; ;BQ
+1185;bhkw_dezentral_10_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;10;kWth;Jährliche Fixkosten O&;2026;2600;€/a;; ;BQ
+1186;bhkw_dezentral_20_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;20;kWth;Jährliche Fixkosten O&;2026;3700;€/a;; ;BQ
+1187;bhkw_dezentral_40_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;40;kWth;Jährliche Fixkosten O&;2026;5200;€/a;; ;BQ
+1188;bhkw_dezentral_60_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;60;kWth;Jährliche Fixkosten O&;2026;6400;€/a;; ;BQ
+1189;bhkw_dezentral_100_kwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_dezentral;100;kWth;Jährliche Fixkosten O&;2026;8200;€/a;; ;BQ
+1201;bhkw_dezentral_kostenkurve_parameter_a_2026;BHKW_dezentral;;;Parameter a;2026;10156,003978125;;;;
+1202;bhkw_dezentral_kostenkurve_parameter_a_2030;BHKW_dezentral;;;Parameter a;2030;9952,88389856256;;;;
+1203;bhkw_dezentral_kostenkurve_parameter_a_2035;BHKW_dezentral;;;Parameter a;2035;9648,20377921881;;;;
+1204;bhkw_dezentral_kostenkurve_parameter_a_2040;BHKW_dezentral;;;Parameter a;2040;9445,0836996563;;;;
+1205;bhkw_dezentral_kostenkurve_parameter_a_2045;BHKW_dezentral;;;Parameter a;2045;9140,40358031255;;;;
+1206;bhkw_dezentral_kostenkurve_parameter_b_2026;BHKW_dezentral;;;Parameter b;2026;0,59118044290281579;;;;
+1207;bhkw_dezentral_kostenkurve_parameter_b_2030;BHKW_dezentral;;;Parameter b;2030;0,59118044290281579;;;;
+1208;bhkw_dezentral_kostenkurve_parameter_b_2035;BHKW_dezentral;;;Parameter b;2035;0,59118044290281579;;;;
+1209;bhkw_dezentral_kostenkurve_parameter_b_2040;BHKW_dezentral;;;Parameter b;2040;0,59118044290281579;;;;
+1210;bhkw_dezentral_kostenkurve_parameter_b_2045;BHKW_dezentral;;;Parameter b;2045;0,59118044290281579;;;;
+1211;biomasseheizwerk_zentral_1_mwth_thermische_leistung_mwth;BiomasseHeizwerk_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;BR
+1212;biomasseheizwerk_zentral_5_mwth_thermische_leistung_mwth;BiomasseHeizwerk_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;BR
+1213;biomasseheizwerk_zentral_10_mwth_thermische_leistung_mwth;BiomasseHeizwerk_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;BR
+1214;biomasseheizwerk_zentral_20_mwth_thermische_leistung_mwth;BiomasseHeizwerk_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;BR
+1219;biomasseheizwerk_zentral_1_mwth_lebensdauer_a;BiomasseHeizwerk_zentral;1;MWth;Lebensdauer;2026;25;a;;[9];BV
+1220;biomasseheizwerk_zentral_5_mwth_lebensdauer_a;BiomasseHeizwerk_zentral;5;MWth;Lebensdauer;2026;25;a;;[9];BV
+1221;biomasseheizwerk_zentral_10_mwth_lebensdauer_a;BiomasseHeizwerk_zentral;10;MWth;Lebensdauer;2026;25;a;;[9];BV
+1222;biomasseheizwerk_zentral_20_mwth_lebensdauer_a;BiomasseHeizwerk_zentral;20;MWth;Lebensdauer;2026;25;a;;[9];BV
+1231;biomasseheizwerk_zentral_1_mwth_davon_installationskosten_prozent;BiomasseHeizwerk_zentral;1;MWth;davon Installationskosten;2026;40;%;;;
+1232;biomasseheizwerk_zentral_5_mwth_davon_installationskosten_prozent;BiomasseHeizwerk_zentral;5;MWth;davon Installationskosten;2026;40;%;;;
+1233;biomasseheizwerk_zentral_10_mwth_davon_installationskosten_prozent;BiomasseHeizwerk_zentral;10;MWth;davon Installationskosten;2026;40;%;;;
+1234;biomasseheizwerk_zentral_20_mwth_davon_installationskosten_prozent;BiomasseHeizwerk_zentral;20;MWth;davon Installationskosten;2026;40;%;;;
+1235;biomasseheizwerk_zentral_1_mwth_investitionskosten_gesamt_euro;BiomasseHeizwerk_zentral;1;MWth;Investitionskosten gesamt;2026;640000;€;0,3;[14] [26];BS
+1236;biomasseheizwerk_zentral_5_mwth_investitionskosten_gesamt_euro;BiomasseHeizwerk_zentral;5;MWth;Investitionskosten gesamt;2026;4400000;€;0,3;[14] [26];BS
+1237;biomasseheizwerk_zentral_10_mwth_investitionskosten_gesamt_euro;BiomasseHeizwerk_zentral;10;MWth;Investitionskosten gesamt;2026;10000000;€;0,3;[14] [26];BS
+1238;biomasseheizwerk_zentral_20_mwth_investitionskosten_gesamt_euro;BiomasseHeizwerk_zentral;20;MWth;Investitionskosten gesamt;2026;23000000;€;0,3;[14] [26];BS
+1239;biomasseheizwerk_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizwerk_zentral;1;MWth;Jährliche Fixkosten O&;2026;25600;€/a;;[17] [26];BT
+1240;biomasseheizwerk_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizwerk_zentral;5;MWth;Jährliche Fixkosten O&;2026;176000;€/a;;[17] [26];BT
+1241;biomasseheizwerk_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizwerk_zentral;10;MWth;Jährliche Fixkosten O&;2026;400000;€/a;;[17] [26];BT
+1242;biomasseheizwerk_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizwerk_zentral;20;MWth;Jährliche Fixkosten O&;2026;920000;€/a;;[17] [26];BT
+1256;biomasseheizwerk_zentral_kostenkurve_parameter_a_2026;BiomasseHeizwerk_zentral;;;Parameter a;2026;166,485659581714;;;;
+1257;biomasseheizwerk_zentral_kostenkurve_parameter_a_2030;BiomasseHeizwerk_zentral;;;Parameter a;2030;166,485659581714;;;;
+1258;biomasseheizwerk_zentral_kostenkurve_parameter_a_2035;BiomasseHeizwerk_zentral;;;Parameter a;2035;166,485659581714;;;;
+1259;biomasseheizwerk_zentral_kostenkurve_parameter_a_2040;BiomasseHeizwerk_zentral;;;Parameter a;2040;166,485659581714;;;;
+1260;biomasseheizwerk_zentral_kostenkurve_parameter_a_2045;BiomasseHeizwerk_zentral;;;Parameter a;2045;166,485659581714;;;;
+1261;biomasseheizwerk_zentral_kostenkurve_parameter_b_2026;BiomasseHeizwerk_zentral;;;Parameter b;2026;1,19505687748876;;;;
+1262;biomasseheizwerk_zentral_kostenkurve_parameter_b_2030;BiomasseHeizwerk_zentral;;;Parameter b;2030;1,19505687748876;;;;
+1263;biomasseheizwerk_zentral_kostenkurve_parameter_b_2035;BiomasseHeizwerk_zentral;;;Parameter b;2035;1,19505687748876;;;;
+1264;biomasseheizwerk_zentral_kostenkurve_parameter_b_2040;BiomasseHeizwerk_zentral;;;Parameter b;2040;1,19505687748876;;;;
+1265;biomasseheizwerk_zentral_kostenkurve_parameter_b_2045;BiomasseHeizwerk_zentral;;;Parameter b;2045;1,19505687748876;;;;
+1266;biomasseheizkraftwerk_zentral_10_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;BW
+1267;biomasseheizkraftwerk_zentral_20_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;BW
+1268;biomasseheizkraftwerk_zentral_50_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;50;MWth;Thermische Leistung;2026;50;MWth;;;BW
+1269;biomasseheizkraftwerk_zentral_100_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;100;MWth;Thermische Leistung;2026;100;MWth;;;BW
+1270;biomasseheizkraftwerk_zentral_200_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;200;MWth;Thermische Leistung;2026;200;MWth;;;BW
+1271;biomasseheizkraftwerk_zentral_500_mwth_thermische_leistung_mwth;BiomasseHeizkraftwerk_zentral;500;MWth;Thermische Leistung;2026;500;MWth;;;BW
+1290;biomasseheizkraftwerk_zentral_10_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;10;MWth;Lebensdauer;2026;25;a;;[14];
+1291;biomasseheizkraftwerk_zentral_20_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;20;MWth;Lebensdauer;2026;25;a;;[14];
+1292;biomasseheizkraftwerk_zentral_50_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;50;MWth;Lebensdauer;2026;25;a;;[14];
+1293;biomasseheizkraftwerk_zentral_100_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;100;MWth;Lebensdauer;2026;25;a;;[14];
+1294;biomasseheizkraftwerk_zentral_200_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;200;MWth;Lebensdauer;2026;25;a;;[14];
+1295;biomasseheizkraftwerk_zentral_500_mwth_lebensdauer_a;BiomasseHeizkraftwerk_zentral;500;MWth;Lebensdauer;2026;25;a;;[14];
+1314;biomasseheizkraftwerk_zentral_10_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;10;MWth;davon Installationskosten;2026;40;%;0,05;;
+1315;biomasseheizkraftwerk_zentral_20_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;20;MWth;davon Installationskosten;2026;40;%;0,05;;
+1316;biomasseheizkraftwerk_zentral_50_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;50;MWth;davon Installationskosten;2026;40;%;0,05;;
+1317;biomasseheizkraftwerk_zentral_100_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;100;MWth;davon Installationskosten;2026;40;%;0,05;;
+1318;biomasseheizkraftwerk_zentral_200_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;200;MWth;davon Installationskosten;2026;40;%;0,05;;
+1319;biomasseheizkraftwerk_zentral_500_mwth_davon_installationskosten_prozent;BiomasseHeizkraftwerk_zentral;500;MWth;davon Installationskosten;2026;40;%;0,05;;
+1320;biomasseheizkraftwerk_zentral_10_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;10;MWth;Investitionskosten gesamt;2026;11700000;€;0,3;[14] [28];BX
+1321;biomasseheizkraftwerk_zentral_20_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;20;MWth;Investitionskosten gesamt;2026;26200000;€;0,3;[14] [28];BX
+1322;biomasseheizkraftwerk_zentral_50_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;50;MWth;Investitionskosten gesamt;2026;76500000;€;0,3;[14] [28];BX
+1323;biomasseheizkraftwerk_zentral_100_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;100;MWth;Investitionskosten gesamt;2026;172000000;€;0,3;[14] [28];BX
+1324;biomasseheizkraftwerk_zentral_200_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;200;MWth;Investitionskosten gesamt;2026;388000000;€;0,3;[14] [28];BX
+1325;biomasseheizkraftwerk_zentral_500_mwth_investitionskosten_gesamt_euro;BiomasseHeizkraftwerk_zentral;500;MWth;Investitionskosten gesamt;2026;1135000000;€;0,3;[14] [28];BX
+1326;biomasseheizkraftwerk_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;10;MWth;Jährliche Fixkosten O&;2026;468000;€/a;0,5;[9];BT
+1327;biomasseheizkraftwerk_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;20;MWth;Jährliche Fixkosten O&;2026;1048000;€/a;0,5;[9];BT
+1328;biomasseheizkraftwerk_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;50;MWth;Jährliche Fixkosten O&;2026;3060000;€/a;0,5;[9];BT
+1329;biomasseheizkraftwerk_zentral_100_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;100;MWth;Jährliche Fixkosten O&;2026;6880000;€/a;0,5;[9];BT
+1330;biomasseheizkraftwerk_zentral_200_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;200;MWth;Jährliche Fixkosten O&;2026;15520000;€/a;0,5;[9];BT
+1331;biomasseheizkraftwerk_zentral_500_mwth_jaehrliche_fixkosten_o_m_euro_a;BiomasseHeizkraftwerk_zentral;500;MWth;Jährliche Fixkosten O&;2026;45400000;€/a;0,5;[9];BT
+1349;biomasseheizkraftwerk_zentral_kostenkurve_parameter_a_2026;BiomasseHeizkraftwerk_zentral;;;Parameter a;2026;244,366672943156;;;;
+1350;biomasseheizkraftwerk_zentral_kostenkurve_parameter_a_2030;BiomasseHeizkraftwerk_zentral;;;Parameter a;2030;244,366672943156;;;;
+1351;biomasseheizkraftwerk_zentral_kostenkurve_parameter_a_2035;BiomasseHeizkraftwerk_zentral;;;Parameter a;2035;244,366672943156;;;;
+1352;biomasseheizkraftwerk_zentral_kostenkurve_parameter_a_2040;BiomasseHeizkraftwerk_zentral;;;Parameter a;2040;244,366672943156;;;;
+1353;biomasseheizkraftwerk_zentral_kostenkurve_parameter_a_2045;BiomasseHeizkraftwerk_zentral;;;Parameter a;2045;244,366672943156;;;;
+1354;biomasseheizkraftwerk_zentral_kostenkurve_parameter_b_2026;BiomasseHeizkraftwerk_zentral;;;Parameter b;2026;1,16969837126218;;;;
+1355;biomasseheizkraftwerk_zentral_kostenkurve_parameter_b_2030;BiomasseHeizkraftwerk_zentral;;;Parameter b;2030;1,16969837126218;;;;
+1356;biomasseheizkraftwerk_zentral_kostenkurve_parameter_b_2035;BiomasseHeizkraftwerk_zentral;;;Parameter b;2035;1,16969837126218;;;;
+1357;biomasseheizkraftwerk_zentral_kostenkurve_parameter_b_2040;BiomasseHeizkraftwerk_zentral;;;Parameter b;2040;1,16969837126218;;;;
+1358;biomasseheizkraftwerk_zentral_kostenkurve_parameter_b_2045;BiomasseHeizkraftwerk_zentral;;;Parameter b;2045;1,16969837126218;;;;
+1385;heizoelkessel_zentral_01_mwth_thermische_leistung_mwth;Heizoelkessel_zentral;0,1;MWth;Thermische Leistung;2026;0,1;MWth;;;
+1386;heizoelkessel_zentral_1_mwth_thermische_leistung_mwth;Heizoelkessel_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;
+1389;heizoelkessel_zentral_01_mwth_lebensdauer_a;Heizoelkessel_zentral;0,1;MWth;Lebensdauer;2026;30;a;;[9];BV
+1390;heizoelkessel_zentral_1_mwth_lebensdauer_a;Heizoelkessel_zentral;1;MWth;Lebensdauer;2026;30;a;;[9];BV
+1395;heizoelkessel_zentral_01_mwth_davon_installationskosten_prozent;Heizoelkessel_zentral;0,1;MWth;davon Installationskosten;2026;30;%;;[14];
+1396;heizoelkessel_zentral_1_mwth_davon_installationskosten_prozent;Heizoelkessel_zentral;1;MWth;davon Installationskosten;2026;30;%;;[14];
+1397;heizoelkessel_zentral_01_mwth_investitionskosten_gesamt_euro;Heizoelkessel_zentral;0,1;MWth;Investitionskosten gesamt;2026;21000;€;0,1;;
+1398;heizoelkessel_zentral_1_mwth_investitionskosten_gesamt_euro;Heizoelkessel_zentral;1;MWth;Investitionskosten gesamt;2026;170000;€;0,1;;
+1399;heizoelkessel_zentral_01_mwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_zentral;0,1;MWth;Jährliche Fixkosten O&;2026;500;€/a;;[9];CB
+1400;heizoelkessel_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;Heizoelkessel_zentral;1;MWth;Jährliche Fixkosten O&;2026;4300;€/a;;[9];CB
+1410;heizoelkessel_zentral_kostenkurve_parameter_a_2026;Heizoelkessel_zentral;;;Parameter a;2026;320,449826989618;;;;
+1411;heizoelkessel_zentral_kostenkurve_parameter_a_2030;Heizoelkessel_zentral;;;Parameter a;2030;320,449826989618;;;;
+1412;heizoelkessel_zentral_kostenkurve_parameter_a_2035;Heizoelkessel_zentral;;;Parameter a;2035;320,449826989618;;;;
+1413;heizoelkessel_zentral_kostenkurve_parameter_a_2040;Heizoelkessel_zentral;;;Parameter a;2040;320,449826989618;;;;
+1414;heizoelkessel_zentral_kostenkurve_parameter_a_2045;Heizoelkessel_zentral;;;Parameter a;2045;320,449826989618;;;;
+1415;heizoelkessel_zentral_kostenkurve_parameter_b_2026;Heizoelkessel_zentral;;;Parameter b;2026;0,908229626644355;;;;
+1416;heizoelkessel_zentral_kostenkurve_parameter_b_2030;Heizoelkessel_zentral;;;Parameter b;2030;0,908229626644355;;;;
+1417;heizoelkessel_zentral_kostenkurve_parameter_b_2035;Heizoelkessel_zentral;;;Parameter b;2035;0,908229626644355;;;;
+1418;heizoelkessel_zentral_kostenkurve_parameter_b_2040;Heizoelkessel_zentral;;;Parameter b;2040;0,908229626644355;;;;
+1419;heizoelkessel_zentral_kostenkurve_parameter_b_2045;Heizoelkessel_zentral;;;Parameter b;2045;0,908229626644355;;;;
+1420;erdgaskessel_zentral_05_mwth_thermische_leistung_mwth;Erdgaskessel_zentral;0,5;MWth;Thermische Leistung;2026;0,5;MWth;;[14] [29];
+1421;erdgaskessel_zentral_10_mwth_thermische_leistung_mwth;Erdgaskessel_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;[14] [29];
+1422;erdgaskessel_zentral_30_mwth_thermische_leistung_mwth;Erdgaskessel_zentral;30;MWth;Thermische Leistung;2026;30;MWth;;[14] [29];
+1426;erdgaskessel_zentral_05_mwth_lebensdauer_a;Erdgaskessel_zentral;0,5;MWth;Lebensdauer;2026;30;a;;[9];BV
+1427;erdgaskessel_zentral_10_mwth_lebensdauer_a;Erdgaskessel_zentral;10;MWth;Lebensdauer;2026;30;a;;[9];BV
+1428;erdgaskessel_zentral_30_mwth_lebensdauer_a;Erdgaskessel_zentral;30;MWth;Lebensdauer;2026;30;a;;[9];BV
+1435;erdgaskessel_zentral_05_mwth_davon_installationskosten_prozent;Erdgaskessel_zentral;0,5;MWth;davon Installationskosten;2026;40;%;;[14] [29];
+1436;erdgaskessel_zentral_10_mwth_davon_installationskosten_prozent;Erdgaskessel_zentral;10;MWth;davon Installationskosten;2026;40;%;;[14] [29];
+1437;erdgaskessel_zentral_30_mwth_davon_installationskosten_prozent;Erdgaskessel_zentral;30;MWth;davon Installationskosten;2026;30;%;;[14] [29];
+1438;erdgaskessel_zentral_05_mwth_investitionskosten_gesamt_euro;Erdgaskessel_zentral;0,5;MWth;Investitionskosten gesamt;2026;70000;€;0,5;;
+1439;erdgaskessel_zentral_10_mwth_investitionskosten_gesamt_euro;Erdgaskessel_zentral;10;MWth;Investitionskosten gesamt;2026;600000;€;0,5;;
+1440;erdgaskessel_zentral_30_mwth_investitionskosten_gesamt_euro;Erdgaskessel_zentral;30;MWth;Investitionskosten gesamt;2026;1200000;€;0,5;;
+1441;erdgaskessel_zentral_05_mwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_zentral;0,5;MWth;Jährliche Fixkosten O&;2026;1400;€/a;;[9];CD
+1442;erdgaskessel_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_zentral;10;MWth;Jährliche Fixkosten O&;2026;12000;€/a;;[9];CD
+1443;erdgaskessel_zentral_30_mwth_jaehrliche_fixkosten_o_m_euro_a;Erdgaskessel_zentral;30;MWth;Jährliche Fixkosten O&;2026;24000;€/a;;[9];CD
+1455;erdgaskessel_zentral_kostenkurve_parameter_a_2026;Erdgaskessel_zentral;;;Parameter a;2026;920,017080533227;;;;
+1456;erdgaskessel_zentral_kostenkurve_parameter_a_2030;Erdgaskessel_zentral;;;Parameter a;2030;920,017080533227;;;;
+1457;erdgaskessel_zentral_kostenkurve_parameter_a_2035;Erdgaskessel_zentral;;;Parameter a;2035;920,017080533227;;;;
+1458;erdgaskessel_zentral_kostenkurve_parameter_a_2040;Erdgaskessel_zentral;;;Parameter a;2040;920,017080533227;;;;
+1459;erdgaskessel_zentral_kostenkurve_parameter_a_2045;Erdgaskessel_zentral;;;Parameter a;2045;920,017080533227;;;;
+1460;erdgaskessel_zentral_kostenkurve_parameter_b_2026;Erdgaskessel_zentral;;;Parameter b;2026;0,69890650358055917;;;;
+1461;erdgaskessel_zentral_kostenkurve_parameter_b_2030;Erdgaskessel_zentral;;;Parameter b;2030;0,69890650358055917;;;;
+1462;erdgaskessel_zentral_kostenkurve_parameter_b_2035;Erdgaskessel_zentral;;;Parameter b;2035;0,69890650358055917;;;;
+1463;erdgaskessel_zentral_kostenkurve_parameter_b_2040;Erdgaskessel_zentral;;;Parameter b;2040;0,69890650358055917;;;;
+1464;erdgaskessel_zentral_kostenkurve_parameter_b_2045;Erdgaskessel_zentral;;;Parameter b;2045;0,69890650358055917;;;;
+1465;solarthermie_flach_zentral_500_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;500;m²;Kollektoraperturfläch;2026;500;m²;;;CE
+1466;solarthermie_flach_zentral_1000_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;1000;m²;Kollektoraperturfläch;2026;1000;m²;;;CE
+1467;solarthermie_flach_zentral_2000_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;2000;m²;Kollektoraperturfläch;2026;2000;m²;;;CE
+1468;solarthermie_flach_zentral_5000_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;5000;m²;Kollektoraperturfläch;2026;5000;m²;;;CE
+1469;solarthermie_flach_zentral_10000_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;10000;m²;Kollektoraperturfläch;2026;10000;m²;;;CE
+1470;solarthermie_flach_zentral_15000_m2_kollektoraperturflaeche_m2;Solarthermie_flach_zentral;15000;m²;Kollektoraperturfläch;2026;15000;m²;;;CE
+1471;solarthermie_flach_zentral_500_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;500;m²;Anlagen-Nennleistung;2026;350;kWth;;[14];CJ
+1472;solarthermie_flach_zentral_1000_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;1000;m²;Anlagen-Nennleistung;2026;700;kWth;;[14];CJ
+1473;solarthermie_flach_zentral_2000_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;2000;m²;Anlagen-Nennleistung;2026;1400;kWth;;[14];CJ
+1474;solarthermie_flach_zentral_5000_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;5000;m²;Anlagen-Nennleistung;2026;3500;kWth;;[14];CJ
+1475;solarthermie_flach_zentral_10000_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;10000;m²;Anlagen-Nennleistung;2026;7000;kWth;;[14];CJ
+1476;solarthermie_flach_zentral_15000_m2_anlagen_nennleistung_kwth;Solarthermie_flach_zentral;15000;m²;Anlagen-Nennleistung;2026;10500;kWth;;[14];CJ
+1501;solarthermie_flach_zentral_500_m2_lebensdauer_a;Solarthermie_flach_zentral;500;m²;Lebensdauer;2026;25;a;;[9];BV
+1502;solarthermie_flach_zentral_1000_m2_lebensdauer_a;Solarthermie_flach_zentral;1000;m²;Lebensdauer;2026;25;a;;[9];BV
+1503;solarthermie_flach_zentral_2000_m2_lebensdauer_a;Solarthermie_flach_zentral;2000;m²;Lebensdauer;2026;25;a;;[9];BV
+1504;solarthermie_flach_zentral_5000_m2_lebensdauer_a;Solarthermie_flach_zentral;5000;m²;Lebensdauer;2026;25;a;;[9];BV
+1505;solarthermie_flach_zentral_10000_m2_lebensdauer_a;Solarthermie_flach_zentral;10000;m²;Lebensdauer;2026;25;a;;[9];BV
+1506;solarthermie_flach_zentral_15000_m2_lebensdauer_a;Solarthermie_flach_zentral;15000;m²;Lebensdauer;2026;25;a;;[9];BV
+1525;solarthermie_flach_zentral_500_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;500;m²;davon Installationskosten;2026;15;%;;[14];
+1526;solarthermie_flach_zentral_1000_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;1000;m²;davon Installationskosten;2026;15;%;;[14];
+1527;solarthermie_flach_zentral_2000_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;2000;m²;davon Installationskosten;2026;15;%;;[14];
+1528;solarthermie_flach_zentral_5000_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;5000;m²;davon Installationskosten;2026;15;%;;[14];
+1529;solarthermie_flach_zentral_10000_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;10000;m²;davon Installationskosten;2026;15;%;;[14];
+1530;solarthermie_flach_zentral_15000_m2_davon_installationskosten_prozent;Solarthermie_flach_zentral;15000;m²;davon Installationskosten;2026;15;%;;[14];
+1531;solarthermie_flach_zentral_500_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;500;m²;Investitionskosten gesamt;2026;197000;€;0,2;[14] [30];
+1532;solarthermie_flach_zentral_1000_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;1000;m²;Investitionskosten gesamt;2026;375000;€;0,2;[14] [30];
+1533;solarthermie_flach_zentral_2000_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;2000;m²;Investitionskosten gesamt;2026;714000;€;0,2;[14] [30];
+1534;solarthermie_flach_zentral_5000_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;5000;m²;Investitionskosten gesamt;2026;1671000;€;0,2;[14] [30];
+1535;solarthermie_flach_zentral_10000_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;10000;m²;Investitionskosten gesamt;2026;3177000;€;0,2;[14] [30];
+1536;solarthermie_flach_zentral_15000_m2_investitionskosten_gesamt_euro;Solarthermie_flach_zentral;15000;m²;Investitionskosten gesamt;2026;4628000;€;0,2;[14] [30];
+1537;solarthermie_flach_zentral_500_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;500;m²;Jährliche Fixkosten O&;2026;2000;€/a;;[14];CH
+1538;solarthermie_flach_zentral_1000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;1000;m²;Jährliche Fixkosten O&;2026;3800;€/a;;[14];CH
+1539;solarthermie_flach_zentral_2000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;2000;m²;Jährliche Fixkosten O&;2026;7100;€/a;;[14];CH
+1540;solarthermie_flach_zentral_5000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;5000;m²;Jährliche Fixkosten O&;2026;16700;€/a;;[14];CH
+1541;solarthermie_flach_zentral_10000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;10000;m²;Jährliche Fixkosten O&;2026;31800;€/a;;[14];CH
+1542;solarthermie_flach_zentral_15000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_flach_zentral;15000;m²;Jährliche Fixkosten O&;2026;46300;€/a;;[14];CH
+1560;solarthermie_flach_zentral_kostenkurve_parameter_a_2026;Solarthermie_flach_zentral;;;Parameter a;2026;616,332139323778;;;;
+1561;solarthermie_flach_zentral_kostenkurve_parameter_a_2030;Solarthermie_flach_zentral;;;Parameter a;2030;585,515532357589;;;;
+1562;solarthermie_flach_zentral_kostenkurve_parameter_a_2035;Solarthermie_flach_zentral;;;Parameter a;2035;554,6989253914;;;;
+1563;solarthermie_flach_zentral_kostenkurve_parameter_a_2040;Solarthermie_flach_zentral;;;Parameter a;2040;523,882318425211;;;;
+1564;solarthermie_flach_zentral_kostenkurve_parameter_a_2045;Solarthermie_flach_zentral;;;Parameter a;2045;493,065711459022;;;;
+1565;solarthermie_flach_zentral_kostenkurve_parameter_b_2026;Solarthermie_flach_zentral;;;Parameter b;2026;0,92807841786343026;;;;
+1566;solarthermie_flach_zentral_kostenkurve_parameter_b_2030;Solarthermie_flach_zentral;;;Parameter b;2030;0,92807841786343026;;;;
+1567;solarthermie_flach_zentral_kostenkurve_parameter_b_2035;Solarthermie_flach_zentral;;;Parameter b;2035;0,92807841786343026;;;;
+1568;solarthermie_flach_zentral_kostenkurve_parameter_b_2040;Solarthermie_flach_zentral;;;Parameter b;2040;0,92807841786343026;;;;
+1569;solarthermie_flach_zentral_kostenkurve_parameter_b_2045;Solarthermie_flach_zentral;;;Parameter b;2045;0,92807841786343026;;;;
+1570;solarthermie_roehre_zentral_500_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;500;m²;Kollektoraperturfläch;2026;500;m²;;;CK
+1571;solarthermie_roehre_zentral_1000_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;1000;m²;Kollektoraperturfläch;2026;1000;m²;;;CK
+1572;solarthermie_roehre_zentral_2000_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;2000;m²;Kollektoraperturfläch;2026;2000;m²;;;CK
+1573;solarthermie_roehre_zentral_5000_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;5000;m²;Kollektoraperturfläch;2026;5000;m²;;;CK
+1574;solarthermie_roehre_zentral_10000_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;10000;m²;Kollektoraperturfläch;2026;10000;m²;;;CK
+1575;solarthermie_roehre_zentral_15000_m2_kollektoraperturflaeche_m2;Solarthermie_Roehre_zentral;15000;m²;Kollektoraperturfläch;2026;15000;m²;;;CK
+1576;solarthermie_roehre_zentral_500_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;500;m²;Anlagen-Nennleistung;2026;250;kWth;;[14] [31];CL
+1577;solarthermie_roehre_zentral_1000_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;1000;m²;Anlagen-Nennleistung;2026;500;kWth;;[14] [31];CL
+1578;solarthermie_roehre_zentral_2000_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;2000;m²;Anlagen-Nennleistung;2026;1000;kWth;;[14] [31];CL
+1579;solarthermie_roehre_zentral_5000_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;5000;m²;Anlagen-Nennleistung;2026;2600;kWth;;[14] [31];CL
+1580;solarthermie_roehre_zentral_10000_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;10000;m²;Anlagen-Nennleistung;2026;5200;kWth;;[14] [31];CL
+1581;solarthermie_roehre_zentral_15000_m2_anlagen_nennleistung_kwth;Solarthermie_Roehre_zentral;15000;m²;Anlagen-Nennleistung;2026;7700;kWth;;[14] [31];CL
+1606;solarthermie_roehre_zentral_500_m2_lebensdauer_a;Solarthermie_Roehre_zentral;500;m²;Lebensdauer;2026;28;a;;[9];BV
+1607;solarthermie_roehre_zentral_1000_m2_lebensdauer_a;Solarthermie_Roehre_zentral;1000;m²;Lebensdauer;2026;28;a;;[9];BV
+1608;solarthermie_roehre_zentral_2000_m2_lebensdauer_a;Solarthermie_Roehre_zentral;2000;m²;Lebensdauer;2026;28;a;;[9];BV
+1609;solarthermie_roehre_zentral_5000_m2_lebensdauer_a;Solarthermie_Roehre_zentral;5000;m²;Lebensdauer;2026;28;a;;[9];BV
+1610;solarthermie_roehre_zentral_10000_m2_lebensdauer_a;Solarthermie_Roehre_zentral;10000;m²;Lebensdauer;2026;28;a;;[9];BV
+1611;solarthermie_roehre_zentral_15000_m2_lebensdauer_a;Solarthermie_Roehre_zentral;15000;m²;Lebensdauer;2026;28;a;;[9];BV
+1630;solarthermie_roehre_zentral_500_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;500;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1631;solarthermie_roehre_zentral_1000_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;1000;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1632;solarthermie_roehre_zentral_2000_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;2000;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1633;solarthermie_roehre_zentral_5000_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;5000;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1634;solarthermie_roehre_zentral_10000_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;10000;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1635;solarthermie_roehre_zentral_15000_m2_davon_installationskosten_prozent;Solarthermie_Roehre_zentral;15000;m²;davon Installationskosten;2026;15;%;;[14] [31];
+1636;solarthermie_roehre_zentral_500_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;500;m²;Investitionskosten gesamt;2026;240000;€;0,2;[14] [31];
+1637;solarthermie_roehre_zentral_1000_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;1000;m²;Investitionskosten gesamt;2026;457000;€;0,2;[14] [31];
+1638;solarthermie_roehre_zentral_2000_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;2000;m²;Investitionskosten gesamt;2026;867000;€;0,2;[14] [31];
+1639;solarthermie_roehre_zentral_5000_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;5000;m²;Investitionskosten gesamt;2026;2101000;€;0,2;[14] [31];
+1640;solarthermie_roehre_zentral_10000_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;10000;m²;Investitionskosten gesamt;2026;3991000;€;0,2;[14] [31];
+1641;solarthermie_roehre_zentral_15000_m2_investitionskosten_gesamt_euro;Solarthermie_Roehre_zentral;15000;m²;Investitionskosten gesamt;2026;5740000;€;0,2;[14] [31];
+1642;solarthermie_roehre_zentral_500_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;500;m²;Jährliche Fixkosten O&;2026;2400;€/a;;[14] [31];CH
+1643;solarthermie_roehre_zentral_1000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;1000;m²;Jährliche Fixkosten O&;2026;4600;€/a;;[14] [31];CH
+1644;solarthermie_roehre_zentral_2000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;2000;m²;Jährliche Fixkosten O&;2026;8700;€/a;;[14] [31];CH
+1645;solarthermie_roehre_zentral_5000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;5000;m²;Jährliche Fixkosten O&;2026;21000;€/a;;[14] [31];CH
+1646;solarthermie_roehre_zentral_10000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;10000;m²;Jährliche Fixkosten O&;2026;39900;€/a;;[14] [31];CH
+1647;solarthermie_roehre_zentral_15000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_Roehre_zentral;15000;m²;Jährliche Fixkosten O&;2026;57400;€/a;;[14] [31];CH
+1665;solarthermie_roehre_zentral_kostenkurve_parameter_a_2026;Solarthermie_Roehre_zentral;;;Parameter a;2026;706,06606559839;;;;
+1666;solarthermie_roehre_zentral_kostenkurve_parameter_a_2030;Solarthermie_Roehre_zentral;;;Parameter a;2030;670,76276231847;;;;
+1667;solarthermie_roehre_zentral_kostenkurve_parameter_a_2035;Solarthermie_Roehre_zentral;;;Parameter a;2035;635,459459038551;;;;
+1668;solarthermie_roehre_zentral_kostenkurve_parameter_a_2040;Solarthermie_Roehre_zentral;;;Parameter a;2040;600,156155758631;;;;
+1669;solarthermie_roehre_zentral_kostenkurve_parameter_a_2045;Solarthermie_Roehre_zentral;;;Parameter a;2045;564,852852478712;;;;
+1670;solarthermie_roehre_zentral_kostenkurve_parameter_b_2026;Solarthermie_Roehre_zentral;;;Parameter b;2026;0,93736223953207765;;;;
+1671;solarthermie_roehre_zentral_kostenkurve_parameter_b_2030;Solarthermie_Roehre_zentral;;;Parameter b;2030;0,93736223953207765;;;;
+1672;solarthermie_roehre_zentral_kostenkurve_parameter_b_2035;Solarthermie_Roehre_zentral;;;Parameter b;2035;0,93736223953207765;;;;
+1673;solarthermie_roehre_zentral_kostenkurve_parameter_b_2040;Solarthermie_Roehre_zentral;;;Parameter b;2040;0,93736223953207765;;;;
+1674;solarthermie_roehre_zentral_kostenkurve_parameter_b_2045;Solarthermie_Roehre_zentral;;;Parameter b;2045;0,93736223953207765;;;;
+1675;solarthermie_cst_zentral_10000_m2_kollektoraperturflaeche_m2;Solarthermie_CST_zentral;10000;m²;Kollektoraperturfläch;2026;10000;m²;;;CM, CO
+1676;solarthermie_cst_zentral_20000_m2_kollektoraperturflaeche_m2;Solarthermie_CST_zentral;20000;m²;Kollektoraperturfläch;2026;20000;m²;;;CM, CO
+1677;solarthermie_cst_zentral_50000_m2_kollektoraperturflaeche_m2;Solarthermie_CST_zentral;50000;m²;Kollektoraperturfläch;2026;50000;m²;;;CM, CO
+1678;solarthermie_cst_zentral_100000_m2_kollektoraperturflaeche_m2;Solarthermie_CST_zentral;100000;m²;Kollektoraperturfläch;2026;100000;m²;;;CM, CO
+1679;solarthermie_cst_zentral_10000_m2_anlagen_nennleistung_kwth;Solarthermie_CST_zentral;10000;m²;Anlagen-Nennleistung;2026;5000;kWth;;[32];CU
+1680;solarthermie_cst_zentral_20000_m2_anlagen_nennleistung_kwth;Solarthermie_CST_zentral;20000;m²;Anlagen-Nennleistung;2026;10000;kWth;;[32];CU
+1681;solarthermie_cst_zentral_50000_m2_anlagen_nennleistung_kwth;Solarthermie_CST_zentral;50000;m²;Anlagen-Nennleistung;2026;25000;kWth;;[32];CU
+1682;solarthermie_cst_zentral_100000_m2_anlagen_nennleistung_kwth;Solarthermie_CST_zentral;100000;m²;Anlagen-Nennleistung;2026;50000;kWth;;[32];CU
+1699;solarthermie_cst_zentral_10000_m2_lebensdauer_a;Solarthermie_CST_zentral;10000;m²;Lebensdauer;2026;30;a;;;CR
+1700;solarthermie_cst_zentral_20000_m2_lebensdauer_a;Solarthermie_CST_zentral;20000;m²;Lebensdauer;2026;30;a;;;CR
+1701;solarthermie_cst_zentral_50000_m2_lebensdauer_a;Solarthermie_CST_zentral;50000;m²;Lebensdauer;2026;30;a;;;CR
+1702;solarthermie_cst_zentral_100000_m2_lebensdauer_a;Solarthermie_CST_zentral;100000;m²;Lebensdauer;2026;30;a;;;CR
+1715;solarthermie_cst_zentral_10000_m2_davon_installationskosten_prozent;Solarthermie_CST_zentral;10000;m²;davon Installationskosten;2026;20;%;;[32];
+1716;solarthermie_cst_zentral_20000_m2_davon_installationskosten_prozent;Solarthermie_CST_zentral;20000;m²;davon Installationskosten;2026;20;%;;[32];
+1717;solarthermie_cst_zentral_50000_m2_davon_installationskosten_prozent;Solarthermie_CST_zentral;50000;m²;davon Installationskosten;2026;20;%;;[32];
+1718;solarthermie_cst_zentral_100000_m2_davon_installationskosten_prozent;Solarthermie_CST_zentral;100000;m²;davon Installationskosten;2026;20;%;;[32];
+1719;solarthermie_cst_zentral_10000_m2_investitionskosten_gesamt_euro;Solarthermie_CST_zentral;10000;m²;Investitionskosten gesamt;2026;4711000;€;0,2;[32] [33];
+1720;solarthermie_cst_zentral_20000_m2_investitionskosten_gesamt_euro;Solarthermie_CST_zentral;20000;m²;Investitionskosten gesamt;2026;8740000;€;0,2;[32] [33];
+1721;solarthermie_cst_zentral_50000_m2_investitionskosten_gesamt_euro;Solarthermie_CST_zentral;50000;m²;Investitionskosten gesamt;2026;19785000;€;0,2;[32] [33];
+1722;solarthermie_cst_zentral_100000_m2_investitionskosten_gesamt_euro;Solarthermie_CST_zentral;100000;m²;Investitionskosten gesamt;2026;36707000;€;0,2;[32] [33];
+1723;solarthermie_cst_zentral_10000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_CST_zentral;10000;m²;Jährliche Fixkosten O&;2026;70700;€/a;;[32];CS
+1724;solarthermie_cst_zentral_20000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_CST_zentral;20000;m²;Jährliche Fixkosten O&;2026;131100;€/a;;[32];CS
+1725;solarthermie_cst_zentral_50000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_CST_zentral;50000;m²;Jährliche Fixkosten O&;2026;296800;€/a;;[32];CS
+1726;solarthermie_cst_zentral_100000_m2_jaehrliche_fixkosten_o_m_euro_a;Solarthermie_CST_zentral;100000;m²;Jährliche Fixkosten O&;2026;550600;€/a;;[32];CS
+1735;lwp7_70_zentral_03_mwth_thermische_leistung_mwth;LWP7_70_zentral;0,3;MWth;Thermische Leistung;2026;0,3;MWth;;;
+1736;lwp7_70_zentral_1_mwth_thermische_leistung_mwth;LWP7_70_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;
+1737;lwp7_70_zentral_2_mwth_thermische_leistung_mwth;LWP7_70_zentral;2;MWth;Thermische Leistung;2026;2;MWth;;;
+1738;lwp7_70_zentral_5_mwth_thermische_leistung_mwth;LWP7_70_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;
+1739;lwp7_70_zentral_10_mwth_thermische_leistung_mwth;LWP7_70_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;
+1745;lwp7_70_zentral_03_mwth_lebensdauer_a;LWP7_70_zentral;0,3;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1746;lwp7_70_zentral_1_mwth_lebensdauer_a;LWP7_70_zentral;1;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1747;lwp7_70_zentral_2_mwth_lebensdauer_a;LWP7_70_zentral;2;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1748;lwp7_70_zentral_5_mwth_lebensdauer_a;LWP7_70_zentral;5;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1749;lwp7_70_zentral_10_mwth_lebensdauer_a;LWP7_70_zentral;10;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1760;lwp7_70_zentral_03_mwth_davon_installationskosten_prozent;LWP7_70_zentral;0,3;MWth;davon Installationskosten;2026;25;%;0,05;[14] [34];
+1761;lwp7_70_zentral_1_mwth_davon_installationskosten_prozent;LWP7_70_zentral;1;MWth;davon Installationskosten;2026;25;%;0,05;[14] [34];
+1762;lwp7_70_zentral_2_mwth_davon_installationskosten_prozent;LWP7_70_zentral;2;MWth;davon Installationskosten;2026;25;%;0,05;[14] [34];
+1763;lwp7_70_zentral_5_mwth_davon_installationskosten_prozent;LWP7_70_zentral;5;MWth;davon Installationskosten;2026;20;%;0,05;[14] [34];
+1764;lwp7_70_zentral_10_mwth_davon_installationskosten_prozent;LWP7_70_zentral;10;MWth;davon Installationskosten;2026;20;%;0,05;[14] [34];
+1765;lwp7_70_zentral_03_mwth_investitionskosten_gesamt_euro;LWP7_70_zentral;0,3;MWth;Investitionskosten gesamt;2026;591000;€;0,3;[14] [34];CV, CX
+1766;lwp7_70_zentral_1_mwth_investitionskosten_gesamt_euro;LWP7_70_zentral;1;MWth;Investitionskosten gesamt;2026;1730000;€;0,3;[14] [34];CV, CX
+1767;lwp7_70_zentral_2_mwth_investitionskosten_gesamt_euro;LWP7_70_zentral;2;MWth;Investitionskosten gesamt;2026;3200000;€;0,3;[14] [34];CV, CX
+1768;lwp7_70_zentral_5_mwth_investitionskosten_gesamt_euro;LWP7_70_zentral;5;MWth;Investitionskosten gesamt;2026;7200000;€;0,3;[14] [34];CV, CX
+1769;lwp7_70_zentral_10_mwth_investitionskosten_gesamt_euro;LWP7_70_zentral;10;MWth;Investitionskosten gesamt;2026;13400000;€;0,3;[14] [34];CV, CX
+1770;lwp7_70_zentral_03_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_70_zentral;0,3;MWth;Jährliche Fixkosten O&;2026;17700;€/a;0,3;[14] [34];CZ
+1771;lwp7_70_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_70_zentral;1;MWth;Jährliche Fixkosten O&;2026;51900;€/a;0,3;[14] [34];CZ
+1772;lwp7_70_zentral_2_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_70_zentral;2;MWth;Jährliche Fixkosten O&;2026;96000;€/a;0,3;[14] [34];CZ
+1773;lwp7_70_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_70_zentral;5;MWth;Jährliche Fixkosten O&;2026;216000;€/a;0,3;[14] [34];CZ
+1774;lwp7_70_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_70_zentral;10;MWth;Jährliche Fixkosten O&;2026;402000;€/a;0,3;[14] [34];CZ
+1790;lwp7_70_zentral_kostenkurve_parameter_a_2026;LWP7_70_zentral;;;Parameter a;2026;3706,88298011126;;;;
+1791;lwp7_70_zentral_kostenkurve_parameter_a_2030;LWP7_70_zentral;;;Parameter a;2030;3632,74532050903;;;;
+1792;lwp7_70_zentral_kostenkurve_parameter_a_2035;LWP7_70_zentral;;;Parameter a;2035;3521,53883110569;;;;
+1793;lwp7_70_zentral_kostenkurve_parameter_a_2040;LWP7_70_zentral;;;Parameter a;2040;3447,40117150347;;;;
+1794;lwp7_70_zentral_kostenkurve_parameter_a_2045;LWP7_70_zentral;;;Parameter a;2045;3336,19468210013;;;;
+1795;lwp7_70_zentral_kostenkurve_parameter_b_2026;LWP7_70_zentral;;;Parameter b;2026;0,88936509290599242;;;;
+1796;lwp7_70_zentral_kostenkurve_parameter_b_2030;LWP7_70_zentral;;;Parameter b;2030;0,88936509290599242;;;;
+1797;lwp7_70_zentral_kostenkurve_parameter_b_2035;LWP7_70_zentral;;;Parameter b;2035;0,88936509290599242;;;;
+1798;lwp7_70_zentral_kostenkurve_parameter_b_2040;LWP7_70_zentral;;;Parameter b;2040;0,88936509290599242;;;;
+1799;lwp7_70_zentral_kostenkurve_parameter_b_2045;LWP7_70_zentral;;;Parameter b;2045;0,88936509290599242;;;;
+1800;lwp7_95_zentral_03_mwth_thermische_leistung_mwth;LWP7_95_zentral;0,3;MWth;Thermische Leistung;2026;0,3;MWth;;;
+1801;lwp7_95_zentral_1_mwth_thermische_leistung_mwth;LWP7_95_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;
+1802;lwp7_95_zentral_2_mwth_thermische_leistung_mwth;LWP7_95_zentral;2;MWth;Thermische Leistung;2026;2;MWth;;;
+1803;lwp7_95_zentral_5_mwth_thermische_leistung_mwth;LWP7_95_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;
+1804;lwp7_95_zentral_10_mwth_thermische_leistung_mwth;LWP7_95_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;
+1810;lwp7_95_zentral_03_mwth_lebensdauer_a;LWP7_95_zentral;0,3;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1811;lwp7_95_zentral_1_mwth_lebensdauer_a;LWP7_95_zentral;1;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1812;lwp7_95_zentral_2_mwth_lebensdauer_a;LWP7_95_zentral;2;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1813;lwp7_95_zentral_5_mwth_lebensdauer_a;LWP7_95_zentral;5;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1814;lwp7_95_zentral_10_mwth_lebensdauer_a;LWP7_95_zentral;10;MWth;Lebensdauer;2026;28;a;0,3;[9];BV
+1825;lwp7_95_zentral_03_mwth_davon_installationskosten_prozent;LWP7_95_zentral;0,3;MWth;davon Installationskosten;2026;25;%;0,05;[14] [36];
+1826;lwp7_95_zentral_1_mwth_davon_installationskosten_prozent;LWP7_95_zentral;1;MWth;davon Installationskosten;2026;25;%;0,05;[14] [36];
+1827;lwp7_95_zentral_2_mwth_davon_installationskosten_prozent;LWP7_95_zentral;2;MWth;davon Installationskosten;2026;25;%;0,05;[14] [36];
+1828;lwp7_95_zentral_5_mwth_davon_installationskosten_prozent;LWP7_95_zentral;5;MWth;davon Installationskosten;2026;20;%;0,05;[14] [36];
+1829;lwp7_95_zentral_10_mwth_davon_installationskosten_prozent;LWP7_95_zentral;10;MWth;davon Installationskosten;2026;20;%;0,05;[14] [36];
+1830;lwp7_95_zentral_03_mwth_investitionskosten_gesamt_euro;LWP7_95_zentral;0,3;MWth;Investitionskosten gesamt;2026;897000;€;0,3;[14] [36];CV, CX
+1831;lwp7_95_zentral_1_mwth_investitionskosten_gesamt_euro;LWP7_95_zentral;1;MWth;Investitionskosten gesamt;2026;2530000;€;0,3;[14] [36];CV, CX
+1832;lwp7_95_zentral_2_mwth_investitionskosten_gesamt_euro;LWP7_95_zentral;2;MWth;Investitionskosten gesamt;2026;4580000;€;0,3;[14] [36];CV, CX
+1833;lwp7_95_zentral_5_mwth_investitionskosten_gesamt_euro;LWP7_95_zentral;5;MWth;Investitionskosten gesamt;2026;10050000;€;0,3;[14] [36];CV, CX
+1834;lwp7_95_zentral_10_mwth_investitionskosten_gesamt_euro;LWP7_95_zentral;10;MWth;Investitionskosten gesamt;2026;18300000;€;0,3;[14] [36];CV, CX
+1835;lwp7_95_zentral_03_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_95_zentral;0,3;MWth;Jährliche Fixkosten O&;2026;26900;€/a;0,3;[14] [36];CZ
+1836;lwp7_95_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_95_zentral;1;MWth;Jährliche Fixkosten O&;2026;75900;€/a;0,3;[14] [36];CZ
+1837;lwp7_95_zentral_2_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_95_zentral;2;MWth;Jährliche Fixkosten O&;2026;137400;€/a;0,3;[14] [36];CZ
+1838;lwp7_95_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_95_zentral;5;MWth;Jährliche Fixkosten O&;2026;301500;€/a;0,3;[14] [36];CZ
+1839;lwp7_95_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;LWP7_95_zentral;10;MWth;Jährliche Fixkosten O&;2026;549000;€/a;0,3;[14] [36];CZ
+1855;lwp7_95_zentral_kostenkurve_parameter_a_2026;LWP7_95_zentral;;;Parameter a;2026;6668,48276423059;;;;
+1856;lwp7_95_zentral_kostenkurve_parameter_a_2030;LWP7_95_zentral;;;Parameter a;2030;6535,11310894598;;;;
+1857;lwp7_95_zentral_kostenkurve_parameter_a_2035;LWP7_95_zentral;;;Parameter a;2035;6335,05862601906;;;;
+1858;lwp7_95_zentral_kostenkurve_parameter_a_2040;LWP7_95_zentral;;;Parameter a;2040;6201,68897073445;;;;
+1859;lwp7_95_zentral_kostenkurve_parameter_a_2045;LWP7_95_zentral;;;Parameter a;2045;6001,63448780753;;;;
+1860;lwp7_95_zentral_kostenkurve_parameter_b_2026;LWP7_95_zentral;;;Parameter b;2026;0,85944991298934659;;;;
+1861;lwp7_95_zentral_kostenkurve_parameter_b_2030;LWP7_95_zentral;;;Parameter b;2030;0,85944991298934659;;;;
+1862;lwp7_95_zentral_kostenkurve_parameter_b_2035;LWP7_95_zentral;;;Parameter b;2035;0,85944991298934659;;;;
+1863;lwp7_95_zentral_kostenkurve_parameter_b_2040;LWP7_95_zentral;;;Parameter b;2040;0,85944991298934659;;;;
+1864;lwp7_95_zentral_kostenkurve_parameter_b_2045;LWP7_95_zentral;;;Parameter b;2045;0,85944991298934659;;;;
+1865;swp_50_zentral_1_mwth_thermische_leistung_mwth;SWP_50_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;
+1866;swp_50_zentral_5_mwth_thermische_leistung_mwth;SWP_50_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;
+1867;swp_50_zentral_10_mwth_thermische_leistung_mwth;SWP_50_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;
+1868;swp_50_zentral_20_mwth_thermische_leistung_mwth;SWP_50_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;
+1869;swp_50_zentral_50_mwth_thermische_leistung_mwth;SWP_50_zentral;50;MWth;Thermische Leistung;2026;50;MWth;;;
+1875;swp_50_zentral_1_mwth_lebensdauer_a;SWP_50_zentral;1;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1876;swp_50_zentral_5_mwth_lebensdauer_a;SWP_50_zentral;5;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1877;swp_50_zentral_10_mwth_lebensdauer_a;SWP_50_zentral;10;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1878;swp_50_zentral_20_mwth_lebensdauer_a;SWP_50_zentral;20;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1879;swp_50_zentral_50_mwth_lebensdauer_a;SWP_50_zentral;50;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1890;swp_50_zentral_1_mwth_davon_installationskosten_prozent;SWP_50_zentral;1;MWth;davon Installationskosten;2026;25;%;0,05;[14] [37];DF
+1891;swp_50_zentral_5_mwth_davon_installationskosten_prozent;SWP_50_zentral;5;MWth;davon Installationskosten;2026;25;%;0,05;[14] [37];DF
+1892;swp_50_zentral_10_mwth_davon_installationskosten_prozent;SWP_50_zentral;10;MWth;davon Installationskosten;2026;25;%;0,05;[14] [37];DF
+1893;swp_50_zentral_20_mwth_davon_installationskosten_prozent;SWP_50_zentral;20;MWth;davon Installationskosten;2026;20;%;0,05;[14] [37];DF
+1894;swp_50_zentral_50_mwth_davon_installationskosten_prozent;SWP_50_zentral;50;MWth;davon Installationskosten;2026;20;%;0,05;[14] [37];DF
+1895;swp_50_zentral_1_mwth_investitionskosten_gesamt_euro;SWP_50_zentral;1;MWth;Investitionskosten gesamt;2026;1070000;€;0,3;[14] [37];CV, DF
+1896;swp_50_zentral_5_mwth_investitionskosten_gesamt_euro;SWP_50_zentral;5;MWth;Investitionskosten gesamt;2026;4700000;€;0,3;[14] [37];CV, DF
+1897;swp_50_zentral_10_mwth_investitionskosten_gesamt_euro;SWP_50_zentral;10;MWth;Investitionskosten gesamt;2026;8900000;€;0,3;[14] [37];CV, DF
+1898;swp_50_zentral_20_mwth_investitionskosten_gesamt_euro;SWP_50_zentral;20;MWth;Investitionskosten gesamt;2026;17000000;€;0,3;[14] [37];CV, DF
+1899;swp_50_zentral_50_mwth_investitionskosten_gesamt_euro;SWP_50_zentral;50;MWth;Investitionskosten gesamt;2026;39500000;€;0,3;[14] [37];CV, DF
+1900;swp_50_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_50_zentral;1;MWth;Jährliche Fixkosten O&;2026;32100;€/a;0,3;[14] [37];CZ
+1901;swp_50_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_50_zentral;5;MWth;Jährliche Fixkosten O&;2026;141000;€/a;0,3;[14] [37];CZ
+1902;swp_50_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_50_zentral;10;MWth;Jährliche Fixkosten O&;2026;267000;€/a;0,3;[14] [37];CZ
+1903;swp_50_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_50_zentral;20;MWth;Jährliche Fixkosten O&;2026;510000;€/a;0,3;[14] [37];CZ
+1904;swp_50_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_50_zentral;50;MWth;Jährliche Fixkosten O&;2026;1185000;€/a;0,3;[14] [37];CZ
+1920;swp_50_zentral_kostenkurve_parameter_a_2026;SWP_50_zentral;;;Parameter a;2026;1818,42290169019;;;;
+1921;swp_50_zentral_kostenkurve_parameter_a_2030;SWP_50_zentral;;;Parameter a;2030;1782,05444365639;;;;
+1922;swp_50_zentral_kostenkurve_parameter_a_2035;SWP_50_zentral;;;Parameter a;2035;1727,50175660568;;;;
+1923;swp_50_zentral_kostenkurve_parameter_a_2040;SWP_50_zentral;;;Parameter a;2040;1691,13329857188;;;;
+1924;swp_50_zentral_kostenkurve_parameter_a_2045;SWP_50_zentral;;;Parameter a;2045;1636,58061152117;;;;
+1925;swp_50_zentral_kostenkurve_parameter_b_2026;SWP_50_zentral;;;Parameter b;2026;0,92286262649391626;;;;
+1926;swp_50_zentral_kostenkurve_parameter_b_2030;SWP_50_zentral;;;Parameter b;2030;0,92286262649391626;;;;
+1927;swp_50_zentral_kostenkurve_parameter_b_2035;SWP_50_zentral;;;Parameter b;2035;0,92286262649391626;;;;
+1928;swp_50_zentral_kostenkurve_parameter_b_2040;SWP_50_zentral;;;Parameter b;2040;0,92286262649391626;;;;
+1929;swp_50_zentral_kostenkurve_parameter_b_2045;SWP_50_zentral;;;Parameter b;2045;0,92286262649391626;;;;
+1930;swp_85_zentral_1_mwth_thermische_leistung_mwth;SWP_85_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;
+1931;swp_85_zentral_5_mwth_thermische_leistung_mwth;SWP_85_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;
+1932;swp_85_zentral_10_mwth_thermische_leistung_mwth;SWP_85_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;
+1933;swp_85_zentral_20_mwth_thermische_leistung_mwth;SWP_85_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;
+1934;swp_85_zentral_50_mwth_thermische_leistung_mwth;SWP_85_zentral;50;MWth;Thermische Leistung;2026;50;MWth;;;
+1940;swp_85_zentral_1_mwth_lebensdauer_a;SWP_85_zentral;1;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1941;swp_85_zentral_5_mwth_lebensdauer_a;SWP_85_zentral;5;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1942;swp_85_zentral_10_mwth_lebensdauer_a;SWP_85_zentral;10;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1943;swp_85_zentral_20_mwth_lebensdauer_a;SWP_85_zentral;20;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1944;swp_85_zentral_50_mwth_lebensdauer_a;SWP_85_zentral;50;MWth;Lebensdauer;2026;30;a;0,3;[9];BV
+1955;swp_85_zentral_1_mwth_davon_installationskosten_prozent;SWP_85_zentral;1;MWth;davon Installationskosten;2026;25;%;0,05;[14] [38];DH
+1956;swp_85_zentral_5_mwth_davon_installationskosten_prozent;SWP_85_zentral;5;MWth;davon Installationskosten;2026;25;%;0,05;[14] [38];DH
+1957;swp_85_zentral_10_mwth_davon_installationskosten_prozent;SWP_85_zentral;10;MWth;davon Installationskosten;2026;25;%;0,05;[14] [38];DH
+1958;swp_85_zentral_20_mwth_davon_installationskosten_prozent;SWP_85_zentral;20;MWth;davon Installationskosten;2026;20;%;0,05;[14] [38];DH
+1959;swp_85_zentral_50_mwth_davon_installationskosten_prozent;SWP_85_zentral;50;MWth;davon Installationskosten;2026;20;%;0,05;[14] [38];DH
+1960;swp_85_zentral_1_mwth_investitionskosten_gesamt_euro;SWP_85_zentral;1;MWth;Investitionskosten gesamt;2026;1660000;€;0,3;[14] [38];CV, DH
+1961;swp_85_zentral_5_mwth_investitionskosten_gesamt_euro;SWP_85_zentral;5;MWth;Investitionskosten gesamt;2026;7450000;€;0,3;[14] [38];CV, DH
+1962;swp_85_zentral_10_mwth_investitionskosten_gesamt_euro;SWP_85_zentral;10;MWth;Investitionskosten gesamt;2026;14200000;€;0,3;[14] [38];CV, DH
+1963;swp_85_zentral_20_mwth_investitionskosten_gesamt_euro;SWP_85_zentral;20;MWth;Investitionskosten gesamt;2026;27000000;€;0,3;[14] [38];CV, DH
+1964;swp_85_zentral_50_mwth_investitionskosten_gesamt_euro;SWP_85_zentral;50;MWth;Investitionskosten gesamt;2026;63500000;€;0,3;[14] [38];CV, DH
+1965;swp_85_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_85_zentral;1;MWth;Jährliche Fixkosten O&;2026;49800;€/a;0,3;[14] [38];CZ
+1966;swp_85_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_85_zentral;5;MWth;Jährliche Fixkosten O&;2026;223500;€/a;0,3;[14] [38];CZ
+1967;swp_85_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_85_zentral;10;MWth;Jährliche Fixkosten O&;2026;426000;€/a;0,3;[14] [38];CZ
+1968;swp_85_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_85_zentral;20;MWth;Jährliche Fixkosten O&;2026;810000;€/a;0,3;[14] [38];CZ
+1969;swp_85_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;SWP_85_zentral;50;MWth;Jährliche Fixkosten O&;2026;1905000;€/a;0,3;[14] [38];CZ
+1985;swp_85_zentral_kostenkurve_parameter_a_2026;SWP_85_zentral;;;Parameter a;2026;2671,15880944833;;;;
+1986;swp_85_zentral_kostenkurve_parameter_a_2030;SWP_85_zentral;;;Parameter a;2030;2617,73563325936;;;;
+1987;swp_85_zentral_kostenkurve_parameter_a_2035;SWP_85_zentral;;;Parameter a;2035;2537,60086897591;;;;
+1988;swp_85_zentral_kostenkurve_parameter_a_2040;SWP_85_zentral;;;Parameter a;2040;2484,17769278695;;;;
+1989;swp_85_zentral_kostenkurve_parameter_a_2045;SWP_85_zentral;;;Parameter a;2045;2404,0429285035;;;;
+1990;swp_85_zentral_kostenkurve_parameter_b_2026;SWP_85_zentral;;;Parameter b;2026;0,93127669341300556;;;;
+1991;swp_85_zentral_kostenkurve_parameter_b_2030;SWP_85_zentral;;;Parameter b;2030;0,93127669341300556;;;;
+1992;swp_85_zentral_kostenkurve_parameter_b_2035;SWP_85_zentral;;;Parameter b;2035;0,93127669341300556;;;;
+1993;swp_85_zentral_kostenkurve_parameter_b_2040;SWP_85_zentral;;;Parameter b;2040;0,93127669341300556;;;;
+1994;swp_85_zentral_kostenkurve_parameter_b_2045;SWP_85_zentral;;;Parameter b;2045;0,93127669341300556;;;;
+1995;absorptionswp_zentral_5_mwth_thermische_leistung_mwth;AbsorptionsWP_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;DI, DJ
+1996;absorptionswp_zentral_10_mwth_thermische_leistung_mwth;AbsorptionsWP_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;DI, DJ
+1997;absorptionswp_zentral_20_mwth_thermische_leistung_mwth;AbsorptionsWP_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;DI, DJ
+2001;absorptionswp_zentral_5_mwth_lebensdauer_a;AbsorptionsWP_zentral;5;MWth;Lebensdauer;2026;25;a;0,3;[9];BV
+2002;absorptionswp_zentral_10_mwth_lebensdauer_a;AbsorptionsWP_zentral;10;MWth;Lebensdauer;2026;25;a;0,3;[9];BV
+2003;absorptionswp_zentral_20_mwth_lebensdauer_a;AbsorptionsWP_zentral;20;MWth;Lebensdauer;2026;25;a;0,3;[9];BV
+2010;absorptionswp_zentral_5_mwth_davon_installationskosten_prozent;AbsorptionsWP_zentral;5;MWth;davon Installationskosten;2026;50;%;0,05;[17];DO
+2011;absorptionswp_zentral_10_mwth_davon_installationskosten_prozent;AbsorptionsWP_zentral;10;MWth;davon Installationskosten;2026;50;%;0,05;[17];DO
+2012;absorptionswp_zentral_20_mwth_davon_installationskosten_prozent;AbsorptionsWP_zentral;20;MWth;davon Installationskosten;2026;50;%;0,05;[17];DO
+2013;absorptionswp_zentral_5_mwth_investitionskosten_gesamt_euro;AbsorptionsWP_zentral;5;MWth;Investitionskosten gesamt;2026;7850000;€;0,3;[17];DM, DN, DO
+2014;absorptionswp_zentral_10_mwth_investitionskosten_gesamt_euro;AbsorptionsWP_zentral;10;MWth;Investitionskosten gesamt;2026;9000000;€;0,3;[17];DM, DN, DO
+2015;absorptionswp_zentral_20_mwth_investitionskosten_gesamt_euro;AbsorptionsWP_zentral;20;MWth;Investitionskosten gesamt;2026;10400000;€;0,3;[17];DM, DN, DO
+2016;absorptionswp_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;AbsorptionsWP_zentral;5;MWth;Jährliche Fixkosten O&;2026;235500;€/a;0,3;[9];DO
+2017;absorptionswp_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;AbsorptionsWP_zentral;10;MWth;Jährliche Fixkosten O&;2026;270000;€/a;0,3;[9];DO
+2018;absorptionswp_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;AbsorptionsWP_zentral;20;MWth;Jährliche Fixkosten O&;2026;312000;€/a;0,3;[9];DO
+2030;absorptionswp_zentral_kostenkurve_parameter_a_2026;AbsorptionsWP_zentral;;;Parameter a;2026;1392335,50094224;;;;
+2031;absorptionswp_zentral_kostenkurve_parameter_a_2030;AbsorptionsWP_zentral;;;Parameter a;2030;1364488,7909234;;;;
+2032;absorptionswp_zentral_kostenkurve_parameter_a_2035;AbsorptionsWP_zentral;;;Parameter a;2035;1322718,72589513;;;;
+2033;absorptionswp_zentral_kostenkurve_parameter_a_2040;AbsorptionsWP_zentral;;;Parameter a;2040;1294872,01587629;;;;
+2034;absorptionswp_zentral_kostenkurve_parameter_a_2045;AbsorptionsWP_zentral;;;Parameter a;2045;1253101,95084802;;;;
+2035;absorptionswp_zentral_kostenkurve_parameter_b_2026;AbsorptionsWP_zentral;;;Parameter b;2026;0,20290948462473304;;;;
+2036;absorptionswp_zentral_kostenkurve_parameter_b_2030;AbsorptionsWP_zentral;;;Parameter b;2030;0,20290948462473304;;;;
+2037;absorptionswp_zentral_kostenkurve_parameter_b_2035;AbsorptionsWP_zentral;;;Parameter b;2035;0,20290948462473304;;;;
+2038;absorptionswp_zentral_kostenkurve_parameter_b_2040;AbsorptionsWP_zentral;;;Parameter b;2040;0,20290948462473304;;;;
+2039;absorptionswp_zentral_kostenkurve_parameter_b_2045;AbsorptionsWP_zentral;;;Parameter b;2045;0,20290948462473304;;;;
+2040;htwp55_125_zentral_03_mwth_thermische_leistung_mwth;HTWP55_125_zentral;0,3;MWth;Thermische Leistung;2026;0,3;MWth;;[14];
+2041;htwp55_125_zentral_15_mwth_thermische_leistung_mwth;HTWP55_125_zentral;1,5;MWth;Thermische Leistung;2026;1,5;MWth;;[14];
+2044;htwp55_125_zentral_03_mwth_lebensdauer_a;HTWP55_125_zentral;0,3;MWth;Lebensdauer;2026;23;a;0,5;[9];BV
+2045;htwp55_125_zentral_15_mwth_lebensdauer_a;HTWP55_125_zentral;1,5;MWth;Lebensdauer;2026;23;a;0,5;[9];BV
+2050;htwp55_125_zentral_03_mwth_davon_installationskosten_prozent;HTWP55_125_zentral;0,3;MWth;davon Installationskosten;2026;60;%;0,05;[14];
+2051;htwp55_125_zentral_15_mwth_davon_installationskosten_prozent;HTWP55_125_zentral;1,5;MWth;davon Installationskosten;2026;60;%;0,05;[14];
+2052;htwp55_125_zentral_03_mwth_investitionskosten_gesamt_euro;HTWP55_125_zentral;0,3;MWth;Investitionskosten gesamt;2026;288000;€;0,3;[14];
+2053;htwp55_125_zentral_15_mwth_investitionskosten_gesamt_euro;HTWP55_125_zentral;1,5;MWth;Investitionskosten gesamt;2026;1440000;€;0,3;[14];
+2054;htwp55_125_zentral_03_mwth_jaehrliche_fixkosten_o_m_euro_a;HTWP55_125_zentral;0,3;MWth;Jährliche Fixkosten O&;2026;8600;€/a;0,3;[9];CZ, BV
+2055;htwp55_125_zentral_15_mwth_jaehrliche_fixkosten_o_m_euro_a;HTWP55_125_zentral;1,5;MWth;Jährliche Fixkosten O&;2026;43200;€/a;0,3;[9];CZ, BV
+2065;htwp55_125_zentral_kostenkurve_parameter_a_2026;HTWP55_125_zentral;;;Parameter a;2026;960,000000000004;;;;
+2066;htwp55_125_zentral_kostenkurve_parameter_a_2030;HTWP55_125_zentral;;;Parameter a;2030;912,000000000004;;;;
+2067;htwp55_125_zentral_kostenkurve_parameter_a_2035;HTWP55_125_zentral;;;Parameter a;2035;864,000000000003;;;;
+2068;htwp55_125_zentral_kostenkurve_parameter_a_2040;HTWP55_125_zentral;;;Parameter a;2040;816,000000000003;;;;
+2069;htwp55_125_zentral_kostenkurve_parameter_a_2045;HTWP55_125_zentral;;;Parameter a;2045;768,000000000003;;;;
+2070;htwp55_125_zentral_kostenkurve_parameter_b_2026;HTWP55_125_zentral;;;Parameter b;2026;0,99999999999999944;;;;
+2071;htwp55_125_zentral_kostenkurve_parameter_b_2030;HTWP55_125_zentral;;;Parameter b;2030;0,99999999999999944;;;;
+2072;htwp55_125_zentral_kostenkurve_parameter_b_2035;HTWP55_125_zentral;;;Parameter b;2035;0,99999999999999944;;;;
+2073;htwp55_125_zentral_kostenkurve_parameter_b_2040;HTWP55_125_zentral;;;Parameter b;2040;0,99999999999999944;;;;
+2074;htwp55_125_zentral_kostenkurve_parameter_b_2045;HTWP55_125_zentral;;;Parameter b;2045;0,99999999999999944;;;;
+2075;htwp80_150_zentral_03_mwth_thermische_leistung_mwth;HTWP80_150_zentral;0,3;MWth;Thermische Leistung;2026;0,3;MWth;;;
+2076;htwp80_150_zentral_15_mwth_thermische_leistung_mwth;HTWP80_150_zentral;1,5;MWth;Thermische Leistung;2026;1,5;MWth;;;
+2079;htwp80_150_zentral_03_mwth_lebensdauer_a;HTWP80_150_zentral;0,3;MWth;Lebensdauer;2026;20;a;0,3;[9];BV
+2080;htwp80_150_zentral_15_mwth_lebensdauer_a;HTWP80_150_zentral;1,5;MWth;Lebensdauer;2026;20;a;0,3;[9];BV
+2085;htwp80_150_zentral_03_mwth_davon_installationskosten_prozent;HTWP80_150_zentral;0,3;MWth;davon Installationskosten;2026;60;%;0,05;[14];
+2086;htwp80_150_zentral_15_mwth_davon_installationskosten_prozent;HTWP80_150_zentral;1,5;MWth;davon Installationskosten;2026;60;%;0,05;[14];
+2087;htwp80_150_zentral_03_mwth_investitionskosten_gesamt_euro;HTWP80_150_zentral;0,3;MWth;Investitionskosten gesamt;2026;345000;€;0,3;[14];
+2088;htwp80_150_zentral_15_mwth_investitionskosten_gesamt_euro;HTWP80_150_zentral;1,5;MWth;Investitionskosten gesamt;2026;1725000;€;0,3;[14];
+2089;htwp80_150_zentral_03_mwth_jaehrliche_fixkosten_o_m_euro_a;HTWP80_150_zentral;0,3;MWth;Jährliche Fixkosten O&;2026;10400;€/a;0,3;[14];
+2090;htwp80_150_zentral_15_mwth_jaehrliche_fixkosten_o_m_euro_a;HTWP80_150_zentral;1,5;MWth;Jährliche Fixkosten O&;2026;51800;€/a;0,3;[14];
+2100;htwp80_150_zentral_kostenkurve_parameter_a_2026;HTWP80_150_zentral;;;Parameter a;2026;1150;;;;
+2101;htwp80_150_zentral_kostenkurve_parameter_a_2030;HTWP80_150_zentral;;;Parameter a;2030;1092,5;;;;
+2102;htwp80_150_zentral_kostenkurve_parameter_a_2035;HTWP80_150_zentral;;;Parameter a;2035;1035;;;;
+2103;htwp80_150_zentral_kostenkurve_parameter_a_2040;HTWP80_150_zentral;;;Parameter a;2040;977,500000000003;;;;
+2104;htwp80_150_zentral_kostenkurve_parameter_a_2045;HTWP80_150_zentral;;;Parameter a;2045;920,000000000003;;;;
+2105;htwp80_150_zentral_kostenkurve_parameter_b_2026;HTWP80_150_zentral;;;Parameter b;2026;0,99999999999999944;;;;
+2106;htwp80_150_zentral_kostenkurve_parameter_b_2030;HTWP80_150_zentral;;;Parameter b;2030;0,99999999999999944;;;;
+2107;htwp80_150_zentral_kostenkurve_parameter_b_2035;HTWP80_150_zentral;;;Parameter b;2035;0,99999999999999944;;;;
+2108;htwp80_150_zentral_kostenkurve_parameter_b_2040;HTWP80_150_zentral;;;Parameter b;2040;0,99999999999999944;;;;
+2109;htwp80_150_zentral_kostenkurve_parameter_b_2045;HTWP80_150_zentral;;;Parameter b;2045;0,99999999999999944;;;;
+2110;pth_widerst_zentral_1_mwth_thermische_leistung_mwth;PTH_Widerst_zentral;1;MWth;Thermische Leistung;2026;1;MWth;;;DS
+2111;pth_widerst_zentral_2_mwth_thermische_leistung_mwth;PTH_Widerst_zentral;2;MWth;Thermische Leistung;2026;2;MWth;;;DS
+2112;pth_widerst_zentral_5_mwth_thermische_leistung_mwth;PTH_Widerst_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;DS
+2113;pth_widerst_zentral_10_mwth_thermische_leistung_mwth;PTH_Widerst_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;DS
+2122;pth_widerst_zentral_1_mwth_lebensdauer_a;PTH_Widerst_zentral;1;MWth;Lebensdauer;2026;20;a;;[39];DW
+2123;pth_widerst_zentral_2_mwth_lebensdauer_a;PTH_Widerst_zentral;2;MWth;Lebensdauer;2026;20;a;;[39];DW
+2124;pth_widerst_zentral_5_mwth_lebensdauer_a;PTH_Widerst_zentral;5;MWth;Lebensdauer;2026;20;a;;[39];DW
+2125;pth_widerst_zentral_10_mwth_lebensdauer_a;PTH_Widerst_zentral;10;MWth;Lebensdauer;2026;20;a;;[39];DW
+2134;pth_widerst_zentral_1_mwth_davon_installationskosten_prozent;PTH_Widerst_zentral;1;MWth;davon Installationskosten;2026;70;%;;[39];
+2135;pth_widerst_zentral_2_mwth_davon_installationskosten_prozent;PTH_Widerst_zentral;2;MWth;davon Installationskosten;2026;60;%;;[39];
+2136;pth_widerst_zentral_5_mwth_davon_installationskosten_prozent;PTH_Widerst_zentral;5;MWth;davon Installationskosten;2026;50;%;;[39];
+2137;pth_widerst_zentral_10_mwth_davon_installationskosten_prozent;PTH_Widerst_zentral;10;MWth;davon Installationskosten;2026;40;%;;[39];
+2138;pth_widerst_zentral_1_mwth_investitionskosten_gesamt_euro;PTH_Widerst_zentral;1;MWth;Investitionskosten gesamt;2026;550000;€;0,5;[39];DV
+2139;pth_widerst_zentral_2_mwth_investitionskosten_gesamt_euro;PTH_Widerst_zentral;2;MWth;Investitionskosten gesamt;2026;680000;€;0,5;[39];DV
+2140;pth_widerst_zentral_5_mwth_investitionskosten_gesamt_euro;PTH_Widerst_zentral;5;MWth;Investitionskosten gesamt;2026;900000;€;0,5;[39];DV
+2141;pth_widerst_zentral_10_mwth_investitionskosten_gesamt_euro;PTH_Widerst_zentral;10;MWth;Investitionskosten gesamt;2026;1100000;€;0,5;[39];DV
+2142;pth_widerst_zentral_1_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Widerst_zentral;1;MWth;Jährliche Fixkosten O&;2026;5500;€/a;0,5;[39];DT
+2143;pth_widerst_zentral_2_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Widerst_zentral;2;MWth;Jährliche Fixkosten O&;2026;6800;€/a;0,5;[39];DT
+2144;pth_widerst_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Widerst_zentral;5;MWth;Jährliche Fixkosten O&;2026;9000;€/a;0,5;[39];DT
+2145;pth_widerst_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Widerst_zentral;10;MWth;Jährliche Fixkosten O&;2026;11000;€/a;0,5;[39];DT
+2159;tbl_pth_widerst_zentral_kostenkurve_parameter_a_2026;tbl_PTH_Widerst_zentral;;;Parameter a;2026;68578,3485321356;;;;
+2160;tbl_pth_widerst_zentral_kostenkurve_parameter_a_2030;tbl_PTH_Widerst_zentral;;;Parameter a;2030;68578,3485321356;;;;
+2161;tbl_pth_widerst_zentral_kostenkurve_parameter_a_2035;tbl_PTH_Widerst_zentral;;;Parameter a;2035;68578,3485321356;;;;
+2162;tbl_pth_widerst_zentral_kostenkurve_parameter_a_2040;tbl_PTH_Widerst_zentral;;;Parameter a;2040;68578,3485321356;;;;
+2163;tbl_pth_widerst_zentral_kostenkurve_parameter_a_2045;tbl_PTH_Widerst_zentral;;;Parameter a;2045;68578,3485321356;;;;
+2164;tbl_pth_widerst_zentral_kostenkurve_parameter_b_2026;tbl_PTH_Widerst_zentral;;;Parameter b;2026;0,30169705049910384;;;;
+2165;tbl_pth_widerst_zentral_kostenkurve_parameter_b_2030;tbl_PTH_Widerst_zentral;;;Parameter b;2030;0,30169705049910384;;;;
+2166;tbl_pth_widerst_zentral_kostenkurve_parameter_b_2035;tbl_PTH_Widerst_zentral;;;Parameter b;2035;0,30169705049910384;;;;
+2167;tbl_pth_widerst_zentral_kostenkurve_parameter_b_2040;tbl_PTH_Widerst_zentral;;;Parameter b;2040;0,30169705049910384;;;;
+2168;tbl_pth_widerst_zentral_kostenkurve_parameter_b_2045;tbl_PTH_Widerst_zentral;;;Parameter b;2045;0,30169705049910384;;;;
+2174;tbl_pth_elektrode_zentral_kostenkurve_parameter_a_2026;tbl_PTH_Elektrode_zentral;;;Parameter a;2026;2695,36555720915;;;;
+2175;tbl_pth_elektrode_zentral_kostenkurve_parameter_a_2030;tbl_PTH_Elektrode_zentral;;;Parameter a;2030;2749,27286835333;;;;
+2176;tbl_pth_elektrode_zentral_kostenkurve_parameter_a_2035;tbl_PTH_Elektrode_zentral;;;Parameter a;2035;2830,1338350696;;;;
+2177;tbl_pth_elektrode_zentral_kostenkurve_parameter_a_2040;tbl_PTH_Elektrode_zentral;;;Parameter a;2040;2830,1338350696;;;;
+2178;tbl_pth_elektrode_zentral_kostenkurve_parameter_a_2045;tbl_PTH_Elektrode_zentral;;;Parameter a;2045;2830,1338350696;;;;
+2179;tbl_pth_elektrode_zentral_kostenkurve_parameter_b_2026;tbl_PTH_Elektrode_zentral;;;Parameter b;2026;0,70414250209320894;;;;
+2180;tbl_pth_elektrode_zentral_kostenkurve_parameter_b_2030;tbl_PTH_Elektrode_zentral;;;Parameter b;2030;0,70414250209320894;;;;
+2181;tbl_pth_elektrode_zentral_kostenkurve_parameter_b_2035;tbl_PTH_Elektrode_zentral;;;Parameter b;2035;0,70414250209320894;;;;
+2182;tbl_pth_elektrode_zentral_kostenkurve_parameter_b_2040;tbl_PTH_Elektrode_zentral;;;Parameter b;2040;0,70414250209320894;;;;
+2183;tbl_pth_elektrode_zentral_kostenkurve_parameter_b_2045;tbl_PTH_Elektrode_zentral;;;Parameter b;2045;0,70414250209320894;;;;
+2184;pth_elektrode_zentral_10_mwth_thermische_leistung_mwth;PTH_Elektrode_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;DX
+2185;pth_elektrode_zentral_20_mwth_thermische_leistung_mwth;PTH_Elektrode_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;DX
+2186;pth_elektrode_zentral_50_mwth_thermische_leistung_mwth;PTH_Elektrode_zentral;50;MWth;Thermische Leistung;2026;50;MWth;;;DX
+2187;pth_elektrode_zentral_100_mwth_thermische_leistung_mwth;PTH_Elektrode_zentral;100;MWth;Thermische Leistung;2026;100;MWth;;;DX
+2196;pth_elektrode_zentral_10_mwth_lebensdauer_a;PTH_Elektrode_zentral;10;MWth;Lebensdauer;2026;25;a;;[40];EB
+2197;pth_elektrode_zentral_20_mwth_lebensdauer_a;PTH_Elektrode_zentral;20;MWth;Lebensdauer;2026;25;a;;[40];EB
+2198;pth_elektrode_zentral_50_mwth_lebensdauer_a;PTH_Elektrode_zentral;50;MWth;Lebensdauer;2026;25;a;;[40];EB
+2199;pth_elektrode_zentral_100_mwth_lebensdauer_a;PTH_Elektrode_zentral;100;MWth;Lebensdauer;2026;25;a;;[40];EB
+2208;pth_elektrode_zentral_10_mwth_davon_installationskosten_prozent;PTH_Elektrode_zentral;10;MWth;davon Installationskosten;2026;50;%;;[40];
+2209;pth_elektrode_zentral_20_mwth_davon_installationskosten_prozent;PTH_Elektrode_zentral;20;MWth;davon Installationskosten;2026;30;%;;[40];
+2210;pth_elektrode_zentral_50_mwth_davon_installationskosten_prozent;PTH_Elektrode_zentral;50;MWth;davon Installationskosten;2026;20;%;;[40];
+2211;pth_elektrode_zentral_100_mwth_davon_installationskosten_prozent;PTH_Elektrode_zentral;100;MWth;davon Installationskosten;2026;20;%;;[40];
+2212;pth_elektrode_zentral_10_mwth_investitionskosten_gesamt_euro;PTH_Elektrode_zentral;10;MWth;Investitionskosten gesamt;2026;1800000;€;0,3;[40];DV
+2213;pth_elektrode_zentral_20_mwth_investitionskosten_gesamt_euro;PTH_Elektrode_zentral;20;MWth;Investitionskosten gesamt;2026;2800000;€;0,3;[40];DV
+2214;pth_elektrode_zentral_50_mwth_investitionskosten_gesamt_euro;PTH_Elektrode_zentral;50;MWth;Investitionskosten gesamt;2026;5500000;€;0,3;[40];DV
+2215;pth_elektrode_zentral_100_mwth_investitionskosten_gesamt_euro;PTH_Elektrode_zentral;100;MWth;Investitionskosten gesamt;2026;9000000;€;0,3;[40];DV
+2216;pth_elektrode_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Elektrode_zentral;10;MWth;Jährliche Fixkosten O&;2026;27000;€/a;0,3;[40];EC
+2217;pth_elektrode_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Elektrode_zentral;20;MWth;Jährliche Fixkosten O&;2026;58800;€/a;0,3;[40];EC
+2218;pth_elektrode_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Elektrode_zentral;50;MWth;Jährliche Fixkosten O&;2026;132000;€/a;0,3;[40];EC
+2219;pth_elektrode_zentral_100_mwth_jaehrliche_fixkosten_o_m_euro_a;PTH_Elektrode_zentral;100;MWth;Jährliche Fixkosten O&;2026;216000;€/a;0,3;[40];EC
+2228;tiefengeothermie_ab400_direkt_zentral_05_mwth_thermische_leistung_mwth;Tiefengeothermie_ab400_direkt_zentral;0,5;MWth;Thermische Leistung;2026;0,5;MWth;;;EE, EF, EL
+2229;tiefengeothermie_ab400_direkt_zentral_5_mwth_thermische_leistung_mwth;Tiefengeothermie_ab400_direkt_zentral;5;MWth;Thermische Leistung;2026;5;MWth;;;EE, EF, EL
+2230;tiefengeothermie_ab400_direkt_zentral_10_mwth_thermische_leistung_mwth;Tiefengeothermie_ab400_direkt_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;EE, EF, EL
+2231;tiefengeothermie_ab400_direkt_zentral_20_mwth_thermische_leistung_mwth;Tiefengeothermie_ab400_direkt_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;EE, EF, EL
+2236;tiefengeothermie_ab400_direkt_zentral_05_mwth_lebensdauer_a;Tiefengeothermie_ab400_direkt_zentral;0,5;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2237;tiefengeothermie_ab400_direkt_zentral_5_mwth_lebensdauer_a;Tiefengeothermie_ab400_direkt_zentral;5;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2238;tiefengeothermie_ab400_direkt_zentral_10_mwth_lebensdauer_a;Tiefengeothermie_ab400_direkt_zentral;10;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2239;tiefengeothermie_ab400_direkt_zentral_20_mwth_lebensdauer_a;Tiefengeothermie_ab400_direkt_zentral;20;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2248;tiefengeothermie_ab400_direkt_zentral_05_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab400_direkt_zentral;0,5;MWth;davon Installationskosten;2026;60;%;;;EI
+2249;tiefengeothermie_ab400_direkt_zentral_5_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab400_direkt_zentral;5;MWth;davon Installationskosten;2026;60;%;;;EI
+2250;tiefengeothermie_ab400_direkt_zentral_10_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab400_direkt_zentral;10;MWth;davon Installationskosten;2026;60;%;;;EI
+2251;tiefengeothermie_ab400_direkt_zentral_20_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab400_direkt_zentral;20;MWth;davon Installationskosten;2026;60;%;;;EI
+2252;tiefengeothermie_ab400_direkt_zentral_05_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab400_direkt_zentral;0,5;MWth;Investitionskosten gesamt;2026;2800000;€;0,3;[14] [41];EG, EL
+2253;tiefengeothermie_ab400_direkt_zentral_5_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab400_direkt_zentral;5;MWth;Investitionskosten gesamt;2026;22100000;€;0,3;[14] [41];EG, EL
+2254;tiefengeothermie_ab400_direkt_zentral_10_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab400_direkt_zentral;10;MWth;Investitionskosten gesamt;2026;41200000;€;0,3;[14] [41];EG, EL
+2255;tiefengeothermie_ab400_direkt_zentral_20_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab400_direkt_zentral;20;MWth;Investitionskosten gesamt;2026;76800000;€;0,3;[14] [41];EG, EL
+2256;tiefengeothermie_ab400_direkt_zentral_05_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab400_direkt_zentral;0,5;MWth;Jährliche Fixkosten O&;2026;42000;€/a;0,3;[14];EH
+2257;tiefengeothermie_ab400_direkt_zentral_5_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab400_direkt_zentral;5;MWth;Jährliche Fixkosten O&;2026;331500;€/a;0,3;[14];EH
+2258;tiefengeothermie_ab400_direkt_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab400_direkt_zentral;10;MWth;Jährliche Fixkosten O&;2026;618000;€/a;0,3;[14];EH
+2259;tiefengeothermie_ab400_direkt_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab400_direkt_zentral;20;MWth;Jährliche Fixkosten O&;2026;1152000;€/a;0,3;[14];EH
+2273;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_a_2026;Tiefengeothermie_ab400_direkt_zentral;;;Parameter a;2026;10574,7866024917;;;;
+2274;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_a_2030;Tiefengeothermie_ab400_direkt_zentral;;;Parameter a;2030;10046,0472723671;;;;
+2275;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_a_2035;Tiefengeothermie_ab400_direkt_zentral;;;Parameter a;2035;9517,30794224255;;;;
+2276;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_a_2040;Tiefengeothermie_ab400_direkt_zentral;;;Parameter a;2040;8988,56861211796;;;;
+2277;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_a_2045;Tiefengeothermie_ab400_direkt_zentral;;;Parameter a;2045;8459,82928199338;;;;
+2278;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_b_2026;Tiefengeothermie_ab400_direkt_zentral;;;Parameter b;2026;0,89766305316844519;;;;
+2279;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_b_2030;Tiefengeothermie_ab400_direkt_zentral;;;Parameter b;2030;0,89766305316844519;;;;
+2280;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_b_2035;Tiefengeothermie_ab400_direkt_zentral;;;Parameter b;2035;0,89766305316844519;;;;
+2281;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_b_2040;Tiefengeothermie_ab400_direkt_zentral;;;Parameter b;2040;0,89766305316844519;;;;
+2282;tiefengeothermie_ab400_direkt_zentral_kostenkurve_parameter_b_2045;Tiefengeothermie_ab400_direkt_zentral;;;Parameter b;2045;0,89766305316844519;;;;
+2283;tiefengeothermie_ab2000_orc_zentral_10_mwth_thermische_leistung_mwth;Tiefengeothermie_ab2000_ORC_zentral;10;MWth;Thermische Leistung;2026;10;MWth;;;CY, DH, DG
+2284;tiefengeothermie_ab2000_orc_zentral_20_mwth_thermische_leistung_mwth;Tiefengeothermie_ab2000_ORC_zentral;20;MWth;Thermische Leistung;2026;20;MWth;;;CY, DH, DG
+2285;tiefengeothermie_ab2000_orc_zentral_50_mwth_thermische_leistung_mwth;Tiefengeothermie_ab2000_ORC_zentral;50;MWth;Thermische Leistung;2026;50;MWth;;;CY, DH, DG
+2295;tiefengeothermie_ab2000_orc_zentral_10_mwth_lebensdauer_a;Tiefengeothermie_ab2000_ORC_zentral;10;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2296;tiefengeothermie_ab2000_orc_zentral_20_mwth_lebensdauer_a;Tiefengeothermie_ab2000_ORC_zentral;20;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2297;tiefengeothermie_ab2000_orc_zentral_50_mwth_lebensdauer_a;Tiefengeothermie_ab2000_ORC_zentral;50;MWth;Lebensdauer;2026;30;a;;[14];EJ
+2304;tiefengeothermie_ab2000_orc_zentral_10_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab2000_ORC_zentral;10;MWth;davon Installationskosten;2026;50;%;;;EI
+2305;tiefengeothermie_ab2000_orc_zentral_20_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab2000_ORC_zentral;20;MWth;davon Installationskosten;2026;50;%;;;EI
+2306;tiefengeothermie_ab2000_orc_zentral_50_mwth_davon_installationskosten_prozent;Tiefengeothermie_ab2000_ORC_zentral;50;MWth;davon Installationskosten;2026;50;%;;;EI
+2307;tiefengeothermie_ab2000_orc_zentral_10_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab2000_ORC_zentral;10;MWth;Investitionskosten gesamt;2026;93000000;€;0,5;[14] [41];EL, EQ
+2308;tiefengeothermie_ab2000_orc_zentral_20_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab2000_ORC_zentral;20;MWth;Investitionskosten gesamt;2026;174000000;€;0,5;[14] [41];EL, EQ
+2309;tiefengeothermie_ab2000_orc_zentral_50_mwth_investitionskosten_gesamt_euro;Tiefengeothermie_ab2000_ORC_zentral;50;MWth;Investitionskosten gesamt;2026;395000000;€;0,5;[14] [41];EL, EQ
+2310;tiefengeothermie_ab2000_orc_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab2000_ORC_zentral;10;MWth;Jährliche Fixkosten O&;2026;2790000;€/a;0,5;[14] [41];EN
+2311;tiefengeothermie_ab2000_orc_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab2000_ORC_zentral;20;MWth;Jährliche Fixkosten O&;2026;2610000;€/a;0,5;[14] [41];EN
+2312;tiefengeothermie_ab2000_orc_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;Tiefengeothermie_ab2000_ORC_zentral;50;MWth;Jährliche Fixkosten O&;2026;5925000;€/a;0,5;[14] [41];EN
+2324;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_a_2026;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter a;2026;23734,0287326763;;;;
+2325;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_a_2030;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter a;2030;22547,3272960425;;;;
+2326;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_a_2035;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter a;2035;21360,6258594086;;;;
+2327;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_a_2040;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter a;2040;20173,9244227748;;;;
+2328;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_a_2045;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter a;2045;18987,222986141;;;;
+2329;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_b_2026;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter b;2026;0,89842422316075621;;;;
+2330;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_b_2030;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter b;2030;0,89842422316075621;;;;
+2331;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_b_2035;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter b;2035;0,89842422316075621;;;;
+2332;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_b_2040;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter b;2040;0,89842422316075621;;;;
+2333;tiefengeothermie_ab2000_orc_zentral_kostenkurve_parameter_b_2045;Tiefengeothermie_ab2000_ORC_zentral;;;Parameter b;2045;0,89842422316075621;;;;
+2334;bhkw_zentral_10_mwth_thermische_leistung_mwth;BHKW_zentral;10;MWth;Thermische Leistung;2026;0,3;MWth;;[14] [43];ET
+2335;bhkw_zentral_20_mwth_thermische_leistung_mwth;BHKW_zentral;20;MWth;Thermische Leistung;2026;0,5;MWth;;[14] [43];ET
+2336;bhkw_zentral_21_mwth_thermische_leistung_mwth;BHKW_zentral;21;MWth;Thermische Leistung;2026;1;MWth;;[14] [43];ET
+2337;bhkw_zentral_212_mwth_thermische_leistung_mwth;BHKW_zentral;212;MWth;Thermische Leistung;2026;2;MWth;;[14] [43];ET
+2338;bhkw_zentral_22_mwth_thermische_leistung_mwth;BHKW_zentral;22;MWth;Thermische Leistung;2026;5;MWth;;[14] [43];ET
+2339;bhkw_zentral_50_mwth_thermische_leistung_mwth;BHKW_zentral;50;MWth;Thermische Leistung;2026;10;MWth;;[14] [43];ET
+2358;bhkw_zentral_10_mwth_lebensdauer_a;BHKW_zentral;10;MWth;Lebensdauer;2026;25;a;;[9];BV
+2359;bhkw_zentral_20_mwth_lebensdauer_a;BHKW_zentral;20;MWth;Lebensdauer;2026;25;a;;[9];BV
+2360;bhkw_zentral_21_mwth_lebensdauer_a;BHKW_zentral;21;MWth;Lebensdauer;2026;25;a;;[9];BV
+2361;bhkw_zentral_212_mwth_lebensdauer_a;BHKW_zentral;212;MWth;Lebensdauer;2026;25;a;;[9];BV
+2362;bhkw_zentral_22_mwth_lebensdauer_a;BHKW_zentral;22;MWth;Lebensdauer;2026;25;a;;[9];BV
+2363;bhkw_zentral_50_mwth_lebensdauer_a;BHKW_zentral;50;MWth;Lebensdauer;2026;25;a;;[9];BV
+2376;bhkw_zentral_10_mwth_davon_installationskosten_prozent;BHKW_zentral;10;MWth;davon Installationskosten;2026;20;%;;;BO, BP, ER
+2377;bhkw_zentral_20_mwth_davon_installationskosten_prozent;BHKW_zentral;20;MWth;davon Installationskosten;2026;20;%;;;BO, BP, ER
+2378;bhkw_zentral_21_mwth_davon_installationskosten_prozent;BHKW_zentral;21;MWth;davon Installationskosten;2026;25;%;;;BO, BP, ER
+2379;bhkw_zentral_212_mwth_davon_installationskosten_prozent;BHKW_zentral;212;MWth;davon Installationskosten;2026;30;%;;;BO, BP, ER
+2380;bhkw_zentral_22_mwth_davon_installationskosten_prozent;BHKW_zentral;22;MWth;davon Installationskosten;2026;50;%;;;BO, BP, ER
+2381;bhkw_zentral_50_mwth_davon_installationskosten_prozent;BHKW_zentral;50;MWth;davon Installationskosten;2026;50;%;;;BO, BP, ER
+2382;bhkw_zentral_10_mwth_investitionskosten_gesamt_euro;BHKW_zentral;10;MWth;Investitionskosten gesamt;2026;312000;€;0,5;;ER
+2383;bhkw_zentral_20_mwth_investitionskosten_gesamt_euro;BHKW_zentral;20;MWth;Investitionskosten gesamt;2026;500000;€;0,5;;ER
+2384;bhkw_zentral_21_mwth_investitionskosten_gesamt_euro;BHKW_zentral;21;MWth;Investitionskosten gesamt;2026;960000;€;0,5;;ER
+2385;bhkw_zentral_212_mwth_investitionskosten_gesamt_euro;BHKW_zentral;212;MWth;Investitionskosten gesamt;2026;1820000;€;0,5;;ER
+2386;bhkw_zentral_22_mwth_investitionskosten_gesamt_euro;BHKW_zentral;22;MWth;Investitionskosten gesamt;2026;4300000;€;0,5;;ER
+2387;bhkw_zentral_50_mwth_investitionskosten_gesamt_euro;BHKW_zentral;50;MWth;Investitionskosten gesamt;2026;8200000;€;0,5;;ER
+2388;bhkw_zentral_10_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;10;MWth;Jährliche Fixkosten O&;2026;15600;€/a;0,5;[14];EU
+2389;bhkw_zentral_20_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;20;MWth;Jährliche Fixkosten O&;2026;25000;€/a;0,5;[14];EU
+2390;bhkw_zentral_21_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;21;MWth;Jährliche Fixkosten O&;2026;48000;€/a;0,5;[14];EU
+2391;bhkw_zentral_212_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;212;MWth;Jährliche Fixkosten O&;2026;91000;€/a;0,5;[14];EU
+2392;bhkw_zentral_22_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;22;MWth;Jährliche Fixkosten O&;2026;215000;€/a;0,5;[14];EU
+2393;bhkw_zentral_50_mwth_jaehrliche_fixkosten_o_m_euro_a;BHKW_zentral;50;MWth;Jährliche Fixkosten O&;2026;410000;€/a;0,5;[14];EU
+2411;bhkw_zentral_kostenkurve_parameter_a_2026;BHKW_zentral;;;Parameter a;2026;1523,88792989328;;;;
+2412;bhkw_zentral_kostenkurve_parameter_a_2030;BHKW_zentral;;;Parameter a;2030;1493,41017129542;;;;
+2413;bhkw_zentral_kostenkurve_parameter_a_2035;BHKW_zentral;;;Parameter a;2035;1447,69353339862;;;;
+2414;bhkw_zentral_kostenkurve_parameter_a_2040;BHKW_zentral;;;Parameter a;2040;1417,21577480075;;;;
+2415;bhkw_zentral_kostenkurve_parameter_a_2045;BHKW_zentral;;;Parameter a;2045;1371,49913690395;;;;
+2416;bhkw_zentral_kostenkurve_parameter_b_2026;BHKW_zentral;;;Parameter b;2026;0,93267345834724136;;;;
+2417;bhkw_zentral_kostenkurve_parameter_b_2030;BHKW_zentral;;;Parameter b;2030;0,93267345834724136;;;;
+2418;bhkw_zentral_kostenkurve_parameter_b_2035;BHKW_zentral;;;Parameter b;2035;0,93267345834724136;;;;
+2419;bhkw_zentral_kostenkurve_parameter_b_2040;BHKW_zentral;;;Parameter b;2040;0,93267345834724136;;;;
+2420;bhkw_zentral_kostenkurve_parameter_b_2045;BHKW_zentral;;;Parameter b;2045;0,93267345834724136;;;;
+2792;waermenetze_hausstationen_10_kwth_leistung_kwth;Waermenetze_Hausstationen;10;kWth;Leistung;2026;10;kWth;;;FN
+2793;waermenetze_hausstationen_30_kwth_leistung_kwth;Waermenetze_Hausstationen;30;kWth;Leistung;2026;30;kWth;;;FN
+2794;waermenetze_hausstationen_60_kwth_leistung_kwth;Waermenetze_Hausstationen;60;kWth;Leistung;2026;60;kWth;;;FN
+2795;waermenetze_hausstationen_100_kwth_leistung_kwth;Waermenetze_Hausstationen;100;kWth;Leistung;2026;100;kWth;;;FN
+2796;waermenetze_hausstationen_200_kwth_leistung_kwth;Waermenetze_Hausstationen;200;kWth;Leistung;2026;200;kWth;;;FN
+2797;waermenetze_hausstationen_500_kwth_leistung_kwth;Waermenetze_Hausstationen;500;kWth;Leistung;2026;500;kWth;;;FN
+2798;waermenetze_hausstationen_1000_kwth_leistung_kwth;Waermenetze_Hausstationen;1000;kWth;Leistung;2026;1000;kWth;;;FN
+2806;waermenetze_hausstationen_10_kwth_lebensdauer_a;Waermenetze_Hausstationen;10;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2807;waermenetze_hausstationen_30_kwth_lebensdauer_a;Waermenetze_Hausstationen;30;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2808;waermenetze_hausstationen_60_kwth_lebensdauer_a;Waermenetze_Hausstationen;60;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2809;waermenetze_hausstationen_100_kwth_lebensdauer_a;Waermenetze_Hausstationen;100;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2810;waermenetze_hausstationen_200_kwth_lebensdauer_a;Waermenetze_Hausstationen;200;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2811;waermenetze_hausstationen_500_kwth_lebensdauer_a;Waermenetze_Hausstationen;500;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2812;waermenetze_hausstationen_1000_kwth_lebensdauer_a;Waermenetze_Hausstationen;1000;kWth;Lebensdauer;2026;25;a;;[53];FQ
+2827;waermenetze_hausstationen_10_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;10;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2828;waermenetze_hausstationen_30_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;30;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2829;waermenetze_hausstationen_60_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;60;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2830;waermenetze_hausstationen_100_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;100;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2831;waermenetze_hausstationen_200_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;200;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2832;waermenetze_hausstationen_500_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;500;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2833;waermenetze_hausstationen_1000_kwth_davon_installationskosten_prozent;Waermenetze_Hausstationen;1000;kWth;davon Installationskosten;2026;30;%;0,1;[17] [53];FT
+2834;waermenetze_hausstationen_10_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;10;kWth;Investitionskosten gesamt;2026;5000;€;;[54];FR, FU
+2835;waermenetze_hausstationen_30_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;30;kWth;Investitionskosten gesamt;2026;7500;€;;[54];FR, FU
+2836;waermenetze_hausstationen_60_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;60;kWth;Investitionskosten gesamt;2026;9600;€;;[54];FR, FU
+2837;waermenetze_hausstationen_100_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;100;kWth;Investitionskosten gesamt;2026;12000;€;;[54];FR, FU
+2838;waermenetze_hausstationen_200_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;200;kWth;Investitionskosten gesamt;2026;16000;€;;[54];FR, FU
+2839;waermenetze_hausstationen_500_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;500;kWth;Investitionskosten gesamt;2026;20000;€;;[54];FR, FU
+2840;waermenetze_hausstationen_1000_kwth_investitionskosten_gesamt_euro;Waermenetze_Hausstationen;1000;kWth;Investitionskosten gesamt;2026;30000;€;;[54];FR, FU
+2841;waermenetze_hausstationen_10_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;10;kWth;Jährliche Fixkosten O&;2026;100;€;;[53];FS
+2842;waermenetze_hausstationen_30_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;30;kWth;Jährliche Fixkosten O&;2026;150;€;;[53];FS
+2843;waermenetze_hausstationen_60_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;60;kWth;Jährliche Fixkosten O&;2026;160;€;;[53];FS
+2844;waermenetze_hausstationen_100_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;100;kWth;Jährliche Fixkosten O&;2026;170;€;;[53];FS
+2845;waermenetze_hausstationen_200_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;200;kWth;Jährliche Fixkosten O&;2026;200;€;;[53];FS
+2846;waermenetze_hausstationen_500_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;500;kWth;Jährliche Fixkosten O&;2026;500;€;;[53];FS
+2847;waermenetze_hausstationen_1000_kwth_jaehrliche_fixkosten_o_m_euro;Waermenetze_Hausstationen;1000;kWth;Jährliche Fixkosten O&;2026;1000;€;;[53];FS
+2860;waermenetze_hausstationen_kostenkurve_parameter_a_2026;Waermenetze_Hausstationen;;;Parameter a;2026;2070,54975000355;;;;
+2861;waermenetze_hausstationen_kostenkurve_parameter_a_2030;Waermenetze_Hausstationen;;;Parameter a;2030;2070,54975000355;;;;
+2862;waermenetze_hausstationen_kostenkurve_parameter_a_2035;Waermenetze_Hausstationen;;;Parameter a;2035;2070,54975000355;;;;
+2863;waermenetze_hausstationen_kostenkurve_parameter_a_2040;Waermenetze_Hausstationen;;;Parameter a;2040;2070,54975000355;;;;
+2864;waermenetze_hausstationen_kostenkurve_parameter_a_2045;Waermenetze_Hausstationen;;;Parameter a;2045;2070,54975000355;;;;
+2865;waermenetze_hausstationen_kostenkurve_parameter_b_2026;Waermenetze_Hausstationen;;;Parameter b;2026;0,37916885056319993;;;;
+2866;waermenetze_hausstationen_kostenkurve_parameter_b_2030;Waermenetze_Hausstationen;;;Parameter b;2030;0,37916885056319993;;;;
+2867;waermenetze_hausstationen_kostenkurve_parameter_b_2035;Waermenetze_Hausstationen;;;Parameter b;2035;0,37916885056319993;;;;
+2868;waermenetze_hausstationen_kostenkurve_parameter_b_2040;Waermenetze_Hausstationen;;;Parameter b;2040;0,37916885056319993;;;;
+2869;waermenetze_hausstationen_kostenkurve_parameter_b_2045;Waermenetze_Hausstationen;;;Parameter b;2045;0,37916885056319993;;;;
+3129;pufferspeicher_150_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;150;l;Speichervolumen des Wärmespeicher;2026;150;l;;;
+3130;pufferspeicher_300_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;300;l;Speichervolumen des Wärmespeicher;2026;300;l;;;
+3131;pufferspeicher_500_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;500;l;Speichervolumen des Wärmespeicher;2026;500;l;;;
+3132;pufferspeicher_1000_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;1000;l;Speichervolumen des Wärmespeicher;2026;1000;l;;;
+3133;pufferspeicher_1500_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;1500;l;Speichervolumen des Wärmespeicher;2026;1500;l;;;
+3134;pufferspeicher_3000_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;3000;l;Speichervolumen des Wärmespeicher;2026;3000;l;;;
+3135;pufferspeicher_5000_l_speichervolumen_des_waermespeichers_l;Pufferspeicher;5000;l;Speichervolumen des Wärmespeicher;2026;5000;l;;;
+3150;pufferspeicher_150_l_lebensdauer_a;Pufferspeicher;150;l;Lebensdauer;2026;20;a;;[9];
+3151;pufferspeicher_300_l_lebensdauer_a;Pufferspeicher;300;l;Lebensdauer;2026;20;a;;[9];
+3152;pufferspeicher_500_l_lebensdauer_a;Pufferspeicher;500;l;Lebensdauer;2026;20;a;;[9];
+3153;pufferspeicher_1000_l_lebensdauer_a;Pufferspeicher;1000;l;Lebensdauer;2026;20;a;;[9];
+3154;pufferspeicher_1500_l_lebensdauer_a;Pufferspeicher;1500;l;Lebensdauer;2026;20;a;;[9];
+3155;pufferspeicher_3000_l_lebensdauer_a;Pufferspeicher;3000;l;Lebensdauer;2026;20;a;;[9];
+3156;pufferspeicher_5000_l_lebensdauer_a;Pufferspeicher;5000;l;Lebensdauer;2026;20;a;;[9];
+3171;pufferspeicher_150_l_davon_installationskosten_prozent;Pufferspeicher;150;l;davon Installationskosten;2026;25;%;;[59];
+3172;pufferspeicher_300_l_davon_installationskosten_prozent;Pufferspeicher;300;l;davon Installationskosten;2026;25;%;;[59];
+3173;pufferspeicher_500_l_davon_installationskosten_prozent;Pufferspeicher;500;l;davon Installationskosten;2026;25;%;;[59];
+3174;pufferspeicher_1000_l_davon_installationskosten_prozent;Pufferspeicher;1000;l;davon Installationskosten;2026;25;%;;[59];
+3175;pufferspeicher_1500_l_davon_installationskosten_prozent;Pufferspeicher;1500;l;davon Installationskosten;2026;25;%;;[59];
+3176;pufferspeicher_3000_l_davon_installationskosten_prozent;Pufferspeicher;3000;l;davon Installationskosten;2026;25;%;;[59];
+3177;pufferspeicher_5000_l_davon_installationskosten_prozent;Pufferspeicher;5000;l;davon Installationskosten;2026;25;%;;[59];
+3178;pufferspeicher_150_l_investitionskosten_gesamt_euro;Pufferspeicher;150;l;Investitionskosten gesamt;2026;1000;€;0,3;;GK
+3179;pufferspeicher_300_l_investitionskosten_gesamt_euro;Pufferspeicher;300;l;Investitionskosten gesamt;2026;1500;€;0,3;;GK
+3180;pufferspeicher_500_l_investitionskosten_gesamt_euro;Pufferspeicher;500;l;Investitionskosten gesamt;2026;2000;€;0,3;;GK
+3181;pufferspeicher_1000_l_investitionskosten_gesamt_euro;Pufferspeicher;1000;l;Investitionskosten gesamt;2026;3000;€;0,3;;GK
+3182;pufferspeicher_1500_l_investitionskosten_gesamt_euro;Pufferspeicher;1500;l;Investitionskosten gesamt;2026;3800;€;0,3;;GK
+3183;pufferspeicher_3000_l_investitionskosten_gesamt_euro;Pufferspeicher;3000;l;Investitionskosten gesamt;2026;5700;€;0,3;;GK
+3184;pufferspeicher_5000_l_investitionskosten_gesamt_euro;Pufferspeicher;5000;l;Investitionskosten gesamt;2026;7700;€;0,3;;GK
+3185;pufferspeicher_150_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;150;l;Jährliche Fixkosten O&;2026;10;€/a;;[9];GL
+3186;pufferspeicher_300_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;300;l;Jährliche Fixkosten O&;2026;20;€/a;;[9];GL
+3187;pufferspeicher_500_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;500;l;Jährliche Fixkosten O&;2026;30;€/a;;[9];GL
+3188;pufferspeicher_1000_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;1000;l;Jährliche Fixkosten O&;2026;40;€/a;;[9];GL
+3189;pufferspeicher_1500_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;1500;l;Jährliche Fixkosten O&;2026;50;€/a;;[9];GL
+3190;pufferspeicher_3000_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;3000;l;Jährliche Fixkosten O&;2026;70;€/a;;[9];GL
+3191;pufferspeicher_5000_l_jaehrliche_fixkosten_o_m_euro_a;Pufferspeicher;5000;l;Jährliche Fixkosten O&;2026;100;€/a;;[9];GL
+3204;pufferspeicher_kostenkurve_parameter_a_2026;Pufferspeicher;;;Parameter a;2026;54,1440206262199;;;;
+3205;pufferspeicher_kostenkurve_parameter_a_2030;Pufferspeicher;;;Parameter a;2030;54,1440206262199;;;;
+3206;pufferspeicher_kostenkurve_parameter_a_2035;Pufferspeicher;;;Parameter a;2035;54,1440206262199;;;;
+3207;pufferspeicher_kostenkurve_parameter_a_2040;Pufferspeicher;;;Parameter a;2040;54,1440206262199;;;;
+3208;pufferspeicher_kostenkurve_parameter_a_2045;Pufferspeicher;;;Parameter a;2045;54,1440206262199;;;;
+3209;pufferspeicher_kostenkurve_parameter_b_2026;Pufferspeicher;;;Parameter b;2026;0,58159417825946835;;;;
+3210;pufferspeicher_kostenkurve_parameter_b_2030;Pufferspeicher;;;Parameter b;2030;0,58159417825946835;;;;
+3211;pufferspeicher_kostenkurve_parameter_b_2035;Pufferspeicher;;;Parameter b;2035;0,58159417825946835;;;;
+3212;pufferspeicher_kostenkurve_parameter_b_2040;Pufferspeicher;;;Parameter b;2040;0,58159417825946835;;;;
+3213;pufferspeicher_kostenkurve_parameter_b_2045;Pufferspeicher;;;Parameter b;2045;0,58159417825946835;;;;
+3214;trinkwasserspeicher_150_l_speichervolumen_des_waermespeichers_l;Trinkwasserspeicher;150;l;Speichervolumen des Wärmespeicher;2026;150;l;;;
+3215;trinkwasserspeicher_300_l_speichervolumen_des_waermespeichers_l;Trinkwasserspeicher;300;l;Speichervolumen des Wärmespeicher;2026;300;l;;;
+3216;trinkwasserspeicher_500_l_speichervolumen_des_waermespeichers_l;Trinkwasserspeicher;500;l;Speichervolumen des Wärmespeicher;2026;500;l;;;
+3217;trinkwasserspeicher_1000_l_speichervolumen_des_waermespeichers_l;Trinkwasserspeicher;1000;l;Speichervolumen des Wärmespeicher;2026;1000;l;;;
+3226;trinkwasserspeicher_150_l_lebensdauer_a;Trinkwasserspeicher;150;l;Lebensdauer;2026;20;a;;[9];
+3227;trinkwasserspeicher_300_l_lebensdauer_a;Trinkwasserspeicher;300;l;Lebensdauer;2026;20;a;;[9];
+3228;trinkwasserspeicher_500_l_lebensdauer_a;Trinkwasserspeicher;500;l;Lebensdauer;2026;20;a;;[9];
+3229;trinkwasserspeicher_1000_l_lebensdauer_a;Trinkwasserspeicher;1000;l;Lebensdauer;2026;20;a;;[9];
+3238;trinkwasserspeicher_150_l_davon_installationskosten_prozent;Trinkwasserspeicher;150;l;davon Installationskosten;2026;25;%;;[59];
+3239;trinkwasserspeicher_300_l_davon_installationskosten_prozent;Trinkwasserspeicher;300;l;davon Installationskosten;2026;25;%;;[59];
+3240;trinkwasserspeicher_500_l_davon_installationskosten_prozent;Trinkwasserspeicher;500;l;davon Installationskosten;2026;25;%;;[59];
+3241;trinkwasserspeicher_1000_l_davon_installationskosten_prozent;Trinkwasserspeicher;1000;l;davon Installationskosten;2026;25;%;;[59];
+3242;trinkwasserspeicher_150_l_investitionskosten_gesamt_euro;Trinkwasserspeicher;150;l;Investitionskosten gesamt;2026;2000;€;0,2;;GK
+3243;trinkwasserspeicher_300_l_investitionskosten_gesamt_euro;Trinkwasserspeicher;300;l;Investitionskosten gesamt;2026;3000;€;0,2;;GK
+3244;trinkwasserspeicher_500_l_investitionskosten_gesamt_euro;Trinkwasserspeicher;500;l;Investitionskosten gesamt;2026;5000;€;0,2;;GK
+3245;trinkwasserspeicher_1000_l_investitionskosten_gesamt_euro;Trinkwasserspeicher;1000;l;Investitionskosten gesamt;2026;8000;€;0,2;;GK
+3246;trinkwasserspeicher_150_l_jaehrliche_fixkosten_o_m_euro_a;Trinkwasserspeicher;150;l;Jährliche Fixkosten O&;2026;30;€/a;;[9];GL
+3247;trinkwasserspeicher_300_l_jaehrliche_fixkosten_o_m_euro_a;Trinkwasserspeicher;300;l;Jährliche Fixkosten O&;2026;40;€/a;;[9];GL
+3248;trinkwasserspeicher_500_l_jaehrliche_fixkosten_o_m_euro_a;Trinkwasserspeicher;500;l;Jährliche Fixkosten O&;2026;70;€/a;;[9];GL
+3249;trinkwasserspeicher_1000_l_jaehrliche_fixkosten_o_m_euro_a;Trinkwasserspeicher;1000;l;Jährliche Fixkosten O&;2026;100;€/a;;[9];GL
+3259;trinkwasserspeicher_kostenkurve_parameter_a_2026;Trinkwasserspeicher;;;Parameter a;2026;45,3695722456949;;;;
+3260;trinkwasserspeicher_kostenkurve_parameter_a_2030;Trinkwasserspeicher;;;Parameter a;2030;44,462180800781;;;;
+3261;trinkwasserspeicher_kostenkurve_parameter_a_2035;Trinkwasserspeicher;;;Parameter a;2035;43,1010936334101;;;;
+3262;trinkwasserspeicher_kostenkurve_parameter_a_2040;Trinkwasserspeicher;;;Parameter a;2040;42,1937021884962;;;;
+3263;trinkwasserspeicher_kostenkurve_parameter_a_2045;Trinkwasserspeicher;;;Parameter a;2045;40,8326150211254;;;;
+3264;trinkwasserspeicher_kostenkurve_parameter_b_2026;Trinkwasserspeicher;;;Parameter b;2026;0,74893893046240034;;;;
+3265;trinkwasserspeicher_kostenkurve_parameter_b_2030;Trinkwasserspeicher;;;Parameter b;2030;0,74893893046240034;;;;
+3266;trinkwasserspeicher_kostenkurve_parameter_b_2035;Trinkwasserspeicher;;;Parameter b;2035;0,74893893046240034;;;;
+3267;trinkwasserspeicher_kostenkurve_parameter_b_2040;Trinkwasserspeicher;;;Parameter b;2040;0,74893893046240034;;;;
+3268;trinkwasserspeicher_kostenkurve_parameter_b_2045;Trinkwasserspeicher;;;Parameter b;2045;0,74893893046240034;;;;
+3269;friwastation_25_l_min_max_durchflussleistung_l_min;FriWaStation;25;l/min;Max. Durchflussleistung;2026;25;l/min;;;GM, GN
+3270;friwastation_50_l_min_max_durchflussleistung_l_min;FriWaStation;50;l/min;Max. Durchflussleistung;2026;50;l/min;;;GM, GN
+3271;friwastation_75_l_min_max_durchflussleistung_l_min;FriWaStation;75;l/min;Max. Durchflussleistung;2026;75;l/min;;;GM, GN
+3272;friwastation_100_l_min_max_durchflussleistung_l_min;FriWaStation;100;l/min;Max. Durchflussleistung;2026;100;l/min;;;GM, GN
+3273;friwastation_150_l_min_max_durchflussleistung_l_min;FriWaStation;150;l/min;Max. Durchflussleistung;2026;150;l/min;;;GM, GN
+3274;friwastation_25_l_min_lebensdauer_a;FriWaStation;25;l/min;Lebensdauer;2026;18;a;;[9];
+3275;friwastation_50_l_min_lebensdauer_a;FriWaStation;50;l/min;Lebensdauer;2026;18;a;;[9];
+3276;friwastation_75_l_min_lebensdauer_a;FriWaStation;75;l/min;Lebensdauer;2026;18;a;;[9];
+3277;friwastation_100_l_min_lebensdauer_a;FriWaStation;100;l/min;Lebensdauer;2026;18;a;;[9];
+3278;friwastation_150_l_min_lebensdauer_a;FriWaStation;150;l/min;Lebensdauer;2026;18;a;;[9];
+3289;friwastation_25_l_min_davon_installationskosten_prozent;FriWaStation;25;l/min;davon Installationskosten;2026;25;%;;;
+3290;friwastation_50_l_min_davon_installationskosten_prozent;FriWaStation;50;l/min;davon Installationskosten;2026;25;%;;;
+3291;friwastation_75_l_min_davon_installationskosten_prozent;FriWaStation;75;l/min;davon Installationskosten;2026;25;%;;;
+3292;friwastation_100_l_min_davon_installationskosten_prozent;FriWaStation;100;l/min;davon Installationskosten;2026;25;%;;;
+3293;friwastation_150_l_min_davon_installationskosten_prozent;FriWaStation;150;l/min;davon Installationskosten;2026;25;%;;;
+3294;friwastation_25_l_min_investitionskosten_gesamt_euro;FriWaStation;25;l/min;Investitionskosten gesamt;2026;3000;€;0,2;[60];
+3295;friwastation_50_l_min_investitionskosten_gesamt_euro;FriWaStation;50;l/min;Investitionskosten gesamt;2026;6000;€;0,2;[60];
+3296;friwastation_75_l_min_investitionskosten_gesamt_euro;FriWaStation;75;l/min;Investitionskosten gesamt;2026;8000;€;0,2;[60];
+3297;friwastation_100_l_min_investitionskosten_gesamt_euro;FriWaStation;100;l/min;Investitionskosten gesamt;2026;11000;€;0,2;[60];
+3298;friwastation_150_l_min_investitionskosten_gesamt_euro;FriWaStation;150;l/min;Investitionskosten gesamt;2026;16000;€;0,2;[60];
+3299;friwastation_25_l_min_jaehrliche_fixkosten_o_m_euro_a;FriWaStation;25;l/min;Jährliche Fixkosten O&;2026;30;€/a;;;GP
+3300;friwastation_50_l_min_jaehrliche_fixkosten_o_m_euro_a;FriWaStation;50;l/min;Jährliche Fixkosten O&;2026;60;€/a;;;GP
+3301;friwastation_75_l_min_jaehrliche_fixkosten_o_m_euro_a;FriWaStation;75;l/min;Jährliche Fixkosten O&;2026;80;€/a;;;GP
+3302;friwastation_100_l_min_jaehrliche_fixkosten_o_m_euro_a;FriWaStation;100;l/min;Jährliche Fixkosten O&;2026;110;€/a;;;GP
+3303;friwastation_150_l_min_jaehrliche_fixkosten_o_m_euro_a;FriWaStation;150;l/min;Jährliche Fixkosten O&;2026;160;€/a;;;GP
+3314;friwastation_kostenkurve_parameter_a_2026;FriWaStation;;;Parameter a;2026;154,114306241722;;;;
+3315;friwastation_kostenkurve_parameter_a_2030;FriWaStation;;;Parameter a;2030;154,114306241722;;;;
+3316;friwastation_kostenkurve_parameter_a_2035;FriWaStation;;;Parameter a;2035;154,114306241722;;;;
+3317;friwastation_kostenkurve_parameter_a_2040;FriWaStation;;;Parameter a;2040;154,114306241722;;;;
+3318;friwastation_kostenkurve_parameter_a_2045;FriWaStation;;;Parameter a;2045;154,114306241722;;;;
+3319;friwastation_kostenkurve_parameter_b_2026;FriWaStation;;;Parameter b;2026;0,92529542173960988;;;;
+3320;friwastation_kostenkurve_parameter_b_2030;FriWaStation;;;Parameter b;2030;0,92529542173960988;;;;
+3321;friwastation_kostenkurve_parameter_b_2035;FriWaStation;;;Parameter b;2035;0,92529542173960988;;;;
+3322;friwastation_kostenkurve_parameter_b_2040;FriWaStation;;;Parameter b;2040;0,92529542173960988;;;;
+3323;friwastation_kostenkurve_parameter_b_2045;FriWaStation;;;Parameter b;2045;0,92529542173960988;;;;
+3324;saisonalspeicher_behaelter_1000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Behaelter;1000;m³;Speichervolumen des Wärmespeicher;2026;1000;m³;;;GT
+3325;saisonalspeicher_behaelter_5000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Behaelter;5000;m³;Speichervolumen des Wärmespeicher;2026;5000;m³;;;GT
+3326;saisonalspeicher_behaelter_10000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Behaelter;10000;m³;Speichervolumen des Wärmespeicher;2026;10000;m³;;;GT
+3327;saisonalspeicher_behaelter_20000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Behaelter;20000;m³;Speichervolumen des Wärmespeicher;2026;20000;m³;;;GT
+3340;saisonalspeicher_behaelter_1000_m3_lebensdauer_a;Saisonalspeicher_Behaelter;1000;m³;Lebensdauer;2026;40;a;0,2;[14] [61];
+3341;saisonalspeicher_behaelter_5000_m3_lebensdauer_a;Saisonalspeicher_Behaelter;5000;m³;Lebensdauer;2026;40;a;0,2;[14] [61];
+3342;saisonalspeicher_behaelter_10000_m3_lebensdauer_a;Saisonalspeicher_Behaelter;10000;m³;Lebensdauer;2026;40;a;0,2;[14] [61];
+3343;saisonalspeicher_behaelter_20000_m3_lebensdauer_a;Saisonalspeicher_Behaelter;20000;m³;Lebensdauer;2026;40;a;0,2;[14] [61];
+3352;saisonalspeicher_behaelter_1000_m3_davon_installationskosten_prozent;Saisonalspeicher_Behaelter;1000;m³;davon Installationskosten;2026;25;%;;[14];
+3353;saisonalspeicher_behaelter_5000_m3_davon_installationskosten_prozent;Saisonalspeicher_Behaelter;5000;m³;davon Installationskosten;2026;25;%;;[14];
+3354;saisonalspeicher_behaelter_10000_m3_davon_installationskosten_prozent;Saisonalspeicher_Behaelter;10000;m³;davon Installationskosten;2026;25;%;;[14];
+3355;saisonalspeicher_behaelter_20000_m3_davon_installationskosten_prozent;Saisonalspeicher_Behaelter;20000;m³;davon Installationskosten;2026;25;%;;[14];
+3356;saisonalspeicher_behaelter_1000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Behaelter;1000;m³;Investitionskosten gesamt;2026;650000;€;0,3;;
+3357;saisonalspeicher_behaelter_5000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Behaelter;5000;m³;Investitionskosten gesamt;2026;2800000;€;0,3;;
+3358;saisonalspeicher_behaelter_10000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Behaelter;10000;m³;Investitionskosten gesamt;2026;5300000;€;0,3;;
+3359;saisonalspeicher_behaelter_20000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Behaelter;20000;m³;Investitionskosten gesamt;2026;10000000;€;0,3;;
+3360;saisonalspeicher_behaelter_1000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Behaelter;1000;m³;Jährliche Fixkosten O&;2026;250;€/a;0,3;;GS
+3361;saisonalspeicher_behaelter_5000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Behaelter;5000;m³;Jährliche Fixkosten O&;2026;1250;€/a;0,3;;GS
+3362;saisonalspeicher_behaelter_10000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Behaelter;10000;m³;Jährliche Fixkosten O&;2026;2500;€/a;0,3;;GS
+3363;saisonalspeicher_behaelter_20000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Behaelter;20000;m³;Jährliche Fixkosten O&;2026;5000;€/a;0,3;;GS
+3377;saisonalspeicher_behaelter_kostenkurve_parameter_a_2026;Saisonalspeicher_Behaelter;;;Parameter a;2026;1188,10091979369;;;;
+3378;saisonalspeicher_behaelter_kostenkurve_parameter_a_2030;Saisonalspeicher_Behaelter;;;Parameter a;2030;1128,69587380401;;;;
+3379;saisonalspeicher_behaelter_kostenkurve_parameter_a_2035;Saisonalspeicher_Behaelter;;;Parameter a;2035;1069,29082781432;;;;
+3380;saisonalspeicher_behaelter_kostenkurve_parameter_a_2040;Saisonalspeicher_Behaelter;;;Parameter a;2040;1009,88578182464;;;;
+3381;saisonalspeicher_behaelter_kostenkurve_parameter_a_2045;Saisonalspeicher_Behaelter;;;Parameter a;2045;950,480735834956;;;;
+3382;saisonalspeicher_behaelter_kostenkurve_parameter_b_2026;Saisonalspeicher_Behaelter;;;Parameter b;2026;0,91232892861246473;;;;
+3383;saisonalspeicher_behaelter_kostenkurve_parameter_b_2030;Saisonalspeicher_Behaelter;;;Parameter b;2030;0,91232892861246473;;;;
+3384;saisonalspeicher_behaelter_kostenkurve_parameter_b_2035;Saisonalspeicher_Behaelter;;;Parameter b;2035;0,91232892861246473;;;;
+3385;saisonalspeicher_behaelter_kostenkurve_parameter_b_2040;Saisonalspeicher_Behaelter;;;Parameter b;2040;0,91232892861246473;;;;
+3386;saisonalspeicher_behaelter_kostenkurve_parameter_b_2045;Saisonalspeicher_Behaelter;;;Parameter b;2045;0,91232892861246473;;;;
+3387;saisonalspeicher_erdbecken_20000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Erdbecken;20000;m³;Speichervolumen des Wärmespeicher;2026;20000;m³;;;GU, GZ
+3388;saisonalspeicher_erdbecken_50000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Erdbecken;50000;m³;Speichervolumen des Wärmespeicher;2026;50000;m³;;;GU, GZ
+3389;saisonalspeicher_erdbecken_100000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Erdbecken;100000;m³;Speichervolumen des Wärmespeicher;2026;100000;m³;;;GU, GZ
+3390;saisonalspeicher_erdbecken_200000_m3_speichervolumen_des_waermespeichers_m3;Saisonalspeicher_Erdbecken;200000;m³;Speichervolumen des Wärmespeicher;2026;200000;m³;;;GU, GZ
+3403;saisonalspeicher_erdbecken_20000_m3_lebensdauer_a;Saisonalspeicher_Erdbecken;20000;m³;Lebensdauer;2026;30;a;0,4;[61];GX
+3404;saisonalspeicher_erdbecken_50000_m3_lebensdauer_a;Saisonalspeicher_Erdbecken;50000;m³;Lebensdauer;2026;30;a;0,4;[61];GX
+3405;saisonalspeicher_erdbecken_100000_m3_lebensdauer_a;Saisonalspeicher_Erdbecken;100000;m³;Lebensdauer;2026;30;a;0,4;[61];GX
+3406;saisonalspeicher_erdbecken_200000_m3_lebensdauer_a;Saisonalspeicher_Erdbecken;200000;m³;Lebensdauer;2026;30;a;0,4;[61];GX
+3415;saisonalspeicher_erdbecken_20000_m3_davon_installationskosten_prozent;Saisonalspeicher_Erdbecken;20000;m³;davon Installationskosten;2026;25;%;;[14];
+3416;saisonalspeicher_erdbecken_50000_m3_davon_installationskosten_prozent;Saisonalspeicher_Erdbecken;50000;m³;davon Installationskosten;2026;25;%;;[14];
+3417;saisonalspeicher_erdbecken_100000_m3_davon_installationskosten_prozent;Saisonalspeicher_Erdbecken;100000;m³;davon Installationskosten;2026;25;%;;[14];
+3418;saisonalspeicher_erdbecken_200000_m3_davon_installationskosten_prozent;Saisonalspeicher_Erdbecken;200000;m³;davon Installationskosten;2026;25;%;;[14];
+3419;saisonalspeicher_erdbecken_20000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Erdbecken;20000;m³;Investitionskosten gesamt;2026;1800000;€;0,3;;
+3420;saisonalspeicher_erdbecken_50000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Erdbecken;50000;m³;Investitionskosten gesamt;2026;3500000;€;0,3;;
+3421;saisonalspeicher_erdbecken_100000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Erdbecken;100000;m³;Investitionskosten gesamt;2026;6000000;€;0,3;;
+3422;saisonalspeicher_erdbecken_200000_m3_investitionskosten_gesamt_euro;Saisonalspeicher_Erdbecken;200000;m³;Investitionskosten gesamt;2026;10000000;€;0,3;;
+3423;saisonalspeicher_erdbecken_20000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Erdbecken;20000;m³;Jährliche Fixkosten O&;2026;7500;€/a;;[61];GY
+3424;saisonalspeicher_erdbecken_50000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Erdbecken;50000;m³;Jährliche Fixkosten O&;2026;20000;€/a;;[61];GY
+3425;saisonalspeicher_erdbecken_100000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Erdbecken;100000;m³;Jährliche Fixkosten O&;2026;45000;€/a;;[61];GY
+3426;saisonalspeicher_erdbecken_200000_m3_jaehrliche_fixkosten_o_m_euro_a;Saisonalspeicher_Erdbecken;200000;m³;Jährliche Fixkosten O&;2026;100000;€/a;;[61];GY
+3440;saisonalspeicher_erdbecken_kostenkurve_parameter_a_2026;Saisonalspeicher_Erdbecken;;;Parameter a;2026;1093,60442719425;;;;
+3441;saisonalspeicher_erdbecken_kostenkurve_parameter_a_2030;Saisonalspeicher_Erdbecken;;;Parameter a;2030;1071,73233865036;;;;
+3442;saisonalspeicher_erdbecken_kostenkurve_parameter_a_2035;Saisonalspeicher_Erdbecken;;;Parameter a;2035;1038,92420583453;;;;
+3443;saisonalspeicher_erdbecken_kostenkurve_parameter_a_2040;Saisonalspeicher_Erdbecken;;;Parameter a;2040;1017,05211729065;;;;
+3444;saisonalspeicher_erdbecken_kostenkurve_parameter_a_2045;Saisonalspeicher_Erdbecken;;;Parameter a;2045;984,243984474826;;;;
+3445;saisonalspeicher_erdbecken_kostenkurve_parameter_b_2026;Saisonalspeicher_Erdbecken;;;Parameter b;2026;0,7472166389191266;;;;
+3446;saisonalspeicher_erdbecken_kostenkurve_parameter_b_2030;Saisonalspeicher_Erdbecken;;;Parameter b;2030;0,7472166389191266;;;;
+3447;saisonalspeicher_erdbecken_kostenkurve_parameter_b_2035;Saisonalspeicher_Erdbecken;;;Parameter b;2035;0,7472166389191266;;;;
+3448;saisonalspeicher_erdbecken_kostenkurve_parameter_b_2040;Saisonalspeicher_Erdbecken;;;Parameter b;2040;0,7472166389191266;;;;
+3449;saisonalspeicher_erdbecken_kostenkurve_parameter_b_2045;Saisonalspeicher_Erdbecken;;;Parameter b;2045;0,7472166389191266;;;;

@@ -10,10 +10,15 @@ mkdocs
 mkdocs-material
 mkdocstrings
 mkdocstrings-python-legacy
+numpy
+openpyxl
+pandas
 pre-commit
 pytest
 pytest-cov
+requests
 ruff
+scipy
 tox
 twine
 uv
