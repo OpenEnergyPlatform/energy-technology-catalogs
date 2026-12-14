@@ -71,6 +71,7 @@ STATIC_SAMPLES = 1000
 _PREFIX = (
     "id",
     "name",
+    "origin",
     "technology",
     "source",
     "investment_year",
@@ -252,8 +253,17 @@ class _Builder:
         include_tax: bool,
         chart_slots: int,
         attribution: Mapping[str, str] | None,
+        origins: Sequence[str] | None = None,
     ) -> None:
         self.functions = functions
+        self.origins = list(origins) if origins is not None else None
+        # the names fill the chart slot lists and must be unique: functions
+        # of different origins can share their name
+        several = self.origins is not None and len(set(self.origins)) > 1
+        self.names = [
+            f"{f.name} [{self.origins[i]}]" if several and self.origins else f.name
+            for i, f in enumerate(functions)
+        ]
         self.n = sizes_per_function
         self.target_year = target_year
         self.index = price_index
@@ -323,7 +333,7 @@ class _Builder:
         first = len(_INPUTS) + 2
         for k in range(1, self.chart_slots + 1):
             row = first + k - 1
-            default = self.functions[k - 1].name if k <= len(self.functions) else None
+            default = self.names[k - 1] if k <= len(self.functions) else None
             sheet.append(
                 [f"chart_function_{k}", default, f"Function shown in chart slot {k}."]
             )
@@ -341,7 +351,8 @@ class _Builder:
             size_from, size_to, probe = _size_window(function)
             values: dict[str, Any] = {
                 "id": number,
-                "name": function.name,
+                "name": self.names[number - 1],
+                "origin": None if self.origins is None else self.origins[number - 1],
                 "technology": function.technology,
                 "source": function.source,
                 "investment_year": function.investment_year,
@@ -501,7 +512,7 @@ class _Builder:
         )
         cells: list[Any] = [
             number,
-            function.name,
+            self.names[number - 1],
             "grid" if j < self.n else "probe",
             size,
             used,
@@ -649,8 +660,8 @@ def _readme_lines(builder: _Builder) -> list[str]:
             text = form_formula(kind, "size", symbols[:count])
         formulas.append(f"  {kind}: {text}")
     static = [
-        f"- {f.name}: {band.reason}"
-        for f, band in zip(builder.functions, builder.bands)
+        f"- {name}: {band.reason}"
+        for name, band in zip(builder.names, builder.bands)
         if band is not None and not band.live
     ]
     currencies = sorted({currency_label(f.currency) for f in builder.functions})
@@ -723,11 +734,26 @@ def _build(
     include_tax: bool = False,
     chart_slots: int = 6,
     attribution: Mapping[str, str] | None = None,
+    origins: Sequence[str] | None = None,
 ) -> Workbook:
     """Check the options and build the workbook (see :func:`export_workbook`)."""
     items = list(functions)
     if not items:
         raise ValueError("The workbook needs at least one cost function.")
+    if origins is not None and len(origins) != len(items):
+        raise ValueError(
+            f"origins needs one entry per function: got {len(origins)} for "
+            f"{len(items)} functions."
+        )
+    names = [
+        (f.key, "" if origins is None else origins[i]) for i, f in enumerate(items)
+    ]
+    if len(set(names)) != len(names):
+        raise ValueError(
+            "Two functions have the same key"
+            + (" and origin" if origins is not None else "")
+            + "; pass origins to tell functions of different data origins apart."
+        )
     if sizes_per_function < 2:
         raise ValueError(f"sizes_per_function must be >= 2, got {sizes_per_function}.")
     if chart_slots < 1:
@@ -747,6 +773,7 @@ def _build(
         include_tax=include_tax,
         chart_slots=chart_slots,
         attribution=attribution,
+        origins=None if origins is None else [str(origin) for origin in origins],
     )
     if target_year is not None:
         valid = builder.valid_years
@@ -776,6 +803,7 @@ def export_workbook(
     include_tax: bool = False,
     chart_slots: int = 6,
     attribution: Mapping[str, str] | None = None,
+    origins: Sequence[str] | None = None,
 ) -> Path:
     """Write cost functions to an Excel workbook with live formulas.
 
@@ -799,10 +827,18 @@ def export_workbook(
     :param chart_slots: Number of functions the chart can show at once (>= 1).
     :param attribution: Attribution and license text by source name, written
         to ``README``.
+    :param origins: Display text of the data origin of each function, in
+        the order of ``functions``; written to the column ``origin`` of
+        ``Parameters`` and, if the functions come from more than one origin,
+        appended to the function names in brackets, so that functions with
+        the same key from different origins can be told apart. None leaves
+        the column empty.
     :return: ``path`` as :class:`Path`.
-    :raises ValueError: For no functions, an invalid option, or a
+    :raises ValueError: For no functions, an invalid option, a
         ``target_year`` outside the price index (the message names the valid
-        years: one before the first rate to the last rate).
+        years: one before the first rate to the last rate), ``origins`` of
+        another length than ``functions``, or two functions with the same
+        key and origin.
     """
     book = _build(
         functions,
@@ -816,6 +852,7 @@ def export_workbook(
         include_tax=include_tax,
         chart_slots=chart_slots,
         attribution=attribution,
+        origins=origins,
     )
     target = Path(path)
     book.save(target)

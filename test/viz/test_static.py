@@ -4,6 +4,7 @@ SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://gi
 SPDX-License-Identifier: MIT
 """
 
+import dataclasses
 import json
 import re
 from importlib.resources import files
@@ -201,6 +202,10 @@ def test_static_css_shares_design_tokens():
 # ------------------------------------------------------------------ browser
 
 
+_COST_TITLE = (
+    "() => document.getElementById('etc-plot').layout.annotations"
+    ".filter(a => a.name === 'cost-title')[0].text"
+)
 _CURVES = (
     "() => { const p = document.getElementById('etc-plot');"
     " return p && p.data ? p.data.filter(t => t.meta && t.meta.role === 'curve')"
@@ -250,7 +255,7 @@ class TestBrowser:
 
     def test_quantity_switch_changes_y_title(self, page):
         self._select_power_fn(page)
-        title = "() => document.getElementById('etc-plot').layout.yaxis.title.text"
+        title = _COST_TITLE
         before = page.evaluate(title)
         assert before.startswith("Specific investment cost in €/kW")
         page.get_by_role("button", name="Absolute").click()
@@ -265,10 +270,7 @@ class TestBrowser:
         page.wait_for_function(f"() => ({first})() !== {net!r}")
         gross = page.evaluate(first)
         assert gross / net == pytest.approx(1.19, rel=1e-9)
-        title = page.evaluate(
-            "() => document.getElementById('etc-plot').layout.yaxis.title.text"
-        )
-        assert "incl. VAT" in title
+        assert "incl. VAT" in page.evaluate(_COST_TITLE)
 
     def test_probe_table_interpolates(self, page, power_fn):
         self._select_power_fn(page)
@@ -282,6 +284,65 @@ class TestBrowser:
         value = float(page.get_attribute(cell, "data-value"))
         assert value == pytest.approx(float(power_fn.calculate_cost(200.0)), rel=0.01)
         assert "interpolated" in page.inner_text("#etc-probe-table")
+
+    def test_origin_filter_is_hidden_for_one_origin(self, page):
+        assert page.locator("#etc-origin-field").is_hidden()
+        assert page.locator("#etc-technology").is_visible()  # control
+
+    def test_origin_select_shown_for_two_origins(self, browser, power_fn, tmp_path):
+        twin = dataclasses.replace(power_fn, tax_rate=0.07)
+        path = write_static_explorer(
+            [power_fn, twin], tmp_path / "two.html", origins=["Reading A", "Reading B"]
+        )
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(path.as_uri())
+        page.wait_for_function("() => document.body.dataset.ready === '1'")
+        assert page.locator("#etc-origin-field").is_visible()
+        page.select_option("#etc-technology", label="test_heat_pump")
+        page.wait_for_function(f"() => ({_CURVES})().length === 2")
+        names = page.evaluate(f"() => ({_CURVES})().map(t => t.name)")
+        assert "[Reading A]" in names[0] and "[Reading B]" in names[1]
+        page.select_option("#etc-origin", label="Reading B")
+        page.wait_for_function(f"() => ({_CURVES})().length === 1")
+        assert "[Reading B]" in page.evaluate(f"() => ({_CURVES})()[0].name")
+        # "Reset selection" also clears the origin filter
+        page.click("#etc-reset")
+        page.wait_for_function(f"() => ({_CURVES})().length === 2")
+        assert page.input_value("#etc-origin") == ""
+        assert errors == []
+        page.close()
+
+    def test_frame_and_minor_grid(self, page):
+        self._select_power_fn(page)
+        axes = (
+            "() => { const l = document.getElementById('etc-plot').layout;"
+            " return [l.xaxis, l.yaxis].map(a => [a.showline, a.mirror, a.visible,"
+            " Boolean(a.minor && a.minor.showgrid)]); }"
+        )
+        assert page.evaluate(axes) == [[True, True, True, False]] * 2
+        page.check("#etc-minor-grid")
+        page.wait_for_function(f"() => ({axes})()[0][3] === true")
+        assert page.evaluate(axes) == [[True, True, True, True]] * 2
+
+    def test_empty_state_hides_the_axes(self, browser, tmp_path):
+        functions = [make_function(source=f"synthetic {n:02d}") for n in range(21)]
+        path = write_static_explorer(functions, tmp_path / "many.html")
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(path.as_uri())
+        page.wait_for_function("() => document.body.dataset.ready === '1'")
+        layout = page.evaluate(
+            "() => { const l = document.getElementById('etc-plot').layout;"
+            " return [l.xaxis.visible, l.yaxis.visible,"
+            " l.annotations.map(a => a.name || '')]; }"
+        )
+        # too many functions to plot: only the message, no axes, no cost title
+        assert layout == [False, False, [""]]
+        assert errors == []
+        page.close()
 
     def test_page_fits_viewport_and_buttons_have_text(self, page):
         self._select_power_fn(page)
@@ -307,9 +368,10 @@ class TestBrowser:
         heights = page.evaluate(
             "() => Array.from(document.querySelectorAll("
             "'.etc-pane--controls select, .etc-pane--controls input.etc-input'))"
+            ".filter(e => e.checkVisibility())"  # the origin filter is hidden
             ".map(e => e.getBoundingClientRect().height)"
         )
-        assert len(set(heights)) == 1
+        assert len(heights) >= 5 and len(set(heights)) == 1
 
 
 def test_band_is_embedded_also_when_bands_start_hidden(power_fn):
@@ -318,3 +380,27 @@ def test_band_is_embedded_also_when_bands_start_hidden(power_fn):
     assert hidden["defaults"]["show_uncertainty"] is False
     assert hidden["functions"][0]["band"] is not None
     assert hidden["functions"][0]["band"] == shown["functions"][0]["band"]
+
+
+def test_payload_carries_origin(power_fn, absolute_fn):
+    payload = static_payload([power_fn, absolute_fn], origins=["A", "B"])
+    assert [f["origin"] for f in payload["functions"]] == ["A", "B"]
+    assert payload["functions"][0]["label"].endswith("[A]")
+    plain = static_payload([power_fn, absolute_fn])
+    assert [f["origin"] for f in plain["functions"]] == ["", ""]
+    assert "[" not in plain["functions"][0]["label"]
+    one = static_payload([power_fn, absolute_fn], origins=["A", "A"])
+    assert "[" not in one["functions"][0]["label"]
+    with pytest.raises(ValueError, match="one entry per function"):
+        static_payload([power_fn, absolute_fn], origins=["A"])
+    with pytest.raises(ValueError, match="empty text"):
+        static_payload([power_fn, absolute_fn], origins=["", "B"])
+
+
+def test_payload_ids_are_unique_for_equal_keys(power_fn):
+    twin = dataclasses.replace(power_fn, tax_rate=0.07)
+    functions = static_payload([power_fn, twin], origins=["A", "B"])["functions"]
+    assert len({f["id"] for f in functions}) == 2
+    assert functions[0]["color"] == functions[1]["color"]
+    assert functions[0]["dash"] != functions[1]["dash"]
+    assert functions[0]["label"] != functions[1]["label"]

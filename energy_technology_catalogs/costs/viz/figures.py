@@ -15,6 +15,7 @@ axis of the original is replaced by a choice of the quantity.
 
 from __future__ import annotations
 
+import textwrap
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -22,6 +23,7 @@ from typing import Any
 import numpy as np
 import plotly.graph_objects as go
 
+from energy_technology_catalogs.costs.collection import FunctionRef
 from energy_technology_catalogs.costs.core import (
     CostFunction,
     CostFunctionKey,
@@ -29,7 +31,11 @@ from energy_technology_catalogs.costs.core import (
 )
 from energy_technology_catalogs.costs.fitting import FitResult
 from energy_technology_catalogs.costs.inflation import PriceIndex
-from energy_technology_catalogs.costs.viz.colors import CATEGORICAL, assign_styles, rgba
+from energy_technology_catalogs.costs.viz.colors import (
+    CATEGORICAL,
+    rgba,
+    style_sequence,
+)
 from energy_technology_catalogs.costs.viz.curves import (
     Curve,
     CurveSettings,
@@ -49,6 +55,43 @@ TEXT_COLOR = "#294456"
 QUANTITIES = ("specific", "absolute", "fixed_om")
 _OUT_OF_RANGE_OPACITY = 0.4
 
+AXIS_FRAME: dict[str, Any] = {
+    "showline": True,
+    "mirror": True,
+    "linecolor": "#d7e2ea",
+    "linewidth": 1,
+    "ticks": "outside",
+    "ticklen": 4,
+    "tickcolor": "#d7e2ea",
+    "automargin": True,
+}
+"""Axis settings of every data figure: a line on all four sides of the plot
+area, short tick marks and room for the tick labels."""
+
+LOG_TICKS = 5
+"""Tick number plotly aims at on a logarithmic axis: it labels the powers of
+ten, plus 2 and 5 while fewer than about four decades are shown, and every
+digit only after zooming into less than about one and a half decades. With
+plotly's own choice the digits 2 to 9 of every decade collide in a narrow
+figure. A linear axis keeps plotly's choice, which follows the figure size."""
+
+MINOR_GRID: dict[str, Any] = {"showgrid": True, "gridcolor": "#f1f5f8"}
+"""Minor gridlines, lighter than the major ones (``PlotSettings.minor_grid``)."""
+
+TITLE_LINE_CHARS = 60
+"""Longest line of the notes below the cost axis title, in characters."""
+
+COST_TITLE_NAME = "cost-title"
+"""Name of the annotation that holds the cost axis title."""
+
+LEGEND_LABEL_CHARS = 60
+"""Longest legend label, in characters; a longer one loses its middle, the
+hover label keeps the full text."""
+
+LEGEND_MAX_HEIGHT = 0.25
+"""Largest share of the figure height the legend takes before it scrolls
+(``legend.maxheight``, which needs plotly 6.3)."""
+
 
 @dataclass(frozen=True)
 class PlotSettings:
@@ -60,15 +103,22 @@ class PlotSettings:
     :param log_x: Logarithmic size axis.
     :param log_y: Logarithmic cost axis.
     :param title: Figure title.
-    :param legend_fields: Fields of the function identity in legend labels.
+    :param legend_fields: Fields of the function identity in legend labels:
+        ``"technology"``, ``"source"``, ``"investment_year"`` and
+        ``"origin"`` (the data origin of the curve).
+    :param origin_labels: Display text by origin name for the legend; an
+        origin without entry is shown by its name.
+    :param minor_grid: Draw minor gridlines on both axes.
     :param band_opacity: Opacity of the uncertainty bands, 0 to 1.
     :param mark_range_limits: Draw values outside the size range of a
         function faded; if False they are drawn like the rest.
     :param probe_size: Size at which a vertical line is drawn.
     :param template: Plotly template name.
     :param font_size: Base font size in px.
-    :param styles: Style overrides by function key with the entries
-        ``color``, ``dash``, ``width``, ``label`` and ``hidden``.
+    :param styles: Style overrides with the entries ``color``, ``dash``,
+        ``width``, ``label`` and ``hidden``, by function key (applies to
+        every origin of the key) or by ``FunctionRef`` (one origin; wins
+        over an entry by key).
     """
 
     quantity: str = "specific"
@@ -81,7 +131,9 @@ class PlotSettings:
     probe_size: float | None = None
     template: str = "plotly_white"
     font_size: int = 13
-    styles: Mapping[CostFunctionKey, Mapping[str, Any]] | None = None
+    styles: Mapping[FunctionRef | CostFunctionKey, Mapping[str, Any]] | None = None
+    origin_labels: Mapping[str, str] | None = None
+    minor_grid: bool = False
 
     def __post_init__(self) -> None:
         if self.quantity not in QUANTITIES:
@@ -102,9 +154,71 @@ LEGEND_BELOW = {
 plot area it would cover the axis title in a low figure."""
 
 
-def _legend_label(curve: Curve, fields: Sequence[str]) -> str:
-    """Legend label of a curve from fields of its key."""
-    return " | ".join(str(getattr(curve.key, field)) for field in fields)
+def legend_below() -> dict[str, Any]:
+    """Legend settings: :data:`LEGEND_BELOW` with a limited height.
+
+    :return: Layout values for ``legend``.
+    """
+    return {**LEGEND_BELOW, "maxheight": LEGEND_MAX_HEIGHT}
+
+
+def axis_layout(
+    title: str, *, log: bool = False, minor_grid: bool = False, **more: Any
+) -> dict[str, Any]:
+    """Layout values of a framed axis.
+
+    :param title: Axis title (plotly markup, ``<br>`` for a new line).
+    :param log: Logarithmic axis.
+    :param minor_grid: Draw minor gridlines.
+    :param more: Further axis attributes; they win over the defaults.
+    :return: Values for ``layout.xaxis`` or ``layout.yaxis``.
+    """
+    axis: dict[str, Any] = {
+        **AXIS_FRAME,
+        "title": {"text": title, "standoff": 8},
+        "type": "log" if log else "linear",
+    }
+    if log:
+        axis["nticks"] = LOG_TICKS
+    if minor_grid:
+        axis["minor"] = dict(MINOR_GRID)
+    axis.update(more)
+    return axis
+
+
+def _wrap(text: str) -> str:
+    """Text broken into lines of at most :data:`TITLE_LINE_CHARS` characters."""
+    return "<br>".join(textwrap.wrap(text, TITLE_LINE_CHARS)) or text
+
+
+def _short(label: str) -> str:
+    """Label cut to :data:`LEGEND_LABEL_CHARS` characters.
+
+    The middle is left out: labels of one figure often differ only at their
+    end (year, data origin).
+    """
+    if len(label) <= LEGEND_LABEL_CHARS:
+        return label
+    tail = LEGEND_LABEL_CHARS // 3
+    head = LEGEND_LABEL_CHARS - tail - 1
+    return f"{label[:head]}…{label[-tail:]}"
+
+
+def _legend_label(curve: Curve, plot: PlotSettings) -> str:
+    """Legend label of a curve from fields of its key and its origin."""
+    labels = plot.origin_labels or {}
+    parts = [
+        labels.get(curve.origin, curve.origin)
+        if field == "origin"
+        else str(getattr(curve.key, field))
+        for field in plot.legend_fields
+    ]
+    return " | ".join(part for part in parts if part)
+
+
+def _group(curve: Curve) -> str:
+    """Identifier of the traces of a curve (legend group and trace meta)."""
+    return f"{curve.origin} | {curve.key}" if curve.origin else str(curve.key)
 
 
 def _values(
@@ -128,7 +242,11 @@ def _common(values: Iterable[Any]) -> Any:
 
 
 def _axis_titles(curves: Sequence[Curve], quantity: str) -> tuple[str, str]:
-    """Titles of the size and the cost axis with units and price basis."""
+    """Titles of the size and the cost axis with units and price basis.
+
+    The cost title has the quantity and its unit on the first line and the
+    notes on the following ones (``<br>``).
+    """
     unit = _common(curve.size_unit for curve in curves) or "size unit"
     currency = currency_label(
         _common(curve.function.currency for curve in curves) or "currency"
@@ -138,8 +256,7 @@ def _axis_titles(curves: Sequence[Curve], quantity: str) -> tuple[str, str]:
     if quantity == "fixed_om":
         return (
             f"Size in {unit}",
-            "Fixed operation and maintenance cost<br>"
-            f"in {currency}/({unit}·a) ({prices})",
+            f"Fixed O&M cost in {currency}/({unit}·a)<br>" + _wrap(f"({prices})"),
         )
     tax = _common(curve.include_tax for curve in curves)
     installation = _common(curve.include_installation for curve in curves)
@@ -155,7 +272,10 @@ def _axis_titles(curves: Sequence[Curve], quantity: str) -> tuple[str, str]:
         if quantity == "specific"
         else ("Investment cost", currency)
     )
-    return f"Size in {unit}", f"{name} in {cost_unit}<br>({', '.join(notes)})"
+    return (
+        f"Size in {unit}",
+        f"{name} in {cost_unit}<br>" + _wrap(f"({', '.join(notes)})"),
+    )
 
 
 def _add_curve(
@@ -165,14 +285,14 @@ def _add_curve(
     values, band, support = _values(curve, plot.quantity)
     if values is None:
         return
-    label = str(style.get("label") or _legend_label(curve, plot.legend_fields))
+    label = str(style.get("label") or _legend_label(curve, plot))
     color = str(style["color"])
     line = {
         "color": color,
         "dash": style["dash"],
         "width": float(style.get("width", 2)),
     }
-    group = str(curve.key)
+    group = _group(curve)
     hover = f"{label}<br>%{{x:.4g}} {curve.size_unit}: %{{y:,.4g}}<extra></extra>"
     if band is not None:
         figure.add_trace(
@@ -208,7 +328,7 @@ def _add_curve(
             y=np.where(inside, values, np.nan),
             mode="lines",
             line=line,
-            name=label,
+            name=_short(label),
             legendgroup=group,
             hovertemplate=hover,
             meta={"role": "curve", "key": group},
@@ -254,6 +374,31 @@ def _add_curve(
         )
 
 
+def _add_cost_title(figure: go.Figure, text: str, plot: PlotSettings) -> None:
+    """Write the cost axis title above the plot area, left-aligned.
+
+    A title rotated along the axis is cut off when the plot is lower than
+    the text is long (small window, large legend); above the plot the text
+    has the width of the figure at any size.
+    """
+    line_px = 1.3 * plot.font_size
+    figure.add_annotation(
+        name=COST_TITLE_NAME,
+        text=text,
+        xref="paper",
+        yref="paper",
+        x=0,
+        y=1,
+        xanchor="left",
+        yanchor="bottom",
+        yshift=4,
+        align="left",
+        showarrow=False,
+    )
+    lines = text.count("<br>") + 1
+    figure.layout.margin.t += int(round(lines * line_px)) + 4
+
+
 def build_figure(
     curves: Sequence[Curve], plot: PlotSettings | None = None
 ) -> go.Figure:
@@ -262,35 +407,52 @@ def build_figure(
     :param curves: Curves from ``compute_curves``; they share a size unit.
     :param plot: Appearance; None uses the defaults.
     :return: Figure with one line per curve, plus band, faded out-of-range
-        part and support markers where they apply. Curves without a value
+        part and support markers where they apply. The cost axis title is
+        the annotation named :data:`COST_TITLE_NAME` above the plot area. Curves without a value
         for the quantity (no fixed operation and maintenance cost) and
         hidden curves are left out.
     """
     plot = plot or PlotSettings()
     overrides = plot.styles or {}
-    defaults = assign_styles([curve.function for curve in curves])
+    defaults = style_sequence([curve.function for curve in curves])
     figure = go.Figure()
-    for curve in curves:
-        style = {**defaults[curve.key], **overrides.get(curve.key, {})}
+    for curve, default in zip(curves, defaults):
+        style = {
+            **default,
+            **overrides.get(curve.key, {}),
+            **overrides.get(curve.ref, {}),
+        }
         if style.get("hidden"):
             continue
         _add_curve(figure, curve, plot, style)
     x_title, y_title = _axis_titles(curves, plot.quantity)
     figure.update_layout(
         template=plot.template,
-        title=plot.title,
+        # pinned to the top edge: plotly centres a title in the top margin,
+        # which grows with the lines of the cost axis title below it
+        title={
+            "text": plot.title,
+            "yref": "container",
+            "y": 1,
+            "yanchor": "top",
+            "pad": {"t": 12},
+        },
         font={"family": FONT_FAMILY, "size": plot.font_size, "color": TEXT_COLOR},
-        legend=LEGEND_BELOW,
-        margin={"l": 80, "r": 20, "t": 50 if plot.title else 20, "b": 60},
+        legend=legend_below(),
+        margin={"l": 60, "r": 20, "t": 50 if plot.title else 12, "b": 60},
         hovermode="closest",
-        xaxis={"title": x_title, "type": "log" if plot.log_x else "linear"},
-        yaxis={"title": y_title, "type": "log" if plot.log_y else "linear"},
+        xaxis=axis_layout(x_title, log=plot.log_x, minor_grid=plot.minor_grid),
+        yaxis=axis_layout("", log=plot.log_y, minor_grid=plot.minor_grid),
     )
+    if figure.data:
+        _add_cost_title(figure, y_title, plot)
     if plot.probe_size is not None:
         figure.add_vline(
             x=plot.probe_size, line={"color": "#57606a", "dash": "dash", "width": 1}
         )
     if not figure.data:
+        # nothing to read off: no axes with placeholder units, only the message
+        figure.update_layout(xaxis={"visible": False}, yaxis={"visible": False})
         figure.add_annotation(
             text="No cost function to show",
             xref="paper",
@@ -306,6 +468,8 @@ def plot_cost_functions(
     functions: Iterable[CostFunction],
     settings: CurveSettings | None = None,
     plot: PlotSettings | None = None,
+    *,
+    origins: Sequence[str] | None = None,
 ) -> go.Figure:
     """Plot the investment cost of cost functions over the size.
 
@@ -313,9 +477,12 @@ def plot_cost_functions(
         active one are left out.
     :param settings: Curve calculation; None uses the defaults.
     :param plot: Appearance; None plots the specific cost.
+    :param origins: Name of the data origin of each function, to compare
+        functions with the same key; put ``"origin"`` into
+        ``PlotSettings.legend_fields`` to show it in the legend.
     :return: Plotly figure.
     """
-    curves, _ = compute_curves(functions, settings)
+    curves, _ = compute_curves(functions, settings, origins=origins)
     return build_figure(curves, plot)
 
 
@@ -323,17 +490,21 @@ def plot_fixed_om(
     functions: Iterable[CostFunction],
     settings: CurveSettings | None = None,
     plot: PlotSettings | None = None,
+    *,
+    origins: Sequence[str] | None = None,
 ) -> go.Figure:
     """Plot the fixed operation and maintenance cost over the size.
 
     :param functions: Cost functions; those without ``fixed_om`` are left out.
     :param settings: Curve calculation; None uses the defaults.
     :param plot: Appearance; its quantity is replaced by ``"fixed_om"``.
+    :param origins: Name of the data origin of each function, see
+        :func:`plot_cost_functions`.
     :return: Plotly figure.
     """
     fields = {} if plot is None else dict(plot.__dict__)
     fields["quantity"] = "fixed_om"
-    curves, _ = compute_curves(functions, settings)
+    curves, _ = compute_curves(functions, settings, origins=origins)
     return build_figure(curves, PlotSettings(**fields))
 
 
@@ -385,9 +556,9 @@ def plot_fit(
         template="plotly_white",
         title=title or f"{result.form.kind}, R² = {result.r_squared:.4f}",
         font={"family": FONT_FAMILY, "size": 13, "color": TEXT_COLOR},
-        legend=LEGEND_BELOW,
-        xaxis={"title": f"Size in {size_unit}" if size_unit else "Size"},
-        yaxis={"title": f"Cost in {cost_unit}" if cost_unit else "Cost"},
+        legend=legend_below(),
+        xaxis=axis_layout(f"Size in {size_unit}" if size_unit else "Size"),
+        yaxis=axis_layout(f"Cost in {cost_unit}" if cost_unit else "Cost"),
     )
     return figure
 
@@ -473,13 +644,13 @@ def plot_price_index(
         template="plotly_white",
         font={"family": FONT_FAMILY, "size": font_size, "color": TEXT_COLOR},
         showlegend=len(indices) > 1,
-        legend=LEGEND_BELOW,
+        legend=legend_below(),
         margin={"l": 50, "r": 10, "t": 10, "b": 40},
-        xaxis={"title": "Year", "tickformat": "d"},
-        yaxis={
-            "title": f"Price level ({base_year} = 100)"
+        xaxis=axis_layout("Year", tickformat="d"),
+        yaxis=axis_layout(
+            f"Price level ({base_year} = 100)"
             if base_year is not None
             else "Price level"
-        },
+        ),
     )
     return figure

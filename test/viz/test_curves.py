@@ -247,6 +247,38 @@ def test_size_range_from_zero_is_plotted():
     assert np.all(np.isfinite(curve.specific))
 
 
+def test_same_key_from_two_origins_gives_two_curves(power_fn):
+    other = dataclasses.replace(power_fn, tax_rate=0.07)
+    assert other.key == power_fn.key
+    curves, notes = compute_curves([power_fn, other], origins=["A", "B"])
+    assert notes == []
+    assert [curve.ref.origin for curve in curves] == ["A", "B"]
+    assert curves[0].ref.key == curves[1].ref.key == power_fn.key
+    assert curves[0].ref != curves[1].ref
+    for curve, function in zip(curves, [power_fn, other]):
+        assert curve.specific == pytest.approx(
+            function.calculate_cost(curve.sizes), rel=REL
+        )
+    assert not np.allclose(curves[0].specific, curves[1].specific)
+
+    with pytest.raises(ValueError, match="one entry per function"):
+        compute_curves([power_fn, other], origins=["A"])
+    with pytest.raises(ValueError, match="one entry per function"):
+        probe([power_fn, other], 100.0, origins=["A"])
+    plain, _ = compute_curves([power_fn])
+    assert plain[0].origin == "" and plain[0].ref.key == power_fn.key
+
+
+def test_frames_carry_the_origin(power_fn, area_fn):
+    curves, notes = compute_curves([power_fn, area_fn], origins=["A", "B"])
+    assert len(notes) == 1 and "[B]" in notes[0]
+    frame = curves_to_frame(curves)
+    assert frame.columns[0] == "origin" and set(frame["origin"]) == {"A"}
+    table = probe([power_fn, area_fn], 100.0, origins=["A", "B"])
+    assert table.columns[0] == "origin" and list(table["origin"]) == ["A", "B"]
+    assert list(probe([power_fn], 100.0)["origin"]) == [""]
+
+
 def test_function_outside_a_size_limit_is_left_out_with_note(power_fn):
     far = make_function(technology="test_large", size_min=2000.0, size_max=9000.0)
     curves, notes = compute_curves([power_fn, far], CurveSettings(size_max=1500.0))

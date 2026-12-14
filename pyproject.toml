@@ -34,7 +34,7 @@ dependencies = [
 
 [project.optional-dependencies]
 viz = [
-    "plotly>=6",
+    "plotly>=6.3",
     "dash>=4",
 ]
 

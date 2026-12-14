@@ -37,34 +37,53 @@ DASHES: tuple[str, ...] = ("solid", "dash", "dot", "dashdot", "longdash")
 """Plotly dash patterns in the order they are used within one colour."""
 
 
-def assign_styles(
-    functions: Sequence[CostFunction],
-) -> dict[CostFunctionKey, dict[str, str]]:
-    """Assign a colour and a dash pattern to each cost function.
+def style_sequence(functions: Sequence[CostFunction]) -> list[dict[str, str]]:
+    """Assign a colour and a dash pattern to each position of a sequence.
 
     Technology types take the colours in the order of their first
     appearance; the functions of one type take the dash patterns in their
-    order. The result depends only on the order of ``functions``.
+    order. The result depends only on the order of ``functions``. Functions
+    with the same key (loaded from different data origins) get the same
+    colour and different dash patterns.
 
     :param functions: Cost functions in plot order.
-    :return: ``{"color": hex colour, "dash": plotly dash pattern}`` by key.
+    :return: One ``{"color": hex colour, "dash": plotly dash pattern}`` per
+        function, in the order of ``functions``.
     """
     type_index: dict[object, int] = {}
     rank_in_type: dict[object, int] = {}
-    styles: dict[CostFunctionKey, dict[str, str]] = {}
+    styles: list[dict[str, str]] = []
     for function in functions:
-        if function.key in styles:
-            continue
         kind = function.technology_type
         index = type_index.setdefault(kind, len(type_index))
         rank = rank_in_type.get(kind, 0)
         rank_in_type[kind] = rank + 1
         wraps = index // len(CATEGORICAL)
-        styles[function.key] = {
-            "color": CATEGORICAL[index % len(CATEGORICAL)],
-            "dash": DASHES[(rank + wraps) % len(DASHES)],
-        }
+        styles.append(
+            {
+                "color": CATEGORICAL[index % len(CATEGORICAL)],
+                "dash": DASHES[(rank + wraps) % len(DASHES)],
+            }
+        )
     return styles
+
+
+def assign_styles(
+    functions: Sequence[CostFunction],
+) -> dict[CostFunctionKey, dict[str, str]]:
+    """Assign a colour and a dash pattern to each cost function by key.
+
+    The styles of :func:`style_sequence` for functions with distinct keys.
+    A key that occurs again is skipped and keeps its first style; use
+    :func:`style_sequence` for functions that share a key.
+
+    :param functions: Cost functions in plot order.
+    :return: ``{"color": hex colour, "dash": plotly dash pattern}`` by key.
+    """
+    unique: dict[CostFunctionKey, CostFunction] = {}
+    for function in functions:
+        unique.setdefault(function.key, function)
+    return dict(zip(unique, style_sequence(list(unique.values()))))
 
 
 def rgba(hex_color: str, alpha: float) -> str:

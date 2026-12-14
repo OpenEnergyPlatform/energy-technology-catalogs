@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
 """
 
 from energy_technology_catalogs.costs.core import currency_label
-from energy_technology_catalogs.costs.viz.colors import assign_styles
+from energy_technology_catalogs.costs.viz.colors import assign_styles, style_sequence
 from energy_technology_catalogs.costs.viz.curves import (
     Curve,
     CurveSettings,
@@ -46,6 +46,7 @@ __all__ = [
     "plot_price_index",
     "currency_label",
     "assign_styles",
+    "style_sequence",
     "static_payload",
     "write_static_explorer",
 ]

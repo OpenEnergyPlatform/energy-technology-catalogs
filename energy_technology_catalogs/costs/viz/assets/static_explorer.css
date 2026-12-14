@@ -184,6 +184,10 @@ body {
   min-width: 0;
 }
 
+.etc-field[hidden] {
+  display: none;
+}
+
 .etc-field--4 {
   grid-column: span 4;
 }

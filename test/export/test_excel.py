@@ -53,6 +53,7 @@ EVALUATION_HEADER = [
 PARAMETER_PREFIX = [
     "id",
     "name",
+    "origin",
     "technology",
     "source",
     "investment_year",
@@ -280,3 +281,53 @@ def test_attribution_in_readme(power_fn, index):
     )
     assert "Invented source, CC-BY-4.0" in text
     assert "synthetic A" in text
+
+
+def _parameters(data: bytes) -> list[dict]:
+    sheet = openpyxl.load_workbook(io.BytesIO(data))["Parameters"]
+    rows = list(sheet.iter_rows(values_only=True))
+    return [dict(zip(rows[0], row)) for row in rows[1:]]
+
+
+def test_origin_column_and_unique_names(power_fn, index):
+    twin = dataclasses.replace(power_fn, tax_rate=0.07)
+    assert twin.key == power_fn.key
+    rows = _parameters(
+        workbook_bytes([power_fn, twin], price_index=index, origins=["A", "B"])
+    )
+    assert [row["origin"] for row in rows] == ["A", "B"]
+    assert rows[0]["name"] == f"{power_fn.name} [A]"
+    assert rows[1]["name"] == f"{power_fn.name} [B]"
+
+    plain = _parameters(workbook_bytes([power_fn], price_index=index))
+    assert plain[0]["name"] == power_fn.name and plain[0]["origin"] is None
+
+    single = _parameters(workbook_bytes([power_fn], price_index=index, origins=["A"]))
+    assert single[0]["name"] == power_fn.name and single[0]["origin"] == "A"
+
+    book = openpyxl.load_workbook(
+        io.BytesIO(
+            workbook_bytes([power_fn, twin], price_index=index, origins=["A", "B"])
+        )
+    )
+    slots = [
+        row[1]
+        for row in book["Inputs"].iter_rows(values_only=True)
+        if str(row[0]).startswith("chart_function_") and row[1]
+    ]
+    assert slots == [f"{power_fn.name} [A]", f"{power_fn.name} [B]"]
+    names = [row[1] for row in book["Evaluation"].iter_rows(values_only=True)][1:]
+    assert set(names) == set(slots)
+
+
+def test_origins_length_mismatch_raises(power_fn, absolute_fn, index):
+    with pytest.raises(ValueError, match="one entry per function"):
+        workbook_bytes([power_fn, absolute_fn], price_index=index, origins=["A"])
+
+
+def test_same_key_twice_needs_origins(power_fn, index):
+    twin = dataclasses.replace(power_fn, tax_rate=0.07)
+    with pytest.raises(ValueError, match="same key"):
+        workbook_bytes([power_fn, twin], price_index=index)
+    with pytest.raises(ValueError, match="same key and origin"):
+        workbook_bytes([power_fn, twin], price_index=index, origins=["A", "A"])

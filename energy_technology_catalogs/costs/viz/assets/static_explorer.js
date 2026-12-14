@@ -22,6 +22,9 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
   const ALL = "";
   const MAX_PLOTTED = 20;
   const BAND_OPACITY = 0.18;
+  const TITLE_LINE_CHARS = 60;    // as figures.TITLE_LINE_CHARS
+  const LEGEND_LABEL_CHARS = 60;  // as figures.LEGEND_LABEL_CHARS
+  const LOG_TICKS = 5;            // as figures.LOG_TICKS
   const FONT =
     'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", ' +
     '"Noto Sans", "Liberation Sans", Arial, sans-serif';
@@ -29,6 +32,7 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
 
   const defaults = DATA.defaults;
   const state = {
+    origin: ALL,
     type: ALL,
     technology: ALL,
     source: ALL,
@@ -40,6 +44,7 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
     band: defaults.show_uncertainty,
     logX: defaults.log_x,
     logY: defaults.log_y,
+    minorGrid: Boolean(defaults.minor_grid),
     target: defaults.target_year === null ? ALL : String(defaults.target_year),
     probe: null,
     probeEdited: false,
@@ -97,6 +102,7 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
 
   function matches(fn, upTo) {
     const checks = [
+      ["origin", fn.origin],
       ["type", fn.technology_type],
       ["technology", fn.technology],
       ["source", fn.source],
@@ -143,20 +149,23 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
   }
 
   function updateFilters() {
-    filterOptions("type", "All technology types", 0,
+    filterOptions("origin", "All origins", 0,
+      function (fn) { return fn.origin; },
+      function (fn) { return fn.origin_label; });
+    filterOptions("type", "All technology types", 1,
       function (fn) { return fn.technology_type; },
       function (fn) { return fn.technology_type_label; });
-    filterOptions("technology", "All technologies", 1,
+    filterOptions("technology", "All technologies", 2,
       function (fn) { return fn.technology; },
       function (fn) { return fn.technology; });
-    filterOptions("source", "All sources", 2,
+    filterOptions("source", "All sources", 3,
       function (fn) { return fn.source; },
       function (fn) { return fn.source; });
-    filterOptions("year", "All years", 3,
+    filterOptions("year", "All years", 4,
       function (fn) { return String(fn.investment_year); },
       function (fn) { return String(fn.investment_year); });
     const matching = FUNCTIONS.filter(function (fn) {
-      return matches(fn, 4);
+      return matches(fn, 5);
     });
     const units = matching.map(function (fn) { return fn.size_unit; });
     const current = units.indexOf(state.unit) >= 0 ? state.unit : mostFrequent(units);
@@ -251,8 +260,36 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
     return state.quantity === "specific" ? currency + "/" + unit : currency;
   }
 
-  /* Titles of the size and the cost axis; the cost title has two lines,
-     the second one with the price basis, separated by a newline. */
+  /* Text broken into lines of at most TITLE_LINE_CHARS characters. */
+  function wrap(text) {
+    const lines = [];
+    let line = "";
+    text.split(" ").forEach(function (word) {
+      if (line && (line + " " + word).length > TITLE_LINE_CHARS) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = line ? line + " " + word : word;
+      }
+    });
+    lines.push(line);
+    return lines.join("\n");
+  }
+
+  /* Legend label of at most LEGEND_LABEL_CHARS characters; the middle is
+     left out, as labels often differ only at their end. */
+  function shortLabel(label) {
+    if (label.length <= LEGEND_LABEL_CHARS) {
+      return label;
+    }
+    const tail = Math.floor(LEGEND_LABEL_CHARS / 3);
+    const head = LEGEND_LABEL_CHARS - tail - 1;
+    return label.slice(0, head) + "\u2026" + label.slice(label.length - tail);
+  }
+
+  /* Titles of the size and the cost axis; the cost title has the quantity
+     and unit on its first line and the notes on the following ones,
+     separated by newlines. */
   function axisTitles(shown) {
     const unit = state.unit || "size unit";
     const currency = common(shown.map(function (fn) { return fn.currency; })) || "currency";
@@ -260,8 +297,8 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
     const prices = year !== null ? year + " prices" : "price year of each function";
     const x = "Size in " + unit;
     if (state.quantity === "fixed_om") {
-      return [x, "Fixed operation and maintenance cost in " +
-        costUnit(currency, unit) + "\n(" + prices + ")"];
+      return [x, "Fixed O&M cost in " + costUnit(currency, unit) + "\n" +
+        wrap("(" + prices + ")")];
     }
     /* A function without a tax rate stays net when tax is switched on. */
     const taxed = shown.filter(function (fn) { return fn.tax_rate > 0; }).length;
@@ -275,14 +312,15 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
     ];
     const name = state.quantity === "specific"
       ? "Specific investment cost" : "Investment cost";
-    return [x, name + " in " + costUnit(currency, unit) + "\n(" + notes.join(", ") + ")"];
+    return [x, name + " in " + costUnit(currency, unit) + "\n" +
+      wrap("(" + notes.join(", ") + ")")];
   }
 
   function traces(fn, ys) {
-    const name = escapeMarkup(fn.label);
+    const name = escapeMarkup(shortLabel(fn.label));
     const result = [];
     const hover =
-      "%{fullData.name}<br>%{x:.4g} " + escapeMarkup(fn.size_unit) +
+      escapeMarkup(fn.label) + "<br>%{x:.4g} " + escapeMarkup(fn.size_unit) +
       ": %{y:,.4g} " + escapeMarkup(costUnit(fn.currency, fn.size_unit)) +
       "<extra></extra>";
     const bounds = band(fn, ys);
@@ -320,28 +358,39 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
 
   function layout(shown, empty) {
     const titles = axisTitles(shown);
-    const grid = { gridcolor: "#e9f0f5", linecolor: "#d7e2ea", zeroline: false };
+    /* as figures.AXIS_FRAME: a line on all four sides of the plot area,
+       short tick marks and at most about eight labelled ticks */
+    const grid = {
+      gridcolor: "#e9f0f5", zeroline: false, showline: true, mirror: true,
+      linecolor: "#d7e2ea", linewidth: 1, ticks: "outside", ticklen: 4,
+      tickcolor: "#d7e2ea", visible: !empty,
+    };
+    if (state.minorGrid) {
+      grid.minor = { showgrid: true, gridcolor: "#f1f5f8" };
+    }
     const result = {
       font: { family: FONT, size: 13, color: "#294456" },
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      margin: { l: 70, r: 20, t: 20, b: 60 },
+      margin: { l: 60, r: 20, t: 12, b: 60 },
       hovermode: "closest",
       showlegend: true,
       // legend at the bottom of the figure, below the size axis title
       legend: {
         orientation: "h", x: 0, xanchor: "left",
-        y: 0, yanchor: "bottom", yref: "container",
+        y: 0, yanchor: "bottom", yref: "container", maxheight: 0.25,
       },
       uirevision: state.unit + "|" + state.quantity + "|" + state.logX + state.logY,
       xaxis: Object.assign({
-        title: { text: escapeMarkup(titles[0]) },
+        title: { text: escapeMarkup(titles[0]), standoff: 8 },
         type: state.logX ? "log" : "linear",
+        nticks: state.logX ? LOG_TICKS : 0,
         automargin: true,
       }, grid),
       yaxis: Object.assign({
-        title: { text: escapeMarkup(titles[1]).replace("\n", "<br>") },
+        title: { text: "" },
         type: state.logY ? "log" : "linear",
+        nticks: state.logY ? LOG_TICKS : 0,
         automargin: true,
       }, grid),
       shapes: [],
@@ -352,6 +401,17 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
         type: "line", xref: "x", yref: "paper", x0: state.probe, x1: state.probe,
         y0: 0, y1: 1, line: { color: "#57606a", dash: "dash", width: 1 },
       });
+    }
+    if (!empty) {
+      /* The cost axis title stands above the plot area: rotated along the
+         axis it would be cut off in a low plot. */
+      const lines = titles[1].split("\n");
+      result.annotations.push({
+        name: "cost-title", text: lines.map(escapeMarkup).join("<br>"),
+        xref: "paper", yref: "paper", x: 0, y: 1, xanchor: "left",
+        yanchor: "bottom", yshift: 4, align: "left", showarrow: false,
+      });
+      result.margin.t += Math.round(lines.length * 1.3 * 13) + 4;
     }
     if (empty) {
       result.annotations.push({
@@ -533,7 +593,10 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
   }
 
   function setupControls() {
-    ["type", "technology", "source", "year"].forEach(function (field) {
+    /* the origin filter is shown only if the page holds several origins */
+    el("etc-origin-field").hidden =
+      unique(FUNCTIONS.map(function (fn) { return fn.origin; })).length < 2;
+    ["origin", "type", "technology", "source", "year"].forEach(function (field) {
       el("etc-" + field).addEventListener("change", function (event) {
         state[field] = event.target.value;
         render();
@@ -554,6 +617,7 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
       ["etc-band", "band"],
       ["etc-log-x", "logX"],
       ["etc-log-y", "logY"],
+      ["etc-minor-grid", "minorGrid"],
     ];
     checks.forEach(function (check) {
       const input = el(check[0]);
@@ -570,6 +634,7 @@ to the DOM with textContent and to plotly.js with HTML entities escaped.
       render();
     });
     el("etc-reset").addEventListener("click", function () {
+      state.origin = ALL;
       state.type = ALL;
       state.technology = ALL;
       state.source = ALL;

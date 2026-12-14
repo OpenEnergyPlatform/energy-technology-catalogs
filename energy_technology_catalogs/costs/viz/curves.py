@@ -31,6 +31,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from energy_technology_catalogs.costs.collection import FunctionRef
 from energy_technology_catalogs.costs.core import CostFunction, CostFunctionKey
 from energy_technology_catalogs.costs.forms import CostForm, PiecewiseLinear
 from energy_technology_catalogs.costs.inflation import PriceIndex
@@ -121,6 +122,9 @@ class Curve:
     :param include_installation: Planning and installation are included.
     :param include_tax: Value-added tax is included; False also for a
         function without a tax rate, whose cost stays net.
+    :param origin: Name of the data origin the function was loaded from;
+        empty if the caller gave none. Two curves may share a key if their
+        origins differ.
     """
 
     key: CostFunctionKey
@@ -138,6 +142,32 @@ class Curve:
     price_year: int | None = None
     include_installation: bool = True
     include_tax: bool = False
+    origin: str = ""
+
+    @property
+    def ref(self) -> FunctionRef:
+        """Identity of the curve: data origin and function key."""
+        return FunctionRef(self.origin, self.key)
+
+
+def _origins(
+    functions: Sequence[CostFunction], origins: Sequence[str] | None
+) -> list[str]:
+    """One origin name per function; empty names if none are given."""
+    if origins is None:
+        return [""] * len(functions)
+    names = [str(origin) for origin in origins]
+    if len(names) != len(functions):
+        raise ValueError(
+            f"origins needs one entry per function: got {len(names)} for "
+            f"{len(functions)} functions."
+        )
+    return names
+
+
+def _named(function: CostFunction, origin: str) -> str:
+    """Name of a function for a note, with its origin if it has one."""
+    return f"'{function.name}' [{origin}]" if origin else f"'{function.name}'"
 
 
 def size_grid(size_min: float, size_max: float, n_points: int) -> np.ndarray:
@@ -289,7 +319,7 @@ def _window(function: CostFunction, settings: CurveSettings) -> tuple[float, flo
     return float(low), float(high)
 
 
-def _curve(function: CostFunction, settings: CurveSettings) -> Curve:
+def _curve(function: CostFunction, settings: CurveSettings, origin: str = "") -> Curve:
     """Calculate the curve of one function."""
     low, high = _window(function, settings)
     form_support = _support_sizes(function.form, low, high)
@@ -350,11 +380,15 @@ def _curve(function: CostFunction, settings: CurveSettings) -> Curve:
         price_year=price_year,
         include_installation=settings.include_installation,
         include_tax=settings.include_tax and bool(function.tax_rate),
+        origin=origin,
     )
 
 
 def compute_curves(
-    functions: Iterable[CostFunction], settings: CurveSettings | None = None
+    functions: Iterable[CostFunction],
+    settings: CurveSettings | None = None,
+    *,
+    origins: Sequence[str] | None = None,
 ) -> tuple[list[Curve], list[str]]:
     """Calculate the curves of cost functions with one size unit.
 
@@ -366,30 +400,34 @@ def compute_curves(
 
     :param functions: Cost functions.
     :param settings: Settings; None uses the defaults.
+    :param origins: Name of the data origin of each function, in the order
+        of ``functions``; needed to tell functions with the same key apart.
     :return: The curves in the order of the functions, and notes for the
         user about functions that were left out.
+    :raises ValueError: If ``origins`` has another length than ``functions``.
     """
     settings = settings or CurveSettings()
     functions = list(functions)
+    names = _origins(functions, origins)
     unit = settings.size_unit or pick_size_unit(functions)
     curves = []
     notes = []
-    for function in functions:
+    for function, origin in zip(functions, names):
         if function.size_unit != unit:
             notes.append(
-                f"'{function.name}' is not shown: its size unit is "
+                f"{_named(function, origin)} is not shown: its size unit is "
                 f"{function.size_unit}, the plot uses {unit}."
             )
             continue
         low, high = _window(function, settings)
         if low > high:
             notes.append(
-                f"'{function.name}' is not shown: its size range "
+                f"{_named(function, origin)} is not shown: its size range "
                 f"({function.size_min:g} to {function.size_max:g} {unit}) is "
                 "outside the chosen sizes."
             )
             continue
-        curves.append(_curve(function, settings))
+        curves.append(_curve(function, settings, origin))
     return curves, notes
 
 
@@ -397,21 +435,28 @@ def probe(
     functions: Iterable[CostFunction],
     size: float,
     settings: CurveSettings | None = None,
+    *,
+    origins: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Cost of several functions at one size.
 
     :param functions: Cost functions; each is evaluated in its own size unit.
     :param size: Size in the size unit of each function (> 0).
     :param settings: Settings; the size grid entries are ignored.
-    :return: One row per function with the columns ``technology``,
-        ``source``, ``investment_year``, ``size``, ``size_unit``,
-        ``specific``, ``absolute``, ``specific_low``, ``specific_high``,
+    :param origins: Name of the data origin of each function, in the order
+        of ``functions``.
+    :return: One row per function with the columns ``origin`` (empty
+        without ``origins``), ``technology``, ``source``,
+        ``investment_year``, ``size``, ``size_unit``, ``specific``,
+        ``absolute``, ``specific_low``, ``specific_high``,
         ``fixed_om_specific`` and ``extrapolated`` (True outside the size
         range); cost at target-year prices, missing values as NaN.
+    :raises ValueError: If ``origins`` has another length than ``functions``.
     """
     settings = settings or CurveSettings()
+    functions = list(functions)
     rows = []
-    for function in functions:
+    for function, origin in zip(functions, _origins(functions, origins)):
         factor = _price_factor(function, settings)
         sizes = np.array([float(size)])
         flags = {
@@ -439,6 +484,7 @@ def probe(
         value = float(specific[0]) * factor
         rows.append(
             {
+                "origin": origin,
                 "technology": function.technology,
                 "source": function.source,
                 "investment_year": function.investment_year,
@@ -456,6 +502,7 @@ def probe(
 
 
 PROBE_COLUMNS = [
+    "origin",
     "technology",
     "source",
     "investment_year",
@@ -470,6 +517,7 @@ PROBE_COLUMNS = [
 ]
 
 FRAME_COLUMNS = [
+    "origin",
     "technology",
     "source",
     "investment_year",
@@ -488,9 +536,10 @@ def curves_to_frame(curves: Sequence[Curve]) -> pd.DataFrame:
     """Long table of curves, e.g. for a CSV file.
 
     :param curves: Curves from :func:`compute_curves`.
-    :return: One row per function and size with the columns ``technology``,
-        ``source``, ``investment_year``, ``size``, ``size_unit``,
-        ``specific``, ``absolute``, ``specific_low``, ``specific_high``,
+    :return: One row per function and size with the columns ``origin``
+        (empty for curves without one), ``technology``, ``source``,
+        ``investment_year``, ``size``, ``size_unit``, ``specific``,
+        ``absolute``, ``specific_low``, ``specific_high``,
         ``fixed_om_specific`` and ``in_range``; missing values as NaN.
     """
     frames = []
@@ -500,6 +549,7 @@ def curves_to_frame(curves: Sequence[Curve]) -> pd.DataFrame:
         frames.append(
             pd.DataFrame(
                 {
+                    "origin": curve.origin,
                     "technology": curve.key.technology,
                     "source": curve.key.source,
                     "investment_year": curve.key.investment_year,

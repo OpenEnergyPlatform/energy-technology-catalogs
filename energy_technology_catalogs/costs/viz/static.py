@@ -30,7 +30,7 @@ import json
 import logging
 import math
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import replace
 from importlib.resources import files
 from pathlib import Path
@@ -38,7 +38,7 @@ from typing import Any
 
 from energy_technology_catalogs.costs.core import CostFunction
 from energy_technology_catalogs.costs.inflation import PriceIndex
-from energy_technology_catalogs.costs.viz.colors import assign_styles
+from energy_technology_catalogs.costs.viz.colors import style_sequence
 from energy_technology_catalogs.costs.viz.curves import (
     CurveSettings,
     _uncertain,
@@ -78,6 +78,10 @@ _PAGE = """<!DOCTYPE html>
   <section class="etc-pane etc-pane--controls" aria-label="Selection and settings">
     <div class="etc-pane-body">
       <div class="etc-form">
+        <label class="etc-field etc-field--12" id="etc-origin-field" hidden>
+          <span class="etc-label">Data origin</span>
+          <select class="etc-select" id="etc-origin"></select>
+        </label>
         <label class="etc-field etc-field--12">
           <span class="etc-label">Technology type</span>
           <select class="etc-select" id="etc-type"></select>
@@ -125,6 +129,10 @@ _PAGE = """<!DOCTYPE html>
         <label class="etc-check">
           <input type="checkbox" id="etc-log-y">
           <span>Log cost axis</span>
+        </label>
+        <label class="etc-check">
+          <input type="checkbox" id="etc-minor-grid">
+          <span>Minor gridlines</span>
         </label>
       </div>
       <button type="button" class="etc-button" id="etc-reset">Reset selection</button>
@@ -211,6 +219,8 @@ def _record(
     function: CostFunction,
     style: Mapping[str, str],
     settings: CurveSettings,
+    origin: str = "",
+    show_origin: bool = False,
 ) -> dict[str, Any]:
     """Payload entry of one function."""
     own = replace(
@@ -236,7 +246,9 @@ def _record(
         "technology": function.technology,
         "source": function.source,
         "investment_year": function.investment_year,
-        "label": str(function.key),
+        "label": f"{function.key} [{origin}]" if show_origin else str(function.key),
+        "origin": origin,
+        "origin_label": origin or "(none)",
         "technology_type": function.technology_type.name,
         "technology_type_label": function.technology_type.label(),
         "size_unit": function.size_unit,
@@ -277,6 +289,7 @@ def static_payload(
     *,
     price_index: PriceIndex | None = None,
     attribution: Mapping[str, str] | None = None,
+    origins: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Data of the static explorer page.
 
@@ -289,8 +302,12 @@ def static_payload(
         ``settings.price_index`` or ``PriceIndex.default()``.
     :param attribution: ``title``, ``license``, ``attribution`` and ``url``
         of the data, shown in the footer; None shows none.
+    :param origins: Display text of the data origin of each function, in
+        the order of ``functions``. With more than one distinct origin the
+        page offers a filter by origin and the labels name the origin, so
+        that functions with the same key can be compared.
     :return: JSON-compatible dict with ``functions`` (one entry per
-        function with identity, ``label``, ``currency`` symbol,
+        function with identity, ``label``, ``origin``, ``currency`` symbol,
         ``price_year``, ``tax_rate``, style, ``sizes``, the specific cost
         including tax with and without installation in currency per size
         unit at prices of the price year, ``band`` multipliers or None,
@@ -298,15 +315,30 @@ def static_payload(
         ``support_sizes``), ``price_index`` (level by year as text,
         100 in the first year), ``defaults`` (initial control state),
         ``quantiles``, ``attribution`` and ``generated`` (ISO date).
+    :raises ValueError: If ``origins`` has another length than ``functions``.
     """
     settings = settings or CurveSettings()
     functions = list(functions)
+    if origins is not None and len(origins) != len(functions):
+        raise ValueError(
+            f"origins needs one entry per function: got {len(origins)} for "
+            f"{len(functions)} functions."
+        )
+    names = [""] * len(functions) if origins is None else [str(o) for o in origins]
+    several = len(set(names)) > 1
+    if several and "" in names:
+        raise ValueError(
+            "origins must not hold an empty text next to other origins: the "
+            "page could not filter by it."
+        )
     index = price_index or settings.price_index or PriceIndex.default()
-    styles = assign_styles(functions)
+    styles = style_sequence(functions)
     return {
         "functions": [
-            _record(position, function, styles[function.key], settings)
-            for position, function in enumerate(functions)
+            _record(position, function, style, settings, name, several)
+            for position, (function, style, name) in enumerate(
+                zip(functions, styles, names)
+            )
         ],
         "price_index": _levels(functions, index, settings.target_year),
         "defaults": {
@@ -317,6 +349,7 @@ def static_payload(
             "show_uncertainty": settings.show_uncertainty,
             "log_x": True,
             "log_y": False,
+            "minor_grid": False,
         },
         "quantiles": [float(level) for level in settings.quantiles],
         "attribution": None if attribution is None else dict(attribution),
@@ -379,6 +412,7 @@ def write_static_explorer(
     workbook_href: str | None = None,
     attribution: Mapping[str, str] | None = None,
     price_index: PriceIndex | None = None,
+    origins: Sequence[str] | None = None,
 ) -> Path:
     """Write the static explorer of cost functions to an HTML file.
 
@@ -395,12 +429,18 @@ def write_static_explorer(
         of the data, shown in the footer, e.g. from
         ``sources.catalog_attribution``; None shows none.
     :param price_index: See :func:`static_payload`.
+    :param origins: See :func:`static_payload`.
     :return: The path of the written file.
-    :raises ValueError: For another ``include_plotlyjs`` value.
+    :raises ValueError: For another ``include_plotlyjs`` value or
+        ``origins`` of another length than ``functions``.
     """
     plotly = _plotly_script(include_plotlyjs)
     payload = static_payload(
-        functions, settings, price_index=price_index, attribution=attribution
+        functions,
+        settings,
+        price_index=price_index,
+        attribution=attribution,
+        origins=origins,
     )
     count = len(payload["functions"])
     status = (

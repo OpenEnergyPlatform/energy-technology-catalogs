@@ -280,7 +280,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=1.24" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "pandas", specifier = ">=2.0" },
-    { name = "plotly", marker = "extra == 'viz'", specifier = ">=6" },
+    { name = "plotly", marker = "extra == 'viz'", specifier = ">=6.3" },
     { name = "requests", specifier = ">=2.28" },
     { name = "scipy", specifier = ">=1.10" },
 ]

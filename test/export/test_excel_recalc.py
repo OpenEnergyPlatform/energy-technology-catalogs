@@ -26,6 +26,7 @@ from energy_technology_catalogs.costs import (
     CostFunction,
     OutputUncertaintyMode,
     PiecewiseLinear,
+    PowerLaw,
     UncertainCostFunction,
 )
 from energy_technology_catalogs.costs.export import export_workbook
@@ -342,3 +343,19 @@ def test_guards_give_na(evaluate, power_fn, area_fn, index):
         assert row["low_specific"] == "#N/A"
         assert row["high_absolute"] == "#N/A"
         assert is_number(row["cost_specific"])
+
+
+def test_two_origins_recalculate(evaluate, power_fn, index):
+    twin = dataclasses.replace(power_fn, form=PowerLaw(0.0, 4200.0, -0.3))
+    assert twin.key == power_fn.key
+    options = {
+        "sizes_per_function": 5,
+        "price_index": index,
+        "origins": ["A", "B"],
+    }
+    (rows,) = evaluate([([power_fn, twin], options, {}, {})])
+    first, second = blocks(rows, 2)
+    assert {row["name"] for row in first} == {f"{power_fn.name} [A]"}
+    assert {row["name"] for row in second} == {f"{power_fn.name} [B]"}
+    check_cost(power_fn, first, 1.0)
+    check_cost(twin, second, 1.0)
