@@ -11,6 +11,7 @@ mkdocs
 mkdocs-material
 mkdocstrings
 mkdocstrings-python-legacy
+nbformat
 numpy
 openpyxl
 pandas
