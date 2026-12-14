@@ -125,3 +125,83 @@ def registry(power_fn, absolute_fn, area_fn, all_kinds) -> CostFunctionRegistry:
     result = CostFunctionRegistry()
     result.extend([power_fn, absolute_fn, area_fn, *all_kinds])
     return result
+
+
+OEP = "kww_technikkatalog:oep"
+SNAPSHOT = "kww_technikkatalog:snapshot"
+INVENTED_ATTRIBUTION = {
+    "title": "Invented catalog",
+    "license": "CC0-1.0",
+    "attribution": "Invented data",
+    "url": "https://example.org/table",
+}
+
+
+def two_catalogs() -> dict[str, CostFunctionRegistry]:
+    """Two dummy catalog readings that differ in one function.
+
+    Both hold ``test_chp`` (equal) and ``test_store`` (another coefficient in
+    the snapshot); only the OEP reading holds ``test_grid``.
+    """
+    oep, snapshot = CostFunctionRegistry(), CostFunctionRegistry()
+    chp = make_function(technology="test_chp", source="catalog X")
+    oep.add(chp)
+    snapshot.add(chp)
+    oep.add(make_function(technology="test_store", source="catalog X"))
+    snapshot.add(
+        make_function(
+            technology="test_store",
+            source="catalog X",
+            form=PowerLaw(0.0, 2600.0, -0.25),
+        )
+    )
+    oep.add(make_function(technology="test_grid", source="catalog X"))
+    return {OEP: oep, SNAPSHOT: snapshot}
+
+
+def fake_load_origin(registries, failed=(), calls=None):
+    """Replacement of ``state.load_origin`` serving dummy catalog origins.
+
+    :param registries: Registry by origin name.
+    :param failed: Origin names that fail to load.
+    :param calls: List the requested names are appended to.
+    """
+    from energy_technology_catalogs.costs import OriginInfo
+    from energy_technology_catalogs.costs.viz.explorer import state
+
+    def load(name):
+        if calls is not None:
+            calls.append(name)
+        label = state.catalog_label(name)
+        if name in failed or name not in registries:
+            info = OriginInfo(
+                name,
+                label,
+                "catalog",
+                attribution=INVENTED_ATTRIBUTION,
+                message="Loading failed: OEP unavailable: offline",
+                failed=True,
+            )
+            return info, CostFunctionRegistry()
+        registry = registries[name]
+        info = OriginInfo(
+            name,
+            label,
+            "catalog",
+            attribution=INVENTED_ATTRIBUTION,
+            n_issues=1,
+            message=f"Loaded {len(registry)} cost functions (conversion notes: 1).",
+        )
+        return info, registry
+
+    return load
+
+
+@pytest.fixture
+def catalogs(monkeypatch) -> dict[str, CostFunctionRegistry]:
+    """Two dummy catalog origins served by a replaced ``state.load_origin``."""
+    from energy_technology_catalogs.costs.viz.explorer import state
+
+    registries = two_catalogs()
+    monkeypatch.setattr(state, "load_origin", fake_load_origin(registries))
+    return registries

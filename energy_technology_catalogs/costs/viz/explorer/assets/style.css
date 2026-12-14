@@ -67,9 +67,15 @@ body {
 /* ------------------------------------------------------------ page grid */
 
 .etc-app {
+  /* pane sizes; resize.js overrides them while the user drags a border */
+  --etc-controls-width: 384px;
+  /* 296px in a window of 800px or higher; a lower window takes the
+     difference from the table pane first, so the plot keeps its height */
+  --etc-details-height: clamp(160px, calc(100vh - 504px), 296px);
+
   display: grid;
-  grid-template-columns: 384px minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) 296px auto;
+  grid-template-columns: var(--etc-controls-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) var(--etc-details-height) auto;
   grid-template-areas:
     "header header"
     "controls plot"
@@ -190,7 +196,10 @@ body {
   flex-direction: column;
   gap: calc(1.5 * var(--etc-unit));
   padding: calc(1.5 * var(--etc-unit));
-  overflow: hidden;
+  /* content fits at the default pane sizes; in a pane the user made smaller
+     the panel scrolls, the page does not */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .etc-tab-panel[hidden] {
@@ -468,10 +477,13 @@ body {
   width: 360px;
 }
 
+/* The graph is refitted a moment after its box changes size (window,
+   dragged pane border); until then it is clipped, so the page never scrolls. */
 .etc-plot {
   flex: 1 1 auto;
   min-height: 0;
   padding: var(--etc-unit);
+  overflow: hidden;
 }
 
 .etc-plot > * {
@@ -485,6 +497,7 @@ body {
   min-height: 120px;
   border: 1px solid var(--etc-border);
   border-radius: var(--etc-radius);
+  overflow: hidden;
 }
 
 .etc-preview > * {
@@ -494,9 +507,60 @@ body {
 
 /* ------------------------------------------------------------ breakpoints */
 
+/* Handles in the gaps of the page grid; resize.js moves the borders. */
+.etc-split {
+  position: relative;
+  z-index: 2;
+  touch-action: none;
+}
+
+.etc-split--controls {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  justify-self: start;
+  width: var(--etc-unit);
+  margin-left: calc(-1 * var(--etc-unit));
+  cursor: col-resize;
+}
+
+.etc-split--details {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+  height: var(--etc-unit);
+  margin-top: calc(-1 * var(--etc-unit));
+  cursor: row-resize;
+}
+
+.etc-split::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: transparent;
+}
+
+.etc-split--controls::after {
+  width: 2px;
+}
+
+.etc-split--details::after {
+  height: 2px;
+}
+
+.etc-split:focus-visible {
+  outline: none;
+}
+
+.etc-split:hover::after,
+.etc-split:focus-visible::after,
+.etc-split--active::after {
+  background: var(--etc-primary);
+}
+
 @media (max-width: 1100px) {
   .etc-app {
-    grid-template-columns: 320px minmax(0, 1fr);
+    --etc-controls-width: 320px;
   }
 
   .etc-plot-bar .etc-segments {
@@ -514,6 +578,10 @@ body {
     grid-template-rows: auto 360px 420px 296px auto;
     grid-template-areas: "header" "controls" "plot" "details" "footer";
     height: auto;
+  }
+
+  .etc-split {
+    display: none;
   }
 }
 
@@ -549,6 +617,15 @@ body {
 .etc-form--fill > .etc-field {
   height: 100%;
   min-height: 0;
+}
+
+/* A column of fields that scrolls when its pane was made smaller; the
+   padding keeps the focus outlines of its controls inside the scroll box. */
+.etc-form--fill > .etc-field--scroll {
+  margin: -3px;
+  padding: 3px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .etc-note--pad {
@@ -593,7 +670,8 @@ body {
   outline-offset: 1px;
 }
 
-/* Selection rows: technology on its own line, then source, year, count. */
+/* Selection rows: technology with count and "Remove", then origin, source
+   and year. */
 .etc-row {
   padding: var(--etc-unit);
   border-bottom: 1px solid var(--etc-border);
@@ -630,6 +708,52 @@ body {
   display: flex;
   align-items: center;
   gap: var(--etc-unit);
+}
+
+/* Origins on the data tab: label, counts and "Remove" on one line, the
+   state text below; labels wrap, as they differ only at their end. */
+.etc-table--origins {
+  table-layout: fixed;
+}
+
+.etc-table--origins th:nth-child(2) {
+  width: 72px;
+}
+
+.etc-table--origins th:nth-child(3) {
+  width: 56px;
+}
+
+.etc-table--origins th:nth-child(4) {
+  width: 64px;
+}
+
+.etc-table--origins .etc-origin td {
+  border-bottom: 0;
+}
+
+.etc-table--origins .etc-origin td:first-child,
+.etc-table--origins .etc-origin-state td {
+  height: auto;
+  max-width: none;
+  padding-bottom: calc(0.5 * var(--etc-unit));
+  white-space: normal;
+}
+
+/* A cell whose text wraps in a narrow column, e.g. the origin in the curve
+   style table. */
+.etc-table td.etc-cell-wrap {
+  min-width: 120px;
+  max-width: 200px;
+  white-space: normal;
+}
+
+/* A checklist with one option per line, e.g. the catalog origins. */
+.etc-check--list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(0.5 * var(--etc-unit));
+  height: auto;
 }
 
 .etc-row-end .etc-note {

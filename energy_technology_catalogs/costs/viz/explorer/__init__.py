@@ -8,7 +8,8 @@ SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://gi
 SPDX-License-Identifier: MIT
 
 Ported from the Uni Kassel cost function module v3.0.0 and extended by
-fixed operation and maintenance cost, fitting, calibration and exports.
+fixed operation and maintenance cost, several data origins, fitting,
+calibration and exports.
 """
 
 from __future__ import annotations
@@ -29,34 +30,34 @@ def create_app(
 ) -> Dash:
     """Build the explorer app.
 
-    The app keeps no state of its own: the selection, the settings and the
-    functions a user adds live in the browser session, the catalog is
-    loaded once per process and only read.
+    The app keeps no state of its own: the selection, the settings, the
+    ticked catalog origins and the functions a user adds live in the
+    browser session; each catalog origin is loaded once per process and
+    only read. Several origins can be loaded side by side and compared.
 
-    :param registry: Cost functions to explore instead of a catalog; they
-        are offered as the source "Functions passed to the app". None
-        starts with the catalog of ``source``.
-    :param source: Catalog source selected at the start: ``"auto"`` (the
-        Open Energy Platform, the packaged snapshot if it is unavailable),
-        ``"oep"``, ``"snapshot"`` or ``"none"``. Ignored with ``registry``.
+    :param registry: Cost functions to explore; they form the origin
+        "Functions passed to the app" and no catalog origin is ticked at the
+        start (the user may tick them on the data tab). None starts with
+        the catalog origins of ``source``.
+    :param source: Catalog origin ticked at the start: ``"auto"`` (the
+        Open Energy Platform, the packaged snapshot if it is unavailable;
+        decided when the app is built), ``"oep"``, ``"snapshot"`` or
+        ``"none"``. Ignored with ``registry``.
     :return: Dash app; start it with ``app.run()``. It binds to
         ``127.0.0.1`` unless a host is passed.
     :raises ValueError: For an unknown ``source``.
     """
-    if source not in state.CATALOG_SOURCES:
+    if source not in state.SOURCE_CHOICES:
         raise ValueError(
-            f"source must be one of {', '.join(state.CATALOG_SOURCES)}, got {source!r}."
+            f"source must be one of {', '.join(state.SOURCE_CHOICES)}, got {source!r}."
         )
-    sources = list(state.CATALOG_SOURCES)
-    if registry is not None:
-        sources.insert(0, layout.GIVEN)
-        source = layout.GIVEN
+    origins = [] if registry is not None else state.default_origins(source)
     app = Dash(
         __name__,
         assets_folder=str(Path(__file__).parent / "assets"),
         title="Cost function explorer",
         update_title=None,
     )
-    app.layout = layout.build_layout(sources, source)
+    app.layout = layout.build_layout(origins)
     callbacks.register(app, registry)
     return app

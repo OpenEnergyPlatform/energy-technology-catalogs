@@ -22,10 +22,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--source",
-        choices=state.CATALOG_SOURCES,
+        choices=state.SOURCE_CHOICES,
         default="auto",
-        help="catalog data: the Open Energy Platform with the packaged "
-        "snapshot as fallback (auto), one of the two, or none",
+        help="catalog data ticked at the start: the Open Energy Platform "
+        "with the packaged snapshot as fallback (auto), one of the two, or none",
     )
     parser.add_argument("--host", default="127.0.0.1", help="address to bind to")
     parser.add_argument("--port", type=int, default=8050, help="port of the server")

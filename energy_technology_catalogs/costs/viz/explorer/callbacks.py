@@ -4,12 +4,18 @@ Every callback reads its inputs, calls functions of ``state``, ``costs.viz``
 or ``costs.export`` and returns component properties; no cost is computed
 here. One callback owns each output. The stores ``rows``, ``styles``,
 ``extra`` and the stored controls are also written when a session file is
-loaded (``allow_duplicate``).
+loaded (``allow_duplicate``); the session sets the origin checklist, whose
+callback owns the store ``origins``.
+
+Each request builds the collection of the session from the ticked catalog
+origins (store ``origins``), the registry passed to the app and the added
+functions (store ``extra``), see ``state.build_collection``.
 
 Callbacks of components that are inserted by another callback (selection
-rows, curve style rows) are idempotent: called with the values that are
-already stored they return ``no_update``, because the browser calls them
-again whenever the rows are drawn.
+rows, curve style rows, "Remove" buttons of origins) are idempotent or
+ignore the call of a drawn button: called with the values that are already
+stored they return ``no_update``, because the browser calls them again
+whenever the components are drawn.
 
 SPDX-FileCopyrightText: 2026 energy-technology-catalogs contributors <https://github.com/OpenEnergyPlatform/energy-technology-catalogs>
 SPDX-License-Identifier: MIT
@@ -26,12 +32,17 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeAlias
 
 import pandas as pd
 from dash import ALL, Dash, Input, Output, State, ctx, dcc, html, no_update
 
-from energy_technology_catalogs.costs import CostFunction, CostFunctionRegistry
+from energy_technology_catalogs.costs import (
+    CostFunction,
+    CostFunctionCollection,
+    CostFunctionRegistry,
+    FunctionRef,
+)
 from energy_technology_catalogs.costs.viz import (
     build_figure,
     compute_curves,
@@ -47,6 +58,8 @@ MISSING = "–"
 PRICE_PREVIEW_YEARS = 5
 """Years shown before the first price year in the price index preview."""
 
+Items: TypeAlias = Sequence[tuple[FunctionRef, CostFunction]]
+
 
 # ----------------------------------------------------------------------
 # Plain functions (tested without a browser)
@@ -54,7 +67,7 @@ PRICE_PREVIEW_YEARS = 5
 
 
 def render(
-    registry: CostFunctionRegistry,
+    collection: CostFunctionCollection,
     rows: Sequence[Mapping[str, Any]] | None,
     values: Mapping[str, Any],
     styles: Mapping[str, Mapping[str, Any]] | None = None,
@@ -62,31 +75,42 @@ def render(
 ) -> dict[str, Any]:
     """Everything the screen shows for a selection and the control values.
 
-    :param registry: Functions to choose from.
+    :param collection: Functions to choose from, by origin.
     :param rows: Selection rows.
     :param values: Control values by id of ``state.CONTROLS`` as the
         components hold them.
-    :param styles: Curve style overrides.
+    :param styles: Curve style overrides; those of functions that are not
+        in ``collection`` are ignored.
     :param file_rates: Rates of an uploaded price index.
-    :return: Dict with ``functions`` (selected), ``curves`` (plotted),
-        ``figure``, ``curve_settings``, ``plot_settings``, ``units``
-        (number of selected functions by size unit), ``notes`` (functions
-        not shown), ``messages`` (rejected control values) and the texts
-        ``plot_note`` and ``band_note``.
+    :return: Dict with ``items`` (selected references and functions),
+        ``refs``, ``functions``, ``labels`` (display text by origin name),
+        ``several_origins`` (the selection spans more than one origin),
+        ``curves`` (plotted), ``figure``, ``curve_settings``,
+        ``plot_settings``, ``units`` (number of selected functions by size
+        unit), ``notes`` (functions not shown), ``messages`` (rejected
+        control values) and the texts ``plot_note`` and ``band_note``.
     """
-    functions = state.selected_functions(registry, rows or [])
+    items = state.selected_functions(collection, rows or [])
+    refs = [ref for ref, _ in items]
+    functions = [function for _, function in items]
+    names = [ref.origin for ref in refs]
+    labels = state.origin_labels(collection)
     curve_settings, plot_settings, messages = state.settings_from_controls(
-        values, file_rates, styles
+        values, file_rates, styles, collection.refs()
     )
     units = Counter(function.size_unit for function in functions)
     if curve_settings.size_unit not in units:
         curve_settings = replace(curve_settings, size_unit=None)
     try:
-        curves, notes = compute_curves(functions, curve_settings)
+        curves, notes = compute_curves(functions, curve_settings, origins=names)
     except ValueError as error:
         curves, notes = [], []
         messages.append(f"The curves could not be computed: {error}")
-    plot_settings = replace(plot_settings, legend_fields=legend_fields(functions))
+    plot_settings = replace(
+        plot_settings,
+        legend_fields=legend_fields(functions, names),
+        origin_labels=labels,
+    )
     figure = build_figure(curves, plot_settings)
     unit = curves[0].size_unit if curves else ""
     figure.update_layout(uirevision=f"{plot_settings.quantity}|{unit}", autosize=True)
@@ -120,7 +144,11 @@ def render(
         f"{with_band} of {len(curves)} plotted."
     )
     return {
+        "items": items,
+        "refs": refs,
         "functions": functions,
+        "labels": labels,
+        "several_origins": len(set(names)) > 1,
         "curves": curves,
         "figure": figure,
         "curve_settings": curve_settings,
@@ -156,13 +184,18 @@ def _no_tax_rate_message(without: int, shown: int) -> str:
     )
 
 
-def legend_fields(functions: Sequence[CostFunction]) -> tuple[str, ...]:
-    """Key fields that tell the selected functions apart in the legend.
+def legend_fields(
+    functions: Sequence[CostFunction], origins: Sequence[str] = ()
+) -> tuple[str, ...]:
+    """Fields that tell the selected functions apart in the legend.
 
     :param functions: Selected functions.
+    :param origins: Origin name of each function.
     :return: The fields of technology, source and investment year whose
-        value differs between the functions; technology and year if none
-        differs (one function).
+        value differs between the functions, followed by ``"origin"`` if
+        the functions come from more than one origin; technology and year
+        if nothing differs (one function), technology and origin if only the
+        origin differs.
     """
     fields = ("technology", "source", "investment_year")
     varying = tuple(
@@ -170,11 +203,13 @@ def legend_fields(functions: Sequence[CostFunction]) -> tuple[str, ...]:
         for field in fields
         if len({getattr(function, field) for function in functions}) > 1
     )
+    if len(set(origins)) > 1:
+        return (*(varying or ("technology",)), "origin")
     return varying or ("technology", "investment_year")
 
 
 def update_rows(
-    registry: CostFunctionRegistry,
+    collection: CostFunctionCollection,
     rows: Sequence[Mapping[str, Any]] | None,
     fields: Sequence[tuple[Mapping[str, Any], Any]],
     actions: Sequence[Any] = (),
@@ -183,7 +218,7 @@ def update_rows(
 ) -> list[dict] | None:
     """Selection rows after an edit, or None if nothing changed.
 
-    :param registry: Functions to choose from.
+    :param collection: Functions to choose from.
     :param rows: Stored rows.
     :param fields: Id (``index``, ``field``) and value of every dropdown of
         the rendered rows.
@@ -191,10 +226,12 @@ def update_rows(
         ``"add-type"``, ``"remove-all"``, ``{"type": "row-remove", "index":
         i}`` or ``"added"`` (a function was fitted or calibrated).
     :param type_choice: Technology type of "Add type".
-    :param added: ``{"key": [technology, source, year]}`` of the function
-        to select for ``"added"``.
+    :param added: ``{"ref": [origin, technology, source, year]}`` of the
+        function to select for ``"added"``.
     :return: New rows, or None if they equal ``rows`` (the callback then
         returns ``no_update``; the browser calls it for every drawn row).
+        Values that are no longer among the options (e.g. of a removed
+        origin) are dropped.
     """
     old = [dict(row) for row in rows or [state.empty_row()]]
     new = [dict(row) for row in old]
@@ -211,31 +248,33 @@ def update_rows(
             row = {**state.empty_row(), "technology_type": type_choice}
             blank = len(new) == 1 and new[0] == state.empty_row()
             new = [row] if blank else state.add_row(new, row)
-        elif action == "added" and added and added.get("key"):
-            key = state.key_from_list(added["key"])
-            if key not in state.resolve_selection(registry, new):
+        elif action == "added" and added and added.get("ref"):
+            ref = state.ref_from_list(added["ref"])
+            if ref not in state.resolve_selection(collection, new):
                 row = {
                     **state.empty_row(),
-                    "technology": key.technology,
-                    "source": key.source,
-                    "investment_year": key.investment_year,
+                    "technology": ref.key.technology,
+                    "origin": ref.origin,
+                    "source": ref.key.source,
+                    "investment_year": ref.key.investment_year,
                 }
                 blank = len(new) == 1 and new[0] == state.empty_row()
                 new = [row] if blank else state.add_row(new, row)
         elif isinstance(action, Mapping) and action.get("type") == "row-remove":
             new = state.remove_row(new, int(action["index"]))
-    new = [state.clean_row(registry, row) for row in new]
+    new = [state.clean_row(collection, row) for row in new]
     return None if new == old else new
 
 
 def update_styles(
-    functions: Sequence[CostFunction],
+    items: Items,
     overrides: Mapping[str, Mapping[str, Any]] | None,
     fields: Sequence[tuple[Mapping[str, Any], Any]],
 ) -> dict | None:
     """Curve style overrides after an edit in the table, or None.
 
-    :param functions: Selected functions in the order of the table rows.
+    :param items: Selected references and functions in the order of the
+        table rows.
     :param overrides: Stored overrides.
     :param fields: Id (``row``, ``field``) and value of every control of the
         rendered table.
@@ -243,7 +282,7 @@ def update_styles(
     """
     old = {name: dict(style) for name, style in (overrides or {}).items()}
     new = old
-    current = state.style_table(functions, old)
+    current = state.style_table(items, old)
     for ident, value in fields:
         row, field = ident["row"], ident["field"]
         if not 0 <= row < len(current):
@@ -260,7 +299,7 @@ def update_styles(
             value = (value or "").strip()
         if value == shown[field]:
             continue
-        new = state.apply_style_edit(new, shown["key"], field, value)
+        new = state.apply_style_edit(new, shown["ref"], field, value)
     return None if new == old else new
 
 
@@ -328,14 +367,14 @@ def _first(value: Any) -> Any:
 
 
 def selection_rows(
-    registry: CostFunctionRegistry, rows: Sequence[Mapping[str, Any]]
+    collection: CostFunctionCollection, rows: Sequence[Mapping[str, Any]]
 ) -> list[Any]:
-    """Selection rows: technology, then source, year, the count, "Remove"."""
+    """Selection rows: technology, count and "Remove"; origin, source, year."""
     result = []
     for index, row in enumerate(rows):
-        row = state.clean_row(registry, row)
-        options = state.row_options(registry, row)
-        found = len(state.resolve_selection(registry, [row]))
+        row = state.clean_row(collection, row)
+        options = state.row_options(collection, row)
+        found = len(state.resolve_selection(collection, [row]))
         type_value = _first(row.get("technology_type"))
         all_of = "Technology"
         if type_value:
@@ -343,12 +382,13 @@ def selection_rows(
             all_of = f"All: {labels.get(type_value, type_value)}"
         placeholders = {
             "technology": all_of,
+            "origin": "All origins",
             "source": "All sources",
-            "investment_year": "All",
+            "investment_year": "All years",
         }
-        spans = {"technology": 12, "source": 4, "investment_year": 4}
-        cells = [
-            html.Div(
+
+        def dropdown(field: str, span: int, index: int = index, row: Any = row) -> Any:
+            return html.Div(
                 dcc.Dropdown(
                     id={"type": "row-field", "field": field, "index": index},
                     options=options[field],
@@ -356,11 +396,11 @@ def selection_rows(
                     placeholder=placeholders[field],
                     className="etc-dropdown",
                 ),
-                className=f"etc-field etc-field--{spans[field]}",
+                className=f"etc-field etc-field--{span}",
             )
-            for field in placeholders
-        ]
-        cells.append(
+
+        cells = [
+            dropdown("technology", 8),
             html.Div(
                 [
                     html.Span(f"{found} found", className="etc-note"),
@@ -372,22 +412,32 @@ def selection_rows(
                     ),
                 ],
                 className="etc-field etc-field--4 etc-row-end",
-            )
-        )
+            ),
+            dropdown("origin", 4),
+            dropdown("source", 4),
+            dropdown("investment_year", 4),
+        ]
         result.append(html.Div(cells, className="etc-form etc-row"))
     return result
 
 
 def style_rows(
-    functions: Sequence[CostFunction], overrides: Mapping[str, Mapping[str, Any]]
+    items: Items,
+    overrides: Mapping[str, Mapping[str, Any]],
+    origin_labels: Mapping[str, str] | None = None,
 ) -> Any:
-    """Curve style table: one row of controls per selected function."""
-    rows = state.style_table(functions, overrides)
+    """Curve style table: one row of controls per selected function.
+
+    A first column names the origin when the functions come from more than
+    one origin.
+    """
+    rows = state.style_table(items, overrides, origin_labels)
     if not rows:
         return html.P(
             "Select functions to edit their curve styles.",
             className="etc-note etc-note--pad",
         )
+    several = len({ref.origin for ref, _ in items}) > 1
     dashes = [{"label": name, "value": name} for name in state.DASH_NAMES]
     body = []
     for index, row in enumerate(rows):
@@ -395,9 +445,15 @@ def style_rows(
         def ident(field: str, index: int = index) -> dict[str, Any]:
             return {"type": "style", "field": field, "row": index}
 
+        origin = (
+            [html.Td(row["origin"], title=row["origin"], className="etc-cell-wrap")]
+            if several
+            else []
+        )
         body.append(
             html.Tr(
                 [
+                    *origin,
                     html.Td(
                         [
                             html.Span(
@@ -454,16 +510,11 @@ def style_rows(
                 ]
             )
         )
+    heads = ["Curve", "Legend label", "Colour (#rrggbb)", "Line", "Width in px"]
     head = html.Thead(
         html.Tr(
-            [
-                html.Th("Curve"),
-                html.Th("Legend label"),
-                html.Th("Colour (#rrggbb)"),
-                html.Th("Line"),
-                html.Th("Width in px"),
-                html.Th("Shown"),
-            ]
+            [html.Th(text) for text in (["Origin"] if several else []) + heads]
+            + [html.Th("Shown")]
         )
     )
     return html.Table(
@@ -476,29 +527,174 @@ def static_html(
     functions: Sequence[CostFunction],
     curve_settings: Any,
     attribution: Mapping[str, str] | None,
+    origins: Sequence[str] | None = None,
 ) -> str:
-    """Text of the static explorer page of the selected functions."""
+    """Text of the static explorer page of the selected functions.
+
+    :param functions: Selected functions.
+    :param curve_settings: Curve settings of the page.
+    :param attribution: Attribution of the data, or None.
+    :param origins: Display text of the origin of each function.
+    :return: HTML text.
+    """
     with tempfile.TemporaryDirectory() as folder:
         path = write_static_explorer(
             functions,
             Path(folder) / "explorer.html",
             settings=curve_settings,
             attribution=attribution,
+            origins=origins,
         )
         return path.read_text(encoding="utf-8")
 
 
-def footer_children(info: Mapping[str, Any]) -> list[Any]:
-    """Footer line: attribution of the catalog data, if any is loaded."""
-    attribution = info.get("attribution")
-    if not attribution:
+def _one_attribution(
+    attributions: Sequence[Mapping[str, str]],
+) -> Mapping[str, str] | None:
+    """One attribution for the static page from those of several origins."""
+    if not attributions:
+        return None
+    if len(attributions) == 1:
+        return attributions[0]
+    return {
+        "attribution": " ".join(state.attribution_text(a) for a in attributions),
+        "url": attributions[0].get("url", ""),
+    }
+
+
+def footer_children(attributions: Sequence[Mapping[str, str]]) -> list[Any]:
+    """Footer line: attribution of the data origins that hold functions."""
+    if not attributions:
         return ["No catalog data loaded."]
-    parts: list[Any] = [f"Data: {attribution.get('attribution', '')} "]
-    if attribution.get("license"):
-        parts.append(f"License: {attribution['license']}. ")
-    if attribution.get("url"):
-        parts.append(html.A("Data table", href=attribution["url"], target="_blank"))
+    parts: list[Any] = []
+    for attribution in attributions:
+        parts.append(f"Data: {attribution.get('attribution', '')} ")
+        if attribution.get("license"):
+            parts.append(f"License: {attribution['license']}. ")
+        if attribution.get("url"):
+            parts.append(html.A("Data table", href=attribution["url"], target="_blank"))
+            parts.append(" ")
+    if isinstance(parts[-1], str):
+        parts[-1] = parts[-1].rstrip() + " "
     return parts
+
+
+def footer_title(attributions: Sequence[Mapping[str, str]]) -> str:
+    """Full text of the footer for its ``title`` (the line may be cut)."""
+    if not attributions:
+        return "No catalog data loaded."
+    texts = []
+    for attribution in attributions:
+        text = f"Data: {state.attribution_text(attribution)}"
+        if attribution.get("url"):
+            text += f" {attribution['url']}"
+        texts.append(text)
+    return " ".join(texts)
+
+
+def origin_table(collection: CostFunctionCollection) -> Any:
+    """Table of the loaded origins with "Remove" for files and the session.
+
+    Each origin takes two lines: its label, number of functions, number of
+    conversion notes and "Remove"; below them the state text.
+    """
+    status = state.origin_status(collection)
+    if not status:
+        return html.P(
+            "No data loaded: tick a catalog, upload a file or fit a function.",
+            className="etc-note etc-note--pad",
+        )
+    head = html.Thead(
+        html.Tr(
+            [
+                html.Th("Origin"),
+                html.Th("Functions", className="etc-number"),
+                html.Th("Notes", className="etc-number", title="Conversion notes"),
+                html.Th(""),
+            ]
+        )
+    )
+    body = []
+    for row in status:
+        action: Any = ""
+        if row["kind"] in ("file", "session"):
+            action = html.Button(
+                "Remove",
+                id={"type": "origin-remove", "origin": row["name"]},
+                className="etc-button etc-button--plain",
+                type="button",
+            )
+        state_text = ("Not loaded: " if row["failed"] else "") + row["message"]
+        body.append(
+            html.Tr(
+                [
+                    html.Td(row["label"], title=row["label"]),
+                    html.Td(str(row["n_functions"]), className="etc-number"),
+                    html.Td(str(row["n_issues"]), className="etc-number"),
+                    html.Td(action),
+                ],
+                className="etc-origin",
+            )
+        )
+        body.append(
+            html.Tr(
+                html.Td(state_text, colSpan=4, className="etc-note"),
+                className="etc-origin-state",
+            )
+        )
+    return html.Table(
+        [head, html.Tbody(body)], className="etc-table etc-table--origins"
+    )
+
+
+def data_overview(collection: CostFunctionCollection) -> dict[str, Any]:
+    """Header status, footer, origin table and comparison note.
+
+    :param collection: Collection of the session.
+    :return: Dict with ``status`` (text), ``footer`` (children),
+        ``footer_title`` (text), ``table`` (component) and ``comparison``
+        (text).
+    """
+    found = state.attributions(collection)
+    return {
+        "status": state.status_text(collection),
+        "footer": footer_children(found),
+        "footer_title": footer_title(found),
+        "table": origin_table(collection),
+        "comparison": state.comparison_note(collection),
+    }
+
+
+def _refs(selected: Any) -> list[FunctionRef]:
+    """References of the store ``selected``; unreadable entries are skipped."""
+    refs = []
+    for value in selected or []:
+        try:
+            refs.append(state.ref_from_list(value))
+        except (TypeError, ValueError):
+            continue
+    return refs
+
+
+def _origin_texts(items: Items, labels: Mapping[str, str]) -> list[str] | None:
+    """Origin display text per item if the items span several origins."""
+    if len({ref.origin for ref, _ in items}) <= 1:
+        return None
+    return [labels.get(ref.origin, ref.origin) for ref, _ in items]
+
+
+def _clicked(pattern: str) -> Any:
+    """Id of the clicked pattern-matching button of a type, or None.
+
+    Drawing such a button calls the callback with ``n_clicks`` None; that
+    call is no click.
+    """
+    for item in ctx.triggered:
+        ident = ctx.triggered_prop_ids.get(item["prop_id"])
+        if isinstance(ident, Mapping) and ident.get("type") == pattern:
+            if item["value"]:
+                return ident
+    return None
 
 
 # ----------------------------------------------------------------------
@@ -510,31 +706,19 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
     """Add the callbacks of the explorer to an app.
 
     :param app: App whose layout comes from ``layout.build_layout``.
-    :param given: Registry of the source ``layout.GIVEN``; it is read only.
+    :param given: Registry of the origin ``state.GIVEN_ORIGIN``; it is read
+        only.
     """
     names = list(layout.SETTINGS)
     control_inputs = [Input(*layout.SETTINGS[name]) for name in names]
     control_states = [State(*layout.SETTINGS[name]) for name in names]
     n_controls = len(names)
 
-    def catalog(source: str | None) -> tuple[CostFunctionRegistry, dict[str, Any]]:
-        if source == layout.GIVEN and given is not None:
-            return given, {
-                "n_functions": len(given),
-                "n_issues": 0,
-                "sources": [],
-                "attribution": None,
-                "message": f"{len(given)} cost functions passed to the app.",
-            }
-        return state.load_catalog(source if source in state.CATALOG_SOURCES else "none")
+    def collection(origins: Any, extra: Any) -> CostFunctionCollection:
+        return state.build_collection(origins or [], extra or [], given)
 
-    def registry(source: str | None, extra: Any) -> CostFunctionRegistry:
-        return state.build_registry(catalog(source)[0], extra or [])
-
-    def chosen(source: str | None, extra: Any, selected: Any) -> list[CostFunction]:
-        reg = registry(source, extra)
-        found = (reg.get(state.key_from_list(key)) for key in selected or [])
-        return [function for function in found if function is not None]
+    def chosen(coll: CostFunctionCollection, selected: Any) -> Items:
+        return state.chosen_functions(coll, _refs(selected))
 
     def control_values(args: Sequence[Any]) -> dict[str, Any]:
         return dict(zip(names, args))
@@ -585,13 +769,31 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
     # -- data ------------------------------------------------------------
 
     @app.callback(
+        Output("origins", "data"),
+        Input("origin-checklist", "value"),
+        prevent_initial_call=True,
+    )
+    def choose_origins(ticked: Any) -> list[str]:
+        return [name for name in state.CATALOG_ORIGINS if name in (ticked or [])]
+
+    @app.callback(
         Output("status", "children"),
         Output("footer", "children"),
-        Input("source", "value"),
+        Output("footer", "title"),
+        Output("origin-table", "children"),
+        Output("comparison-note", "children"),
+        Input("origins", "data"),
+        Input("extra", "data"),
     )
-    def show_status(source: str) -> tuple[str, list[Any]]:
-        info = catalog(source)[1]
-        return info["message"], footer_children(info)
+    def show_data(origins: Any, extra: Any) -> tuple[Any, ...]:
+        view = data_overview(collection(origins, extra))
+        return (
+            view["status"],
+            view["footer"],
+            view["footer_title"],
+            view["table"],
+            view["comparison"],
+        )
 
     @app.callback(
         Output("extra", "data"),
@@ -600,11 +802,11 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("fit-note", "children"),
         Output("added", "data"),
         Input("upload-functions", "contents"),
-        Input("remove-added", "n_clicks"),
+        Input({"type": "origin-remove", "origin": ALL}, "n_clicks"),
         Input("fit-run", "n_clicks"),
         Input("calibrate-run", "n_clicks"),
         State("upload-functions", "filename"),
-        State("source", "value"),
+        State("origins", "data"),
         State("extra", "data"),
         State("fit-points", "value"),
         State("fit-kind", "value"),
@@ -624,7 +826,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         _fit: Any,
         _calibrate: Any,
         filename: str,
-        source: str,
+        origins: Any,
         extra: Any,
         points: str,
         kind: str,
@@ -633,32 +835,49 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         technology_type: str,
         unit: str,
         year: str,
-        calibrate_key: Any,
+        calibrate_ref: Any,
         method: str,
         added: Any,
     ) -> tuple[Any, ...]:
-        base = catalog(source)[0]
+        coll = collection(origins, extra)
         count = ((added or {}).get("count") or 0) + 1
         trigger = ctx.triggered_id
 
         def add(new: dict, note: str) -> tuple[Any, str, Any]:
-            store, message = state.add_session_functions(base, extra, [new])
+            store, message = state.add_session_functions(
+                coll, extra, [new], state.SESSION_ORIGIN, state.SESSION_LABEL
+            )
             if len(store) == len(extra or []):
                 return no_update, f"{note} {message}", no_update
-            last = state.function_from_dict(store[-1])
-            mark = {"key": state.key_to_list(last.key), "count": count}
+            last = state.function_from_dict(store[-1]["function"])
+            ref = FunctionRef(state.SESSION_ORIGIN, last.key)
+            mark = {"ref": state.ref_to_list(ref), "count": count}
             return store, f"{note} Added as '{last.name}'.", mark
 
+        if isinstance(trigger, Mapping) and trigger.get("type") == "origin-remove":
+            clicked = _clicked("origin-remove")
+            if clicked is None:
+                return (no_update,) * 5  # the buttons were drawn, not clicked
+            origin = str(clicked["origin"])
+            store = state.remove_origin_functions(extra, origin)
+            removed = len(extra or []) - len(store)
+            if not removed:
+                return (no_update,) * 5
+            label = state.origin_labels(coll).get(origin, origin)
+            note = f"Removed '{label}' with {removed} cost functions."
+            return store, note, no_update, no_update, no_update
         if trigger == "upload-functions":
             if not contents:
                 return (no_update,) * 5
             new, message = state.read_upload(filename, contents)
             if not new:
                 return no_update, message, no_update, no_update, no_update
-            store, added_message = state.add_session_functions(base, extra, new)
-            return store, f"{message} {added_message}", no_update, no_update, no_update
-        if trigger == "remove-added":
-            return [], "Added functions removed.", no_update, no_update, no_update
+            origin, label = state.upload_origin(extra, filename)
+            store, added_message = state.add_session_functions(
+                coll, extra, new, origin, label
+            )
+            note = f"{message} {added_message} Listed as origin '{label}'."
+            return store, note, no_update, no_update, no_update
         if trigger == "fit-run":
             meta = {
                 "technology": name,
@@ -675,12 +894,13 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
             sizes, costs, problem = state.parse_points(points)
             if problem is not None:
                 return no_update, no_update, no_update, problem, no_update
-            if not calibrate_key:
+            if not calibrate_ref:
                 note = "Choose the selected function to calibrate."
                 return no_update, no_update, no_update, note, no_update
-            original = registry(source, extra).get(
-                state.key_from_list(json.loads(calibrate_key))
-            )
+            try:
+                original = coll.get(state.ref_from_list(json.loads(calibrate_ref)))
+            except (TypeError, ValueError):
+                original = None
             if original is None:
                 note = "The function to calibrate is no longer available."
                 return no_update, no_update, no_update, note, no_update
@@ -706,7 +926,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         State({"type": "row-field", "field": ALL, "index": ALL}, "id"),
         State("rows", "data"),
         State("type-choice", "value"),
-        State("source", "value"),
+        State("origins", "data"),
         State("extra", "data"),
         prevent_initial_call=True,
     )
@@ -720,7 +940,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         idents: list[dict],
         rows: Any,
         type_choice: str,
-        source: str,
+        origins: Any,
         extra: Any,
     ) -> Any:
         actions = []
@@ -732,7 +952,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
                 continue  # a drawn "Remove" button, not a click
             actions.append(ident)
         new = update_rows(
-            registry(source, extra),
+            collection(origins, extra),
             rows,
             list(zip(idents, values)),
             actions,
@@ -745,13 +965,13 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("selection-rows", "children"),
         Output("type-choice", "options"),
         Input("rows", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
     )
-    def show_rows(rows: Any, source: str, extra: Any) -> tuple[Any, Any]:
-        reg = registry(source, extra)
-        types = state.row_options(reg, state.empty_row())["technology_type"]
-        return selection_rows(reg, rows or [state.empty_row()]), types
+    def show_rows(rows: Any, origins: Any, extra: Any) -> tuple[Any, Any]:
+        coll = collection(origins, extra)
+        types = state.row_options(coll, state.empty_row())["technology_type"]
+        return selection_rows(coll, rows or [state.empty_row()]), types
 
     # -- plot ------------------------------------------------------------
 
@@ -766,17 +986,17 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("uncertainty-note", "children"),
         Output("selected", "data"),
         Input("rows", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
         Input("styles", "data"),
         Input("price-file", "data"),
         *control_inputs,
     )
     def show_plot(
-        rows: Any, source: str, extra: Any, styles: Any, rates: Any, *args: Any
+        rows: Any, origins: Any, extra: Any, styles: Any, rates: Any, *args: Any
     ) -> tuple[Any, ...]:
         result = render(
-            registry(source, extra), rows, control_values(args), styles, rates
+            collection(origins, extra), rows, control_values(args), styles, rates
         )
         functions = result["functions"]
         units = [
@@ -807,7 +1027,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
             note_class,
             units,
             result["band_note"],
-            [state.key_to_list(function.key) for function in functions],
+            [state.ref_to_list(ref) for ref in result["refs"]],
         )
 
     # -- details, probe, styles -------------------------------------------
@@ -816,21 +1036,25 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("details-table", "children"),
         Output("calibrate-function", "options"),
         Input("selected", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
     )
-    def show_details(selected: Any, source: str, extra: Any) -> tuple[Any, Any]:
-        functions = chosen(source, extra, selected)
-        # a dropdown value must be text or a number: the key as JSON text
+    def show_details(selected: Any, origins: Any, extra: Any) -> tuple[Any, Any]:
+        coll = collection(origins, extra)
+        items = chosen(coll, selected)
+        texts = _origin_texts(items, state.origin_labels(coll))
+        # a dropdown value must be text or a number: the ref as JSON text
         options = [
             {
-                "label": state.function_label(f),
-                "value": json.dumps(state.key_to_list(f.key)),
+                "label": state.function_label(f)
+                + ("" if texts is None else f" [{texts[i]}]"),
+                "value": json.dumps(state.ref_to_list(ref)),
             }
-            for f in functions
+            for i, (ref, f) in enumerate(items)
         ]
         table = frame_table(
-            state.details_table(functions), "Select functions to see their data."
+            state.details_table([f for _, f in items], texts),
+            "Select functions to see their data.",
         )
         return table, options
 
@@ -847,13 +1071,13 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
     @app.callback(
         Output("probe-table", "children"),
         Input("selected", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
         Input("price-file", "data"),
         *control_inputs,
     )
     def show_probe(
-        selected: Any, source: str, extra: Any, rates: Any, *args: Any
+        selected: Any, origins: Any, extra: Any, rates: Any, *args: Any
     ) -> Any:
         values = control_values(args)
         if not values.get("probe_size"):
@@ -862,9 +1086,15 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
                 className="etc-note etc-note--pad",
             )
         curve_settings, _, _ = state.settings_from_controls(values, rates)
-        functions = chosen(source, extra, selected)
+        coll = collection(origins, extra)
+        items = chosen(coll, selected)
         try:
-            frame = state.probe_table(functions, values["probe_size"], curve_settings)
+            frame = state.probe_table(
+                [f for _, f in items],
+                values["probe_size"],
+                curve_settings,
+                _origin_texts(items, state.origin_labels(coll)),
+            )
         except ValueError as error:
             return html.P(
                 f"The cost could not be computed: {error}",
@@ -876,11 +1106,14 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("style-table", "children"),
         Input("selected", "data"),
         Input("styles", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
     )
-    def show_styles(selected: Any, styles: Any, source: str, extra: Any) -> Any:
-        return style_rows(chosen(source, extra, selected), styles or {})
+    def show_styles(selected: Any, styles: Any, origins: Any, extra: Any) -> Any:
+        coll = collection(origins, extra)
+        return style_rows(
+            chosen(coll, selected), styles or {}, state.origin_labels(coll)
+        )
 
     @app.callback(
         Output("styles", "data"),
@@ -888,7 +1121,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         State({"type": "style", "field": ALL, "row": ALL}, "id"),
         State("styles", "data"),
         State("selected", "data"),
-        State("source", "value"),
+        State("origins", "data"),
         State("extra", "data"),
         prevent_initial_call=True,
     )
@@ -897,12 +1130,11 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         idents: list[dict],
         styles: Any,
         selected: Any,
-        source: str,
+        origins: Any,
         extra: Any,
     ) -> Any:
-        new = update_styles(
-            chosen(source, extra, selected), styles, list(zip(idents, values))
-        )
+        items = chosen(collection(origins, extra), selected)
+        new = update_styles(items, styles, list(zip(idents, values)))
         return no_update if new is None else new
 
     # -- prices ------------------------------------------------------------
@@ -923,18 +1155,18 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("price-note", "children"),
         Input("control-tab", "data"),
         Input("selected", "data"),
-        Input("source", "value"),
+        Input("origins", "data"),
         Input("extra", "data"),
         Input("price-file", "data"),
         *control_inputs,
     )
     def show_prices(
-        tab: str, selected: Any, source: str, extra: Any, rates: Any, *args: Any
+        tab: str, selected: Any, origins: Any, extra: Any, rates: Any, *args: Any
     ) -> tuple[Any, Any]:
         if tab != "prices":
             return no_update, no_update  # a hidden graph would get a wrong width
         values = control_values(args)
-        functions = chosen(source, extra, selected)
+        functions = [f for _, f in chosen(collection(origins, extra), selected)]
         curve_settings, plot_settings, _ = state.settings_from_controls(values, rates)
         used, named = state.build_price_indices(values, rates)
         marks = sorted({int(f.price_year) for f in functions if f.price_year})
@@ -998,7 +1230,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Input("export-html", "n_clicks"),
         Input("export-session", "n_clicks"),
         State("rows", "data"),
-        State("source", "value"),
+        State("origins", "data"),
         State("extra", "data"),
         State("styles", "data"),
         State("price-file", "data"),
@@ -1011,7 +1243,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         _html: Any,
         _session: Any,
         rows: Any,
-        source: str,
+        origins: Any,
         extra: Any,
         styles: Any,
         rates: Any,
@@ -1021,25 +1253,35 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         trigger = ctx.triggered_id
         if trigger == "export-session":
             stored = {name: layout.from_component(name, values[name]) for name in names}
-            text = state.session_to_json(rows or [], stored, styles or {}, extra or [])
+            text = state.session_to_json(
+                rows or [], stored, styles or {}, extra or [], origins or []
+            )
             data = {
                 "content": text,
                 "filename": "explorer_session.json",
                 "type": "application/json",
             }
             return data, "Session saved."
-        result = render(registry(source, extra), rows, values, styles, rates)
+        coll = collection(origins, extra)
+        result = render(coll, rows, values, styles, rates)
         functions = result["functions"]
         if not functions:
             return no_update, "Select functions first; there is nothing to export."
-        info = catalog(source)[1]
+        labels = result["labels"]
+        texts = [labels[ref.origin] for ref in result["refs"]]
+        used = {ref.origin for ref in result["refs"]}
         if trigger == "export-csv":
-            text = "﻿" + state.csv_download(result["curves"])
+            text = "﻿" + state.csv_download(result["curves"], labels)
             data = {"content": text, "filename": "cost_curves.csv", "type": "text/csv"}
             return data, f"CSV with {len(result['curves'])} curves."
         if trigger == "export-xlsx":
+            attribution = {
+                info.label: info.attribution
+                for info in coll.origins()
+                if info.name in used and info.attribution
+            }
             content, message = state.excel_download(
-                functions, result["curve_settings"], info
+                functions, result["curve_settings"], texts, attribution
             )
             if content is None:
                 return no_update, message
@@ -1050,12 +1292,11 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
             }
             return workbook, message
         if trigger == "export-html":
-            catalog_sources = set(info.get("sources") or [])
-            from_catalog = any(f.source in catalog_sources for f in functions)
             text = static_html(
                 functions,
                 result["curve_settings"],
-                info.get("attribution") if from_catalog else None,
+                _one_attribution(state.attributions(coll, used)),
+                texts,
             )
             data = {
                 "content": text,
@@ -1074,6 +1315,7 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         Output("rows", "data", allow_duplicate=True),
         Output("styles", "data", allow_duplicate=True),
         Output("extra", "data", allow_duplicate=True),
+        Output("origin-checklist", "value"),
         Output("probe-input", "value"),
         Output("session-note", "children"),
         *session_outputs,
@@ -1081,24 +1323,25 @@ def register(app: Dash, given: CostFunctionRegistry | None = None) -> None:
         prevent_initial_call=True,
     )
     def load_session(contents: Any) -> tuple[Any, ...]:
-        unchanged = (no_update,) * (4 + n_controls)
+        unchanged = (no_update,) * (5 + n_controls)
         if not contents:
-            return (*unchanged[:4], no_update, *unchanged[4:])
+            return (*unchanged[:5], no_update, *unchanged[5:])
         try:
             text = base64.b64decode(str(contents).split(",", 1)[-1]).decode("utf-8-sig")
         except ValueError:
-            return (*unchanged[:4], "The file could not be read.", *unchanged[4:])
-        rows, controls, styles, functions, message = state.session_from_json(text)
-        defaults: tuple[Any, ...] = ([state.empty_row()], state.CONTROLS, {}, [])
-        if message is not None and (rows, controls, styles, functions) == defaults:
+            return (*unchanged[:5], "The file could not be read.", *unchanged[5:])
+        rows, controls, styles, extra, origins, message = state.session_from_json(text)
+        defaults: tuple[Any, ...] = ([state.empty_row()], state.CONTROLS, {}, [], [])
+        if message is not None and (rows, controls, styles, extra, origins) == defaults:
             # not a session file: keep the current session
-            return (*unchanged[:4], message, *unchanged[4:])
+            return (*unchanged[:5], message, *unchanged[5:])
         note = message or "Session loaded."
         probe = controls.get("probe_size")
         return (
             rows,
             styles,
-            functions,
+            extra,
+            origins,
             "" if probe is None else str(probe),
             note,
             *[layout.to_component(name, controls[name]) for name in names],

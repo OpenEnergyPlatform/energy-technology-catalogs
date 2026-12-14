@@ -10,15 +10,20 @@ The module holds no cost logic and does not import Dash: it translates the
 values of browser stores and controls into calls of the public API of
 ``costs``, ``costs.viz``, ``costs.export`` and ``sources`` and back.
 Everything that goes into or comes out of a browser store is
-JSON-serialisable (dicts, lists, str, numbers, bool, None). Function keys
-travel as ``[technology, source, investment_year]`` lists, cost functions as
+JSON-serialisable (dicts, lists, str, numbers, bool, None). A function is
+identified by its data *origin* and its key (``FunctionRef``) and travels as
+``[origin, technology, source, investment_year]``; cost functions travel as
 the dictionaries of ``CostFunction.to_dict``.
 
-The catalog registry is loaded once per source and process and treated as
-read-only; functions the user adds (uploaded, fitted, calibrated) live in a
-browser store and are merged into a new registry per request
-(:func:`build_registry`). A function whose key already exists gets a
-numbered source suffix (``" (2)"``, ``" (3)"``) instead of failing.
+Origins are the catalog readings ticked on the data tab (loaded once per
+process by :func:`load_origin` and treated as read-only), the registry
+passed to the app, one origin per uploaded file and the session origin of
+fitted and calibrated functions. The functions a user adds live in the
+browser store ``extra`` as ``{"origin", "label", "function"}`` entries;
+:func:`build_collection` puts everything into a new
+``CostFunctionCollection`` per request. The same key may occur in several
+origins; within one origin a key that is taken gets a numbered source
+suffix (``" (2)"``, ``" (3)"``) instead of failing.
 """
 
 from __future__ import annotations
@@ -36,7 +41,7 @@ import warnings
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, TypeAlias, cast
 
 import numpy as np
 import pandas as pd
@@ -45,9 +50,12 @@ from energy_technology_catalogs.costs import (
     CostBasis,
     CostForm,
     CostFunction,
+    CostFunctionCollection,
     CostFunctionKey,
     CostFunctionRegistry,
     FitResult,
+    FunctionRef,
+    OriginInfo,
     OutputUncertaintyMode,
     PriceIndex,
     TechnologyType,
@@ -61,17 +69,13 @@ from energy_technology_catalogs.costs.export import workbook_bytes
 from energy_technology_catalogs.costs.viz import (
     CurveSettings,
     PlotSettings,
-    assign_styles,
     currency_label,
     curves_to_frame,
     plot_fit,
     probe,
+    style_sequence,
 )
-from energy_technology_catalogs.sources import (
-    SourceMode,
-    catalog_attribution,
-    load_cost_functions,
-)
+from energy_technology_catalogs.sources import catalog_attribution, load_collection
 
 
 logger = logging.getLogger(__name__)
@@ -79,8 +83,24 @@ logger = logging.getLogger(__name__)
 CATALOG = "kww_technikkatalog"
 """Catalog shown by the explorer."""
 
-CATALOG_SOURCES = ("auto", "oep", "snapshot", "none")
-"""Where the catalog is read from; ``"none"`` starts without catalog."""
+CATALOG_ORIGINS = ("kww_technikkatalog:oep", "kww_technikkatalog:snapshot")
+"""Catalog origins offered on the data tab (names of
+``sources.load_collection``)."""
+
+SOURCE_CHOICES = ("auto", "oep", "snapshot", "none")
+"""Values of ``--source``: which catalog origins are ticked at the start,
+see :func:`default_origins`."""
+
+SESSION_ORIGIN = "session"
+"""Origin of the functions fitted or calibrated in the browser session."""
+SESSION_LABEL = "Fitted and calibrated"
+
+GIVEN_ORIGIN = "given"
+"""Origin of the registry passed to ``create_app``."""
+GIVEN_LABEL = "Functions passed to the app"
+
+FILE_PREFIX = "file:"
+"""Prefix of the origin name of an uploaded file."""
 
 MAX_SESSION_FUNCTIONS = 500
 """Most functions a user can add to one browser session."""
@@ -88,7 +108,7 @@ MAX_SESSION_FUNCTIONS = 500
 FITTED_SOURCE = "fitted (session)"
 CALIBRATED_SOURCE = "calibrated (session)"
 
-ROW_FIELDS = ("technology_type", "technology", "source", "investment_year")
+ROW_FIELDS = ("technology_type", "technology", "origin", "source", "investment_year")
 """Fields of a selection row, in the order of the cascade."""
 
 FIT_KINDS = (
@@ -138,6 +158,7 @@ CONTROLS: dict[str, Any] = {
     "size_max": None,
     "log_x": True,
     "log_y": False,
+    "minor_grid": False,
     "show_uncertainty": True,
     "distribution": "data",
     "output_mode": "relative_mean_preserving",
@@ -176,6 +197,7 @@ CONTROL_LABELS: dict[str, str] = {
     "size_max": "Largest size",
     "log_x": "Logarithmic size axis",
     "log_y": "Logarithmic cost axis",
+    "minor_grid": "Minor gridlines",
     "show_uncertainty": "Show uncertainty",
     "distribution": "Distribution",
     "output_mode": "Output mode",
@@ -217,24 +239,26 @@ DETAILS_COLUMNS = [
 """Columns of :func:`details_table`."""
 
 _SESSION_FORMAT = "etc-explorer-session"
-_SESSION_VERSION = 1
+_SESSION_VERSION = 2
 _COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 _TRUE_WORDS = {"true", "yes", "on", "1"}
 _FALSE_WORDS = {"false", "no", "off", "0", ""}
 _UNCERTAINTY_KEYS = ("parameter_uncertainty", "output_uncertainty", "output_mode")
+_READING_LABELS = {"oep": "OEP", "snapshot": "snapshot"}
 
-_cache: dict[str, tuple[CostFunctionRegistry, dict[str, Any]]] = {}
-_failures: dict[str, tuple[float, tuple[CostFunctionRegistry, dict[str, Any]]]] = {}
+_Loaded: TypeAlias = tuple[OriginInfo, CostFunctionRegistry]
+_cache: dict[str, _Loaded] = {}
+_failures: dict[str, tuple[float, _Loaded]] = {}
 _cache_lock = threading.Lock()
 
 FAILURE_RETRY_S = 60.0
-"""Seconds after a failed catalog load before the source is tried again;
-until then the failure message is returned at once (every callback of the
-explorer asks for the catalog)."""
+"""Seconds after a failed load of a catalog origin before it is tried
+again; until then the failure is returned at once (every callback of the
+explorer builds the collection)."""
 
 
 # ----------------------------------------------------------------------
-# Conversion between functions, keys and store values
+# Conversion between functions, references and store values
 # ----------------------------------------------------------------------
 
 
@@ -279,32 +303,39 @@ def function_from_dict(data: Mapping[str, Any]) -> CostFunction:
     return CostFunction.from_dict(data)
 
 
-def key_to_list(key: CostFunctionKey) -> list[Any]:
-    """Store value of a function key.
-
-    :param key: Function key.
-    :return: ``[technology, source, investment_year]``.
-    """
+def _key_list(key: CostFunctionKey) -> list[Any]:
+    """``[technology, source, investment_year]`` of a key."""
     return [key.technology, key.source, key.investment_year]
 
 
-def key_from_list(value: Sequence[Any]) -> CostFunctionKey:
-    """Function key from a store value.
+def ref_to_list(ref: FunctionRef) -> list[Any]:
+    """Store value of a function reference.
 
-    :param value: ``[technology, source, investment_year]``.
-    :return: The key.
-    :raises ValueError: If ``value`` has not three entries or a year that is
+    :param ref: Reference.
+    :return: ``[origin, technology, source, investment_year]``.
+    """
+    return [ref.origin, *_key_list(ref.key)]
+
+
+def ref_from_list(value: Sequence[Any]) -> FunctionRef:
+    """Function reference from a store value.
+
+    :param value: ``[origin, technology, source, investment_year]``.
+    :return: The reference.
+    :raises ValueError: If ``value`` has not four entries or a year that is
         not a whole number.
     """
-    if isinstance(value, str) or len(value) != 3:
-        raise ValueError(f"Expected [technology, source, year], got {value!r}.")
-    technology, source, year = value
-    return CostFunctionKey(str(technology), str(source), int(year))
+    if isinstance(value, str) or len(value) != 4:
+        raise ValueError(f"Expected [origin, technology, source, year], got {value!r}.")
+    origin, technology, source, year = value
+    return FunctionRef(
+        str(origin), CostFunctionKey(str(technology), str(source), int(year))
+    )
 
 
-def _store_key(key: CostFunctionKey) -> str:
+def _store_key(ref: FunctionRef) -> str:
     """String key of a function in a JSON object (unambiguous)."""
-    return json.dumps(key_to_list(key))
+    return json.dumps(ref_to_list(ref))
 
 
 def function_label(function: CostFunction) -> str:
@@ -313,85 +344,173 @@ def function_label(function: CostFunction) -> str:
 
 
 # ----------------------------------------------------------------------
-# Catalog, uploads and the session registry
+# Origins: catalog readings, the given registry, files and the session
 # ----------------------------------------------------------------------
 
 
 def clear_catalog_cache() -> None:
-    """Forget the loaded catalogs, e.g. in tests or after a data update."""
+    """Forget the loaded catalog origins, e.g. in tests or after an update."""
     with _cache_lock:
         _cache.clear()
         _failures.clear()
 
 
-def load_catalog(source: str) -> tuple[CostFunctionRegistry, dict[str, Any]]:
-    """Catalog registry of a source, loaded once per process.
+def catalog_label(name: str) -> str:
+    """Display text of a catalog origin, as ``sources.load_collection`` sets it.
 
-    :param source: ``"auto"`` (the OEP, the snapshot if the OEP is
-        unavailable), ``"oep"``, ``"snapshot"`` or ``"none"`` (empty).
-    :return: The registry (shared; treat it as read-only) and a status
-        dictionary with ``n_functions``, ``n_issues``, ``sources`` (source
-        names of the catalog functions), ``attribution`` (``title``,
-        ``license``, ``attribution``, ``url``, or None without catalog
-        functions) and ``message``. A source that fails gives an empty
-        registry and a message; it is tried again after
-        :data:`FAILURE_RETRY_S` seconds or :func:`clear_catalog_cache`.
-    :raises ValueError: For an unknown ``source``.
+    :param name: One of :data:`CATALOG_ORIGINS`.
+    :return: e.g. ``"<catalog title> (OEP)"``.
+    :raises ValueError: For another name.
     """
-    if source not in CATALOG_SOURCES:
+    if name not in CATALOG_ORIGINS:
         raise ValueError(
-            f"source must be one of {', '.join(CATALOG_SOURCES)}, got {source!r}."
+            f"origin must be one of {', '.join(CATALOG_ORIGINS)}, got {name!r}."
+        )
+    catalog, reading = name.split(":", 1)
+    title = catalog_attribution(catalog).get("title", catalog)
+    return f"{title} ({_READING_LABELS[reading]})"
+
+
+def load_origin(name: str) -> tuple[OriginInfo, CostFunctionRegistry]:
+    """One catalog origin, loaded once per process.
+
+    :param name: One of :data:`CATALOG_ORIGINS`.
+    :return: The description of the origin and its registry (shared; treat
+        it as read-only). A reading that fails gives ``failed=True``, the
+        reason in ``message`` and an empty registry; it is tried again
+        after :data:`FAILURE_RETRY_S` seconds or
+        :func:`clear_catalog_cache`.
+    :raises ValueError: For an unknown name.
+    """
+    if name not in CATALOG_ORIGINS:
+        raise ValueError(
+            f"origin must be one of {', '.join(CATALOG_ORIGINS)}, got {name!r}."
         )
     with _cache_lock:
-        if source in _cache:
-            return _cache[source]
-        failed = _failures.get(source)
+        if name in _cache:
+            return _cache[name]
+        failed = _failures.get(name)
         if failed is not None and time.monotonic() - failed[0] < FAILURE_RETRY_S:
             return failed[1]
-    # load outside the lock: a slow or unreachable source must not block
-    # the requests for the other sources
-    registry = CostFunctionRegistry()
-    issues: list[Any] = []
-    if source == "none":
-        message = "No catalog loaded; upload a file or fit a function."
-    else:
-        try:
-            registry = load_cost_functions(
-                CATALOG, cast(SourceMode, source), issues=issues
-            )
-        except Exception as error:  # noqa: BLE001 - shown to the user
-            logger.warning("Loading the catalog from %s failed: %s", source, error)
-            info = _catalog_info(
-                CostFunctionRegistry(),
-                [],
-                f"The catalog could not be loaded from {source}: {error}",
-            )
-            result = CostFunctionRegistry(), info
-            with _cache_lock:
-                _failures[source] = (time.monotonic(), result)
-            return result
-        message = (
-            f"Loaded {len(registry)} cost functions of the catalog "
-            f"({source}, conversion notes: {len(issues)})."
-        )
-    result = registry, _catalog_info(registry, issues, message)
+    # load outside the lock: a slow or unreachable reading must not block
+    # the requests for the other origins
+    catalog, reading = name.split(":", 1)
+    collection = load_collection([(catalog, reading)])
+    info = collection.info(name)
+    result = info, collection.registry(name)
     with _cache_lock:
+        if info.failed:
+            _failures[name] = (time.monotonic(), result)
+            return result
+        _failures.pop(name, None)
         # two requests may have loaded at once: all use the first result
-        return _cache.setdefault(source, result)
+        return _cache.setdefault(name, result)
 
 
-def _catalog_info(
-    registry: CostFunctionRegistry, issues: Sequence[Any], message: str
-) -> dict[str, Any]:
-    """Status dictionary of :func:`load_catalog`."""
-    attribution = dict(catalog_attribution(CATALOG)) if len(registry) else None
-    return {
-        "n_functions": len(registry),
-        "n_issues": len(issues),
-        "sources": registry.sources(),
-        "attribution": attribution,
-        "message": message,
-    }
+def default_origins(source: str) -> list[str]:
+    """Catalog origins ticked at the start for a ``--source`` choice.
+
+    :param source: ``"auto"`` (the OEP if it loads, else the snapshot),
+        ``"oep"``, ``"snapshot"`` or ``"none"``.
+    :return: Names of :data:`CATALOG_ORIGINS`.
+    :raises ValueError: For another ``source``.
+    """
+    if source not in SOURCE_CHOICES:
+        raise ValueError(
+            f"source must be one of {', '.join(SOURCE_CHOICES)}, got {source!r}."
+        )
+    if source == "none":
+        return []
+    if source == "auto":
+        oep = f"{CATALOG}:oep"
+        return [oep] if not load_origin(oep)[0].failed else [f"{CATALOG}:snapshot"]
+    return [f"{CATALOG}:{source}"]
+
+
+def _unique(function: CostFunction, taken: set[CostFunctionKey]) -> CostFunction:
+    """The function with a numbered source suffix if its key is taken."""
+    if function.key not in taken:
+        return function
+    number = 2
+    while True:
+        candidate = replace(function, source=f"{function.source} ({number})")
+        if candidate.key not in taken:
+            return candidate
+        number += 1
+
+
+def _extra_kind(origin: str) -> str:
+    return "session" if origin == SESSION_ORIGIN else "file"
+
+
+def build_collection(
+    origins: Sequence[str] | None,
+    extra: Sequence[Mapping[str, Any]] | None,
+    given: CostFunctionRegistry | None = None,
+) -> CostFunctionCollection:
+    """Collection of the origins of a browser session.
+
+    Order of the origins: the ticked catalog origins (in the order of
+    :data:`CATALOG_ORIGINS`), :data:`GIVEN_ORIGIN`, one origin per uploaded
+    file, :data:`SESSION_ORIGIN`.
+
+    :param origins: Names of the ticked catalog origins; other names are
+        ignored. A failed origin is added without functions.
+    :param extra: Entries ``{"origin", "label", "function"}`` of the store
+        ``extra``; unreadable entries are skipped with a logged warning, a
+        key taken within the same origin gets a numbered source suffix.
+    :param given: Registry passed to the app, or None.
+    :return: A new collection; the cached registries and ``given`` are not
+        changed.
+    """
+    collection = CostFunctionCollection()
+    wanted = set(origins or [])
+    for name in CATALOG_ORIGINS:
+        if name in wanted:
+            info, registry = load_origin(name)
+            collection.add_origin(info, registry)
+    if given is not None:
+        collection.add_origin(
+            OriginInfo(
+                GIVEN_ORIGIN,
+                GIVEN_LABEL,
+                "given",
+                message=f"{len(given)} cost functions passed to the app.",
+            ),
+            given,
+        )
+    grouped: dict[str, tuple[str, list[CostFunction]]] = {}
+    for entry in extra or []:
+        try:
+            origin = str(entry["origin"])
+            if origin != SESSION_ORIGIN and not origin.startswith(FILE_PREFIX):
+                raise ValueError(f"'{origin}' is no origin of added functions")
+            function = function_from_dict(entry["function"])
+        except (KeyError, TypeError, ValueError) as error:
+            logger.warning("Session function skipped: %s", error)
+            continue
+        label = str(entry.get("label") or origin)
+        grouped.setdefault(origin, (label, []))[1].append(function)
+    order = sorted(grouped, key=lambda origin: origin == SESSION_ORIGIN)
+    for origin in order:
+        label, functions = grouped[origin]
+        taken: set[CostFunctionKey] = set()
+        unique = []
+        for function in functions:
+            function = _unique(function, taken)
+            taken.add(function.key)
+            unique.append(function)
+        noun = "file" if origin != SESSION_ORIGIN else "session"
+        collection.add_origin(
+            OriginInfo(
+                origin,
+                label,
+                _extra_kind(origin),
+                message=f"{len(unique)} cost functions added in this {noun}.",
+            ),
+            unique,
+        )
+    return collection
 
 
 def _decode_upload(content_base64: str | None) -> bytes:
@@ -437,63 +556,51 @@ def read_upload(filename: str, content_base64: str | None) -> tuple[list[dict], 
     return [function_to_dict(function) for function in functions], message
 
 
-def _unique(function: CostFunction, taken: set[CostFunctionKey]) -> CostFunction:
-    """The function with a numbered source suffix if its key is taken."""
-    if function.key not in taken:
-        return function
-    number = 2
-    while True:
-        candidate = replace(function, source=f"{function.source} ({number})")
-        if candidate.key not in taken:
-            return candidate
-        number += 1
+def upload_origin(
+    extra: Sequence[Mapping[str, Any]] | None, filename: str
+) -> tuple[str, str]:
+    """Name and display text of the origin of an uploaded file.
 
-
-def build_registry(
-    source: str | CostFunctionRegistry,
-    extra_functions: Sequence[Mapping[str, Any]] | None,
-) -> CostFunctionRegistry:
-    """Catalog of a source plus the functions of the session.
-
-    :param source: Catalog source, see :func:`load_catalog`, or a registry
-        used as the catalog (not changed).
-    :param extra_functions: Store values of the functions the user added;
-        unreadable entries are skipped with a logged warning, entries whose
-        key exists get a numbered source suffix.
-    :return: A new registry; the cached catalog is not changed.
+    :param extra: Current entries of the store ``extra``.
+    :param filename: Name of the uploaded file.
+    :return: ``("file:<filename>", "<filename>")``; if that origin exists,
+        ``("file:<filename> (2)", "<filename> (2)")`` and so on.
     """
-    catalog = load_catalog(source)[0] if isinstance(source, str) else source
-    result = CostFunctionRegistry()
-    result.extend(catalog)
-    taken = {function.key for function in result}
-    for data in extra_functions or []:
-        try:
-            function = _unique(function_from_dict(data), taken)
-        except (ValueError, TypeError) as error:
-            logger.warning("Session function skipped: %s", error)
-            continue
-        result.add(function)
-        taken.add(function.key)
-    return result
+    name = Path(filename or "").name or "file"
+    taken = {str(entry.get("origin")) for entry in extra or []}
+    label = name
+    number = 2
+    while f"{FILE_PREFIX}{label}" in taken:
+        label = f"{name} ({number})"
+        number += 1
+    return f"{FILE_PREFIX}{label}", label
 
 
 def add_session_functions(
-    source: str | CostFunctionRegistry,
-    extra_functions: Sequence[Mapping[str, Any]] | None,
+    collection: CostFunctionCollection,
+    extra: Sequence[Mapping[str, Any]] | None,
     new_functions: Sequence[Mapping[str, Any]],
+    origin: str,
+    label: str,
 ) -> tuple[list[dict], str]:
-    """Add functions to the session store.
+    """Add functions to the store ``extra``.
 
-    :param source: Catalog source or registry, see :func:`build_registry`.
-    :param extra_functions: Current store values.
+    :param collection: Collection built from ``extra`` (and the catalog
+        origins); the keys of ``origin`` in it count as taken.
+    :param extra: Current entries ``{"origin", "label", "function"}``.
     :param new_functions: Store values to add (uploaded, fitted or
         calibrated functions).
+    :param origin: :data:`SESSION_ORIGIN` or a name of
+        :func:`upload_origin`.
+    :param label: Display text of the origin.
     :return: The new store value and a message. A key that exists in the
-        catalog or the session gets a numbered source suffix; functions
-        beyond :data:`MAX_SESSION_FUNCTIONS` are not added.
+        same origin gets a numbered source suffix; functions beyond
+        :data:`MAX_SESSION_FUNCTIONS` (all origins together) are not added.
     """
-    store = [dict(data) for data in extra_functions or []]
-    taken = {function.key for function in build_registry(source, store)}
+    store = [dict(entry) for entry in extra or []]
+    taken: set[CostFunctionKey] = set()
+    if origin in {info.name for info in collection.origins()}:
+        taken = {function.key for function in collection.registry(origin)}
     added = renamed = skipped = invalid = 0
     for data in new_functions:
         if len(store) >= MAX_SESSION_FUNCTIONS:
@@ -507,7 +614,9 @@ def add_session_functions(
         unique = _unique(function, taken)
         renamed += unique is not function
         taken.add(unique.key)
-        store.append(function_to_dict(unique))
+        store.append(
+            {"origin": origin, "label": label, "function": function_to_dict(unique)}
+        )
         added += 1
     parts = [f"Added {added} cost functions."]
     if renamed:
@@ -520,6 +629,110 @@ def add_session_functions(
             f"{MAX_SESSION_FUNCTIONS} functions."
         )
     return store, " ".join(parts)
+
+
+def remove_origin_functions(
+    extra: Sequence[Mapping[str, Any]] | None, origin: str
+) -> list[dict]:
+    """Store ``extra`` without the functions of one origin.
+
+    :param extra: Current entries.
+    :param origin: Name of a file origin or :data:`SESSION_ORIGIN`.
+    :return: New list of entries.
+    """
+    return [dict(entry) for entry in extra or [] if entry.get("origin") != origin]
+
+
+def origin_labels(collection: CostFunctionCollection) -> dict[str, str]:
+    """Display text by origin name of a collection."""
+    return {info.name: info.label for info in collection.origins()}
+
+
+def origin_status(collection: CostFunctionCollection) -> list[dict]:
+    """Load state of every origin, for the table on the data tab.
+
+    :param collection: Collection of the session.
+    :return: Per origin in collection order: ``name``, ``label``, ``kind``,
+        ``n_functions``, ``n_issues``, ``message`` and ``failed``.
+    """
+    return [
+        {
+            "name": info.name,
+            "label": info.label,
+            "kind": info.kind,
+            "n_functions": len(collection.registry(info.name)),
+            "n_issues": info.n_issues,
+            "message": info.message,
+            "failed": info.failed,
+        }
+        for info in collection.origins()
+    ]
+
+
+def _plural(number: int, word: str) -> str:
+    return f"{number} {word}{'' if number == 1 else 's'}"
+
+
+def status_text(collection: CostFunctionCollection) -> str:
+    """Header line: number of functions and origins, failed origins.
+
+    :param collection: Collection of the session.
+    :return: e.g. ``"191 cost functions from 2 origins; <label>: not
+        loaded"``; origins without functions are not counted.
+    """
+    holding = [
+        info for info in collection.origins() if len(collection.registry(info.name))
+    ]
+    text = (
+        f"{_plural(len(collection), 'cost function')} from "
+        f"{_plural(len(holding), 'origin')}"
+    )
+    for info in collection.origins():
+        if info.failed:
+            text += f"; {info.label}: not loaded"
+    return text
+
+
+def comparison_note(collection: CostFunctionCollection) -> str:
+    """Comparison of the catalog origins that hold functions.
+
+    :param collection: Collection of the session.
+    :return: ``OriginComparison.summary()`` for every pair of catalog
+        origins, joined by ``"; "``; empty for fewer than two.
+    """
+    names = [
+        info.name
+        for info in collection.origins()
+        if info.kind == "catalog" and len(collection.registry(info.name))
+    ]
+    return "; ".join(
+        collection.compare(first, second).summary()
+        for i, first in enumerate(names)
+        for second in names[i + 1 :]
+    )
+
+
+def attributions(
+    collection: CostFunctionCollection, origins: Iterable[str] | None = None
+) -> list[dict]:
+    """Distinct attributions of the origins that hold functions.
+
+    :param collection: Collection of the session.
+    :param origins: Names of the origins to look at; all if None.
+    :return: Attribution dictionaries (``title``, ``license``,
+        ``attribution``, ``url``) in origin order, each once.
+    """
+    wanted = None if origins is None else set(origins)
+    result: list[dict] = []
+    for info in collection.origins():
+        if wanted is not None and info.name not in wanted:
+            continue
+        if not info.attribution or not len(collection.registry(info.name)):
+            continue
+        attribution = dict(info.attribution)
+        if attribution not in result:
+            result.append(attribution)
+    return result
 
 
 # ----------------------------------------------------------------------
@@ -549,28 +762,39 @@ def _wanted(field: str, value: Any) -> set[Any] | None:
     return {str(v) for v in values}
 
 
-def _field_value(function: CostFunction, field: str) -> Any:
+def _field_value(ref: FunctionRef, function: CostFunction, field: str) -> Any:
     """Value of a row field of a function."""
     if field == "technology_type":
         return function.technology_type.value
+    if field == "origin":
+        return ref.origin
     return getattr(function, field)
 
 
 def _cascade(
-    registry: CostFunctionRegistry, row: Mapping[str, Any]
+    collection: CostFunctionCollection, row: Mapping[str, Any]
 ) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     """Options with counts and the row without values outside them."""
-    candidates = list(registry)
+    labels = origin_labels(collection)
+    position = {name: i for i, name in enumerate(labels)}
+    candidates = collection.items()
     options: dict[str, list[dict]] = {}
     cleaned: dict[str, Any] = {}
     for field in ROW_FIELDS:
         counts: dict[Any, int] = {}
-        for function in candidates:
-            value = _field_value(function, field)
+        for ref, function in candidates:
+            value = _field_value(ref, function, field)
             counts[value] = counts.get(value, 0) + 1
+        if field == "origin":
+            ordered = sorted(counts.items(), key=lambda item: position[item[0]])
+        else:
+            ordered = sorted(counts.items(), key=lambda item: item[0])
         options[field] = [
-            {"label": f"{_option_label(field, value)} ({count})", "value": value}
-            for value, count in sorted(counts.items(), key=lambda item: item[0])
+            {
+                "label": f"{_option_label(field, value, labels)} ({count})",
+                "value": value,
+            }
+            for value, count in ordered
         ]
         wanted = _wanted(field, row.get(field))
         raw = row.get(field)
@@ -585,84 +809,124 @@ def _cascade(
         else:
             cleaned[field] = raw if kept else None
         if kept:
-            candidates = [f for f in candidates if _field_value(f, field) in kept]
+            candidates = [
+                (ref, f) for ref, f in candidates if _field_value(ref, f, field) in kept
+            ]
     return options, cleaned
 
 
-def _option_label(field: str, value: Any) -> str:
+def _option_label(field: str, value: Any, labels: Mapping[str, str]) -> str:
     """Display text of an option value."""
     if field == "technology_type":
         return TechnologyType(value).label()
+    if field == "origin":
+        return labels.get(value, value)
     return str(value)
 
 
 def row_options(
-    registry: CostFunctionRegistry, row: Mapping[str, Any]
+    collection: CostFunctionCollection, row: Mapping[str, Any]
 ) -> dict[str, list[dict]]:
     """Cascading dropdown options of a selection row.
 
     The options of a field are the values among the functions that match
     the fields before it (order :data:`ROW_FIELDS`); the label carries the
-    number of those functions.
+    number of those functions. Origin options show the origin's display
+    text and keep the order of the collection.
 
-    :param registry: Functions to choose from.
+    :param collection: Functions to choose from.
     :param row: Current row; each field None, a value or a list of values.
     :return: ``{field: [{"label": "<text> (<count>)", "value": value}]}``.
     """
-    return _cascade(registry, row)[0]
+    return _cascade(collection, row)[0]
 
 
-def clean_row(registry: CostFunctionRegistry, row: Mapping[str, Any]) -> dict:
+def clean_row(collection: CostFunctionCollection, row: Mapping[str, Any]) -> dict:
     """Row without values that are no longer among the options.
 
-    :param registry: Functions to choose from.
+    :param collection: Functions to choose from.
     :param row: Current row.
-    :return: New row; fields whose values all dropped out become None.
+    :return: New row; fields whose values all dropped out become None (an
+        origin that was removed, for example).
     """
-    return _cascade(registry, row)[1]
+    return _cascade(collection, row)[1]
 
 
 def resolve_selection(
-    registry: CostFunctionRegistry, rows: Sequence[Mapping[str, Any]]
-) -> list[CostFunctionKey]:
-    """Keys of the functions selected by the rows.
+    collection: CostFunctionCollection, rows: Sequence[Mapping[str, Any]]
+) -> list[FunctionRef]:
+    """References of the functions selected by the rows.
 
     A row selects the functions that match all its set fields; a row
-    without any set field selects nothing.
+    without any set field selects nothing. A row without an origin selects
+    the matching functions of every origin (that is how origins are
+    compared).
 
-    :param registry: Functions to choose from.
+    :param collection: Functions to choose from.
     :param rows: Selection rows.
     :return: Union of the rows without duplicates; rows in order, functions
-        of a row sorted by technology, source and investment year.
+        of a row sorted by technology, source, investment year and origin
+        (in collection order).
     """
-    keys: list[CostFunctionKey] = []
-    seen: set[CostFunctionKey] = set()
+    position = {info.name: i for i, info in enumerate(collection.origins())}
+    items = collection.items()
+    refs: list[FunctionRef] = []
+    seen: set[FunctionRef] = set()
     for row in rows:
         criteria = {field: _wanted(field, row.get(field)) for field in ROW_FIELDS}
         if all(value is None for value in criteria.values()):
             continue
         found = [
-            function
-            for function in registry
+            ref
+            for ref, function in items
             if all(
-                wanted is None or _field_value(function, field) in wanted
+                wanted is None or _field_value(ref, function, field) in wanted
                 for field, wanted in criteria.items()
             )
         ]
-        found.sort(key=lambda f: (f.technology, f.source, f.investment_year))
-        for function in found:
-            if function.key not in seen:
-                seen.add(function.key)
-                keys.append(function.key)
-    return keys
+        found.sort(
+            key=lambda r: (
+                r.key.technology,
+                r.key.source,
+                r.key.investment_year,
+                position[r.origin],
+            )
+        )
+        for ref in found:
+            if ref not in seen:
+                seen.add(ref)
+                refs.append(ref)
+    return refs
 
 
 def selected_functions(
-    registry: CostFunctionRegistry, rows: Sequence[Mapping[str, Any]]
-) -> list[CostFunction]:
-    """Functions selected by the rows, see :func:`resolve_selection`."""
-    found = (registry.get(key) for key in resolve_selection(registry, rows))
-    return [function for function in found if function is not None]
+    collection: CostFunctionCollection, rows: Sequence[Mapping[str, Any]]
+) -> list[tuple[FunctionRef, CostFunction]]:
+    """References and functions selected by the rows.
+
+    :param collection: Functions to choose from.
+    :param rows: Selection rows, see :func:`resolve_selection`.
+    :return: Pairs in the order of :func:`resolve_selection`.
+    """
+    return chosen_functions(collection, resolve_selection(collection, rows))
+
+
+def chosen_functions(
+    collection: CostFunctionCollection, refs: Iterable[FunctionRef]
+) -> list[tuple[FunctionRef, CostFunction]]:
+    """References and functions of ``refs`` that are in the collection.
+
+    :param collection: Functions to choose from.
+    :param refs: References, e.g. from the store ``selected``; references
+        of removed origins are left out.
+    :return: Pairs in the order of ``refs``.
+    """
+    result = []
+    for ref in refs:
+        function = collection.get(ref)
+        if function is not None:
+            result.append((ref, function))
+    return result
 
 
 def add_row(
@@ -807,6 +1071,7 @@ def settings_from_controls(
     values: Mapping[str, Any],
     file_rates: Mapping[Any, float] | None = None,
     style_overrides: Mapping[str, Mapping[str, Any]] | None = None,
+    refs: Iterable[FunctionRef] | None = None,
 ) -> tuple[CurveSettings, PlotSettings, list[str]]:
     """Curve and plot settings from the raw values of the controls.
 
@@ -817,6 +1082,9 @@ def settings_from_controls(
         used if the ``price_index`` control is ``"file"``.
     :param style_overrides: Curve style overrides of
         :func:`apply_style_edit`.
+    :param refs: References of the functions that can be drawn; style
+        overrides of other functions are left out (see
+        :func:`styles_for_plot`).
     :return: Curve settings, plot settings and one message per value that
         was invalid and replaced by its default.
     """
@@ -861,12 +1129,13 @@ def settings_from_controls(
         quantity=read.choice("quantity"),
         log_x=read.flag("log_x"),
         log_y=read.flag("log_y"),
+        minor_grid=read.flag("minor_grid"),
         title=title or None,
         band_opacity=float(opacity if opacity is not None else 0.18),
         mark_range_limits=read.flag("mark_range_limits"),
         probe_size=read.number("probe_size", 0.0, open_low=True),
         font_size=int(font_size if font_size is not None else 13),
-        styles=styles_for_plot(style_overrides or {}) or None,
+        styles=styles_for_plot(style_overrides or {}, refs) or None,
     )
     return curve, plot, read.messages
 
@@ -1054,12 +1323,23 @@ def _parameter_text(form: CostForm) -> str:
     )
 
 
-def details_table(functions: Iterable[CostFunction]) -> pd.DataFrame:
+def _with_origin(table: pd.DataFrame, origins: Sequence[str] | None) -> pd.DataFrame:
+    """Table with a first column ``Origin`` if ``origins`` is given."""
+    if origins is not None:
+        table.insert(0, "Origin", list(origins))
+    return table
+
+
+def details_table(
+    functions: Iterable[CostFunction], origins: Sequence[str] | None = None
+) -> pd.DataFrame:
     """Data of the selected functions for the details tab.
 
     :param functions: Cost functions.
-    :return: One row per function with the columns :data:`DETAILS_COLUMNS`;
-        numbers stay numbers, missing values are None.
+    :param origins: Display text of the origin of each function; adds a
+        first column ``Origin``.
+    :return: One row per function with the columns :data:`DETAILS_COLUMNS`
+        (after ``Origin``); numbers stay numbers, missing values are None.
     """
     rows = []
     for f in functions:
@@ -1084,7 +1364,8 @@ def details_table(functions: Iterable[CostFunction]) -> pd.DataFrame:
                 "Uncertainty upper": float(f.uncertainty_upper),
             }
         )
-    return _none_for_missing(pd.DataFrame(rows, columns=DETAILS_COLUMNS))
+    table = pd.DataFrame(rows, columns=DETAILS_COLUMNS)
+    return _none_for_missing(_with_origin(table, origins))
 
 
 def _common(values: Iterable[str]) -> str | None:
@@ -1117,6 +1398,7 @@ def probe_table(
     functions: Iterable[CostFunction],
     size: Any,
     settings: CurveSettings | None,
+    origins: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Cost of the selected functions at one size, ready for display.
 
@@ -1125,6 +1407,8 @@ def probe_table(
     :param size: Size in the size unit of the functions; text with a
         decimal comma is accepted.
     :param settings: Curve settings (flags, prices, uncertainty).
+    :param origins: Display text of the origin of each function; adds a
+        first column ``Origin``.
     :return: One row per function with ``Function``, the columns of
         :func:`probe_columns` and ``Size range`` (``"inside"``,
         ``"outside, limit value used"`` or ``"outside, extrapolated"``);
@@ -1134,7 +1418,12 @@ def probe_table(
     functions = list(functions)
     settings = settings or CurveSettings()
     headers = probe_columns(functions)
-    columns = ["Function", *headers.values(), "Size range"]
+    columns = [
+        *(["Origin"] if origins is not None else []),
+        "Function",
+        *headers.values(),
+        "Size range",
+    ]
     try:
         value = _number(size)
     except (TypeError, ValueError):
@@ -1150,7 +1439,7 @@ def probe_table(
     table["Size range"] = [
         outside if flag else "inside" for flag in frame["extrapolated"]
     ]
-    return _none_for_missing(table[columns])
+    return _none_for_missing(_with_origin(table, origins)[columns])
 
 
 # ----------------------------------------------------------------------
@@ -1158,25 +1447,38 @@ def probe_table(
 # ----------------------------------------------------------------------
 
 
+def _style_lookup(
+    overrides: Mapping[str, Mapping[str, Any]], ref: FunctionRef
+) -> dict[str, Any]:
+    """Override of a function: by key (version 1 sessions), then by ref."""
+    by_key = overrides.get(json.dumps(_key_list(ref.key)), {})
+    return {**by_key, **overrides.get(_store_key(ref), {})}
+
+
 def style_table(
-    functions: Sequence[CostFunction], overrides: Mapping[str, Mapping[str, Any]]
+    items: Sequence[tuple[FunctionRef, CostFunction]],
+    overrides: Mapping[str, Mapping[str, Any]],
+    origin_labels: Mapping[str, str] | None = None,
 ) -> list[dict]:
     """Rows of the curve style table.
 
-    :param functions: Selected functions in plot order.
+    :param items: Selected references and functions in plot order.
     :param overrides: Style overrides of :func:`apply_style_edit`.
-    :return: One row per function with ``key`` (list), ``Function``,
-        ``label`` (override or empty), ``color``, ``dash``, ``width`` in px
-        and ``hidden``.
+    :param origin_labels: Display text by origin name.
+    :return: One row per function with ``ref`` (list), ``origin`` (display
+        text), ``Function``, ``label`` (override or empty), ``color``,
+        ``dash``, ``width`` in px and ``hidden``.
     """
-    defaults = assign_styles(list(functions))
+    labels = origin_labels or {}
+    defaults = style_sequence([function for _, function in items])
     rows = []
-    for function in functions:
-        own = overrides.get(_store_key(function.key), {})
-        style = {**defaults[function.key], **own}
+    for (ref, function), default in zip(items, defaults):
+        own = _style_lookup(overrides, ref)
+        style = {**default, **own}
         rows.append(
             {
-                "key": key_to_list(function.key),
+                "ref": ref_to_list(ref),
+                "origin": labels.get(ref.origin, ref.origin),
                 "Function": function_label(function),
                 "label": str(own.get("label", "")),
                 "color": style["color"],
@@ -1212,33 +1514,40 @@ def _style_value(field: str, value: Any) -> tuple[bool, Any]:
 
 def apply_style_edit(
     overrides: Mapping[str, Mapping[str, Any]],
-    key: Sequence[Any],
+    ref: Sequence[Any],
     field: str,
     value: Any,
 ) -> dict[str, dict[str, Any]]:
     """Overrides after one edit in the curve style table.
 
     :param overrides: Current overrides (not changed); keys are JSON texts
-        of function keys.
-    :param key: Function key as ``[technology, source, investment_year]``.
+        of :func:`ref_to_list`.
+    :param ref: Function reference as ``[origin, technology, source,
+        investment_year]``.
     :param field: ``label``, ``color`` (``#rrggbb``), ``dash`` (one of
         :data:`DASH_NAMES`), ``width`` (px, :data:`STYLE_WIDTH_RANGE`) or
         ``hidden``.
     :param value: New value; an empty label removes the label override.
-    :return: New overrides; an invalid key, field or value leaves them
+    :return: New overrides; an invalid reference, field or value leaves them
         unchanged.
     """
     result = {name: dict(style) for name, style in overrides.items()}
     try:
-        store_key = _store_key(key_from_list(key))
+        target = ref_from_list(ref)
     except (TypeError, ValueError):
         return result
+    store_key = _store_key(target)
     valid, cleaned = _style_value(field, value)
     if not valid:
         return result
     style = result.setdefault(store_key, {})
     if field == "label" and not cleaned:
         style.pop("label", None)
+        # a label stored by key (version 1 session) would show through
+        by_key = json.dumps(_key_list(target.key))
+        result.get(by_key, {}).pop("label", None)
+        if by_key in result and not result[by_key]:
+            del result[by_key]
     else:
         style[field] = cleaned
     if not style:
@@ -1246,21 +1555,51 @@ def apply_style_edit(
     return result
 
 
+def _style_target(text: str) -> FunctionRef | CostFunctionKey | None:
+    """Reference (or key, from a version 1 session) of a style store key."""
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return None
+    if isinstance(value, list) and len(value) == 3:
+        try:
+            technology, source, year = value
+            return CostFunctionKey(str(technology), str(source), int(year))
+        except (TypeError, ValueError):
+            return None
+    try:
+        return ref_from_list(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def styles_for_plot(
     overrides: Mapping[str, Mapping[str, Any]],
-) -> dict[CostFunctionKey, dict[str, Any]]:
-    """Style overrides by function key for ``PlotSettings.styles``.
+    refs: Iterable[FunctionRef] | None = None,
+) -> dict[FunctionRef | CostFunctionKey, dict[str, Any]]:
+    """Style overrides for ``PlotSettings.styles``.
 
-    :param overrides: Overrides of :func:`apply_style_edit`.
-    :return: Overrides by key; unreadable keys are skipped.
+    :param overrides: Overrides of :func:`apply_style_edit`; keys of a
+        version 1 session (function keys) apply to every origin.
+    :param refs: References of the functions that can be drawn; overrides
+        of other functions (e.g. of a removed origin) are left out. None
+        keeps all.
+    :return: Overrides by ``FunctionRef`` or ``CostFunctionKey``;
+        unreadable keys are skipped.
     """
-    result = {}
+    known = None if refs is None else set(refs)
+    keys = None if known is None else {ref.key for ref in known}
+    result: dict[FunctionRef | CostFunctionKey, dict[str, Any]] = {}
     for text, style in overrides.items():
-        try:
-            key = key_from_list(json.loads(text))
-        except (TypeError, ValueError):
+        target = _style_target(text)
+        if target is None:
             continue
-        result[key] = dict(style)
+        if isinstance(target, FunctionRef):
+            if known is not None and target not in known:
+                continue
+        elif keys is not None and target not in keys:
+            continue
+        result[target] = dict(style)
     return result
 
 
@@ -1514,14 +1853,17 @@ def session_to_json(
     rows: Sequence[Mapping[str, Any]],
     controls: Mapping[str, Any],
     styles: Mapping[str, Mapping[str, Any]],
-    extra_functions: Sequence[Mapping[str, Any]],
+    extra: Sequence[Mapping[str, Any]],
+    origins: Sequence[str],
 ) -> str:
-    """Session file text.
+    """Session file text (version 2).
 
     :param rows: Selection rows.
     :param controls: Control values by id.
     :param styles: Curve style overrides.
-    :param extra_functions: Functions the user added.
+    :param extra: Entries ``{"origin", "label", "function"}`` of the
+        functions the user added (files, fitted, calibrated).
+    :param origins: Names of the ticked catalog origins.
     :return: JSON text.
     """
     return json.dumps(
@@ -1531,7 +1873,8 @@ def session_to_json(
             "rows": list(rows),
             "controls": dict(controls),
             "styles": dict(styles),
-            "functions": list(extra_functions),
+            "functions": list(extra),
+            "origins": list(origins),
         },
         default=_json_default,
         ensure_ascii=False,
@@ -1539,19 +1882,41 @@ def session_to_json(
     )
 
 
-def _defaults() -> tuple[list[dict], dict, dict, list[dict]]:
-    return [empty_row()], dict(CONTROLS), {}, []
+def _defaults() -> tuple[list[dict], dict, dict, list[dict], list[str]]:
+    return [empty_row()], dict(CONTROLS), {}, [], []
+
+
+def _readable_entry(entry: Any) -> bool:
+    """Whether an entry of the store ``extra`` can be used."""
+    if not isinstance(entry, Mapping):
+        return False
+    origin, label = entry.get("origin"), entry.get("label")
+    if not (isinstance(origin, str) and isinstance(label, str)):
+        return False
+    if origin != SESSION_ORIGIN and not origin.startswith(FILE_PREFIX):
+        return False
+    try:
+        function_from_dict(entry.get("function"))  # type: ignore[arg-type]
+    except Exception:  # noqa: BLE001 - counted in the message
+        return False
+    return True
 
 
 def session_from_json(
     text: str | None,
-) -> tuple[list[dict], dict, dict, list[dict], str | None]:
-    """Read a session file.
+) -> tuple[list[dict], dict, dict, list[dict], list[str], str | None]:
+    """Read a session file of version 1 or 2.
+
+    A version 1 file has no origins: its functions become functions of
+    :data:`SESSION_ORIGIN`, its rows and style keys apply to every origin
+    (rows without an origin field, styles by function key) and the ticked
+    catalog origins are those of ``default_origins("auto")``.
 
     :param text: Text of :func:`session_to_json`.
     :return: Rows, controls (defaults completed, unknown ids dropped),
-        style overrides, functions and a message (None if everything was
-        read). Text that is no session gives the defaults and a message;
+        style overrides, entries of the store ``extra``, names of the
+        catalog origins and a message (None if everything was read). Text
+        that is no session gives the defaults (no origins) and a message;
         unreadable functions are left out and counted in the message.
     """
     try:
@@ -1560,10 +1925,18 @@ def session_from_json(
         return (*_defaults(), "The file is not a session file (no JSON).")
     if not isinstance(data, dict) or data.get("format") != _SESSION_FORMAT:
         return (*_defaults(), "The file is not a session file of this explorer.")
+    version = data.get("version")
+    if version not in (1, _SESSION_VERSION):
+        return (
+            *_defaults(),
+            f"Session files of version {version!r} cannot be read; "
+            f"this explorer reads versions 1 and {_SESSION_VERSION}.",
+        )
     rows = data.get("rows", [])
     controls = data.get("controls", {})
     styles = data.get("styles", {})
     functions = data.get("functions", [])
+    origins = data.get("origins", [])
     if not (
         isinstance(rows, list)
         and all(isinstance(row, dict) for row in rows)
@@ -1571,17 +1944,19 @@ def session_from_json(
         and isinstance(styles, dict)
         and all(isinstance(style, dict) for style in styles.values())
         and isinstance(functions, list)
+        and isinstance(origins, list)
     ):
         return (*_defaults(), "The session file is damaged.")
+    if version == 1:
+        functions = [
+            {"origin": SESSION_ORIGIN, "label": SESSION_LABEL, "function": entry}
+            for entry in functions
+        ]
     clean_rows = [{field: row.get(field) for field in ROW_FIELDS} for row in rows]
     merged = {**CONTROLS, **{k: v for k, v in controls.items() if k in CONTROLS}}
-    readable = []
-    for entry in functions[:MAX_SESSION_FUNCTIONS]:
-        try:
-            function_from_dict(entry)
-        except Exception:  # noqa: BLE001 - counted in the message
-            continue
-        readable.append(entry)
+    readable = [
+        entry for entry in functions[:MAX_SESSION_FUNCTIONS] if _readable_entry(entry)
+    ]
     surplus = max(0, len(functions) - MAX_SESSION_FUNCTIONS)
     unreadable = len(functions) - surplus - len(readable)
     parts = []
@@ -1610,8 +1985,12 @@ def session_from_json(
         parts.append(
             f"Curve style values that were invalid and left out: {dropped_styles}."
         )
+    if version == 1:
+        chosen = default_origins("auto")
+    else:
+        chosen = [name for name in CATALOG_ORIGINS if name in origins]
     message = " ".join(parts) or None
-    return clean_rows or [empty_row()], merged, clean_styles, readable, message
+    return clean_rows or [empty_row()], merged, clean_styles, readable, chosen, message
 
 
 # ----------------------------------------------------------------------
@@ -1619,42 +1998,60 @@ def session_from_json(
 # ----------------------------------------------------------------------
 
 
-def csv_download(curves: Sequence[Any]) -> str:
+def csv_download(
+    curves: Sequence[Any], origin_labels: Mapping[str, str] | None = None
+) -> str:
     """CSV text of curves.
 
     :param curves: Curves of ``viz.compute_curves``.
-    :return: ``;``-separated text with a header row, numbers with a decimal
-        point; the callback adds a byte order mark for spreadsheet programs.
+    :param origin_labels: Display text by origin name, written to the
+        column ``origin`` in place of the name.
+    :return: ``;``-separated text with a header row (first column
+        ``origin``), numbers with a decimal point; the callback adds a byte
+        order mark for spreadsheet programs.
     """
-    return curves_to_frame(curves).to_csv(
-        sep=";", index=False, decimal=".", lineterminator="\n"
-    )
+    frame = curves_to_frame(curves)
+    if origin_labels:
+        frame["origin"] = [
+            origin_labels.get(name, name) for name in frame["origin"].tolist()
+        ]
+    return frame.to_csv(sep=";", index=False, decimal=".", lineterminator="\n")
+
+
+def attribution_text(attribution: Mapping[str, str]) -> str:
+    """One sentence of attribution and license of a data origin.
+
+    :param attribution: ``attribution`` (or ``title``) and ``license``.
+    :return: e.g. ``"<attribution> License: CC-BY-4.0."``.
+    """
+    text = str(attribution.get("attribution") or attribution.get("title") or "")
+    if attribution.get("license"):
+        text = f"{text} License: {attribution['license']}.".strip()
+    return text
 
 
 def excel_download(
     functions: Sequence[CostFunction],
     curve_settings: CurveSettings,
-    catalog_info: Mapping[str, Any] | None = None,
+    origins: Sequence[str] | None = None,
+    attribution: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[bytes | None, str]:
     """Excel workbook with live formulas of the selected functions.
 
     :param functions: Selected functions.
     :param curve_settings: Settings whose target year, price index,
         quantiles, distribution, output mode and flags are passed on.
-    :param catalog_info: Status of :func:`load_catalog`; its attribution is
-        written for the functions whose source is a catalog source.
+    :param origins: Display text of the origin of each function; written
+        to the column ``origin`` and appended to the function names.
+    :param attribution: Attribution (``attribution``, ``license``) by
+        origin display text, written to the ``README`` sheet.
     :return: Content of the ``.xlsx`` file or None, and a message. Never
         raises for invalid input (no functions, target year outside the
-        price index).
+        price index, the same key twice without origins).
     """
-    attribution = None
-    if catalog_info and catalog_info.get("attribution"):
-        info = catalog_info["attribution"]
-        text = f"{info.get('attribution', '')} License: {info.get('license', '')}."
-        catalog_sources = set(catalog_info.get("sources") or [])
-        attribution = {
-            f.source: text for f in functions if f.source in catalog_sources
-        } or None
+    texts = {
+        label: attribution_text(info) for label, info in (attribution or {}).items()
+    }
     try:
         data = workbook_bytes(
             list(functions),
@@ -1665,7 +2062,8 @@ def excel_download(
             output_mode=curve_settings.output_mode,
             include_installation=curve_settings.include_installation,
             include_tax=curve_settings.include_tax,
-            attribution=attribution,
+            attribution=texts or None,
+            origins=None if origins is None else list(origins),
         )
     except ValueError as error:
         return None, f"The workbook could not be built: {error}"

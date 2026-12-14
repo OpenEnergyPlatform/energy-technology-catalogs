@@ -15,6 +15,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from dash import dcc, html
@@ -22,17 +23,6 @@ from dash import dcc, html
 from energy_technology_catalogs.costs import TechnologyType
 from energy_technology_catalogs.costs.viz.explorer import state
 
-
-GIVEN = "given"
-"""Source name of the registry passed to ``create_app``."""
-
-SOURCE_LABELS = {
-    GIVEN: "Functions passed to the app",
-    "auto": "Open Energy Platform, snapshot if offline",
-    "oep": "Open Energy Platform",
-    "snapshot": "Snapshot in the package",
-    "none": "None",
-}
 
 CONTROL_TABS = {
     "data": "Data",
@@ -64,6 +54,7 @@ FLAGS = (
     "mark_range_limits",
     "log_x",
     "log_y",
+    "minor_grid",
     "show_uncertainty",
     "adjust_prices",
 )
@@ -267,19 +258,23 @@ def _graph(name: str, empty: str = "") -> dcc.Graph:
 # ----------------------------------------------------------------------
 
 
-def _data_panel(sources: list[str], source: str) -> list[Any]:
+def _data_panel(origins: Sequence[str]) -> list[Any]:
+    catalogs = [
+        {"label": state.catalog_label(name), "value": name}
+        for name in state.CATALOG_ORIGINS
+    ]
     return [
         html.Div(
             [
                 _field(
-                    "Catalog source",
-                    _select(
-                        "source",
-                        _options({s: SOURCE_LABELS[s] for s in sources}),
-                        source,
+                    "Catalog data",
+                    dcc.Checklist(
+                        id="origin-checklist",
+                        options=catalogs,
+                        value=list(origins),
+                        className="etc-check etc-check--list",
                     ),
                     12,
-                    "source",
                 ),
                 _field(
                     "Add functions from a file (CSV, XLSX, JSON)",
@@ -289,12 +284,13 @@ def _data_panel(sources: list[str], source: str) -> list[Any]:
                         accept=".csv,.xlsx,.json",
                         className="etc-upload",
                     ),
-                    8,
+                    12,
                 ),
-                _field(" ", _button("Remove added", "remove-added"), 4),
             ],
             className="etc-form",
         ),
+        html.Div(id="origin-table", className="etc-scroll"),
+        _note("comparison-note"),
         _note(
             "data-note",
             "Functions you add, fit or calibrate stay in this browser session; "
@@ -494,7 +490,10 @@ def _fit_panel() -> list[Any]:
                     3,
                     "fit-points",
                 ),
-                html.Div(fit_fields, className="etc-field etc-field--4"),
+                html.Div(
+                    fit_fields,
+                    className="etc-field etc-field--4 etc-field--scroll",
+                ),
                 html.Div(
                     [
                         calibrate,
@@ -519,6 +518,10 @@ def _fit_panel() -> list[Any]:
 def _plot_settings_panel() -> list[Any]:
     return [
         html.Div(id="style-table", className="etc-scroll"),
+        html.Div(
+            [_check("minor_grid", "Minor gridlines", 3)],
+            className="etc-form",
+        ),
         html.Details(
             [
                 html.Summary("Title and font"),
@@ -577,15 +580,33 @@ def _export_panel() -> list[Any]:
     ]
 
 
-def build_layout(sources: list[str], source: str) -> html.Div:
+def _split(name: str, label: str, orientation: str) -> html.Div:
+    """Handle on a pane border; ``assets/resize.js`` moves the border.
+
+    :param name: ``"controls"`` or ``"details"`` (the pane it resizes).
+    :param label: Accessible name of the handle.
+    :param orientation: Direction of the border line, ``"vertical"`` or
+        ``"horizontal"``.
+    """
+    return html.Div(
+        id=f"split-{name}",
+        className=f"etc-split etc-split--{name}",
+        role="separator",
+        tabIndex=0,
+        title="Drag to resize, double-click to reset",
+        **{"aria-label": label, "aria-orientation": orientation},
+    )
+
+
+def build_layout(origins: Sequence[str] = ()) -> html.Div:
     """Component tree of the explorer.
 
-    :param sources: Catalog sources offered on the data tab.
-    :param source: Source selected at the start.
+    :param origins: Names of the catalog origins ticked at the start (of
+        ``state.CATALOG_ORIGINS``).
     :return: Root component with the class ``etc-app``.
     """
     control_panels = {
-        "data": _data_panel(sources, source),
+        "data": _data_panel(origins),
         "selection": _selection_panel(),
         "cost": _cost_panel(),
         "uncertainty": _uncertainty_panel(),
@@ -620,6 +641,7 @@ def build_layout(sources: list[str], source: str) -> html.Div:
         dcc.Store(id="rows", data=[state.empty_row()]),
         dcc.Store(id="styles", data={}),
         dcc.Store(id="extra", data=[]),
+        dcc.Store(id="origins", data=list(origins)),
         dcc.Store(id="selected", data=[]),
         dcc.Store(id="added"),
         dcc.Store(id="fit-report"),
@@ -677,6 +699,8 @@ def build_layout(sources: list[str], source: str) -> html.Div:
                 className="etc-pane etc-pane--details",
             ),
             html.Footer(id="footer", className="etc-footer"),
+            _split("controls", "Resize the settings pane", "vertical"),
+            _split("details", "Resize the table pane", "horizontal"),
             *stores,
         ],
         className="etc-app",
