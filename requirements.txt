@@ -5,15 +5,23 @@
 
 build
 bump-my-version
+dash
 mike
 mkdocs
 mkdocs-material
 mkdocstrings
 mkdocstrings-python-legacy
+nbformat
+numpy
+openpyxl
+pandas
+plotly
 pre-commit
 pytest
 pytest-cov
+requests
 ruff
+scipy
 tox
 twine
 uv
